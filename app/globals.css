@@ -7,18 +7,17 @@
    ------------------------------------------------------------------ */
 :root {
   color-scheme: light;
-  /* D-63: neutral paper/ink after Vishal Kaithoju's site (paper #fff, side #f6f6f4, ink #141414, line #e2e2de);
-     muted darkened from his #737370 to pass AA on --bg-alt. */
+  /* D-70: back to Apple's cool neutrals for light (Vishal's warm #f6f6f4 read as beige beside white and the blue). */
   --bg: #ffffff;
-  --bg-alt: #f6f6f4;
-  --card: #f6f6f4;
+  --bg-alt: #f5f5f7;
+  --card: #f5f5f7;
   --card-on-alt: #ffffff;
-  --ink: #141414;
-  --ink-2: #404040;
-  --muted: #6e6e6a;
-  --hairline: #e2e2de;
-  --scroll-thumb: #c4c4c0;
-  --muted-on-soft: #52524e;
+  --ink: #1d1d1f;
+  --ink-2: #424245;
+  --muted: #6e6e73;
+  --hairline: #d2d2d7;
+  --scroll-thumb: #c1c1c6;
+  --muted-on-soft: #515154;
   --blue: #0071e3;
   --blue-hover: #0066cc;
   --link: #0066cc;
@@ -31,13 +30,14 @@
   --shadow-float: 0 8px 30px rgb(0 0 0 / 0.08);
   --nav-bg: rgb(255 255 255 / 0.72);
 
-  /* six-colour cover palette (light) */
-  --cover-1: #e8f1fd; --cover-1-ink: #0b3a6e;
-  --cover-2: #fdf0e6; --cover-2-ink: #7a3a0b;
-  --cover-3: #eaf6ef; --cover-3-ink: #14532d;
-  --cover-4: #f3eefb; --cover-4-ink: #3f2a6b;
-  --cover-5: #fdecef; --cover-5-ink: #7a1530;
-  --cover-6: #eef1f4; --cover-6-ink: #26323f;
+  /* Music covers, light (D-70): six hues, a step richer than the old pastels so they hold up on white; each song
+     card's text area is a wash of its cover (.song-card below), so a card reads as one colour. Slate became teal. */
+  --cover-1: #d4e5fb; --cover-1-ink: #0b3a6e;
+  --cover-2: #fbe0c9; --cover-2-ink: #7a3a0b;
+  --cover-3: #d2ecda; --cover-3-ink: #14532d;
+  --cover-4: #e3d8f6; --cover-4-ink: #3f2a6b;
+  --cover-5: #f8d5de; --cover-5-ink: #7a1530;
+  --cover-6: #cdeae8; --cover-6-ink: #134e4a;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -79,7 +79,7 @@
   --cover-3: #11271b; --cover-3-ink: #96e0b4;
   --cover-4: #221a33; --cover-4-ink: #cbb6f5;
   --cover-5: #2d141b; --cover-5-ink: #ffadc0;
-  --cover-6: #1d2228; --cover-6-ink: #c4ced9;
+  --cover-6: #10282a; --cover-6-ink: #8fd9d2;
 }
 
 @theme inline {
@@ -801,6 +801,9 @@ a.music-chip:active { transform: scale(0.98); }
 
 /* Song cards */
 .song-card { transition: transform var(--dur-ui) var(--ease-out), box-shadow var(--dur-ui) var(--ease-out); }
+/* D-70: the card's text area is a wash of its cover colour (--tone, set per card), so cover and text read as one. */
+.song-card { background: color-mix(in srgb, var(--tone, var(--card)) 30%, #ffffff); }
+[data-theme="dark"] .song-card { background: color-mix(in srgb, var(--tone, var(--card)) 45%, var(--card)); }
 @media (hover: hover) and (pointer: fine) {
   .song-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-float); }
   .song-card:hover .cover-play { opacity: 1; transform: none; }
@@ -827,7 +830,7 @@ a.music-chip:active { transform: scale(0.98); }
 .spec:focus-visible .spec-icon { color: var(--brand, var(--link)); }
 
 /* Terminal (always dark-ish: it is a terminal) */
-:root { --term-bg: #141414; --term-fg: #fafafa; --term-dim: #a1a1a1; --term-accent: #30d158; --term-line: #2a2a2a; }
+:root { --term-bg: #1d1d1f; --term-fg: #f5f5f7; --term-dim: #a1a1a6; --term-accent: #30d158; --term-line: #38383a; }
 [data-theme="dark"] { --term-bg: #050505; --term-fg: #fafafa; --term-dim: #a1a1a1; --term-accent: #30d158; --term-line: #1d1d1d; }
 .term-caret { display: inline-block; width: 0.6em; height: 1.1em; margin-left: 2px; vertical-align: -0.2em; background: var(--term-fg); }
 @media (prefers-reduced-motion: no-preference) { .term-caret { animation: caret 1s steps(1, end) infinite; } .term-out { animation: fade 200ms ease both; } }

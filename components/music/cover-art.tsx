@@ -10,13 +10,18 @@ function hash(s: string) {
   return h >>> 0;
 }
 
+/** Which of the six cover colours a song uses (stable per title). The song card washes its text area in it too. */
+export function toneOf(song: Song) {
+  return (hash(song.title) % 6) + 1;
+}
+
 /**
  * D-18: one generated cover per song, same layout and animation for all.
  * Background from a 6-colour palette (light + dark tokens) picked by title hash;
  * a waveform "signature" derived from the title's letters; title, position and year.
  */
 export function CoverArt({ song, index, size = "md", variant = "tile" }: { song: Song; index: number; size?: "md" | "lg"; variant?: "tile" | "banner" }) {
-  const tone = (hash(song.title) % 6) + 1;
+  const tone = toneOf(song);
   const letters = song.title.replace(/[^a-z]/gi, "").toLowerCase().padEnd(18, song.code.toLowerCase());
   const bars = Array.from({ length: 18 }, (_, i) => {
     const c = letters.charCodeAt(i % letters.length) - 96;

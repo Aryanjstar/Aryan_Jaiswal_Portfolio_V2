@@ -17,25 +17,26 @@ The site reads like an Apple product page whose product is an engineer. It uses 
 
 ## 3. Colour tokens
 
-Contrast ratios below are measured against the stated background. Neutrals follow Vishal Kaithoju's site (D-63, 19 Dec 2026); blue is unchanged.
+Contrast ratios below are measured against the stated background. Dark neutrals follow Vishal Kaithoju's site (D-63); light went back to Apple's cool greys (D-70, 19 Dec 2026), which sit better with the blue than his warm `#F6F6F4`.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
 | `--bg` | `#FFFFFF` | `#0A0A0A` | Default chapter |
-| `--bg-alt` | `#F6F6F4` | `#141414` | Alternate chapters, cards on `--bg` |
-| `--card` | `#FFFFFF` on alt / `#F6F6F4` on bg | `#141414` on bg / `#1D1D1D` on alt | Tiles, cards |
-| `--ink` | `#141414` (17.0:1 on alt) | `#FAFAFA` | Headlines, body |
-| `--ink-2` | `#404040` (9.6:1 on alt) | `#D4D4D4` (11.4:1 on `#1D1D1D`) | Secondary text |
-| `--muted` | `#6E6E6A` (5.1:1; 4.7 on alt) | `#A1A1A1` (7.7:1; 6.5 on `#1D1D1D`) | Meta, captions |
-| `--hairline` | `#E2E2DE` | `#2A2A2A` | Card outlines, inputs (decorative, not text) |
+| `--bg-alt` | `#F5F5F7` | `#141414` | Alternate chapters, cards on `--bg` |
+| `--card` | `#FFFFFF` on alt / `#F5F5F7` on bg | `#141414` on bg / `#1D1D1D` on alt | Tiles, cards |
+| `--ink` | `#1D1D1F` (15.5:1 on alt) | `#FAFAFA` | Headlines, body |
+| `--ink-2` | `#424245` (9.2:1 on alt) | `#D4D4D4` (11.4:1 on `#1D1D1D`) | Secondary text |
+| `--muted` | `#6E6E73` (5.1:1; 4.7 on alt) | `#A1A1A1` (7.7:1; 6.5 on `#1D1D1D`) | Meta, captions |
+| `--hairline` | `#D2D2D7` | `#2A2A2A` | Card outlines, inputs (decorative, not text) |
 | `--blue` | `#0071E3` | `#0071E3` | **Fills:** primary buttons, selected segments, progress, focus halo. White text on it: 4.7:1 |
 | `--link` | `#0066CC` (5.6:1 on white, 5.1 on alt) | `#2997FF` (6.2:1; 5.6 on alt) | Links and the hero role word (text) |
 | `--blue-soft` | `#E8F1FD` (ink on it 14.8:1) | `#0B2A4A` (ink on it 13.4:1) | Role Lens highlight wash, selection |
 | `--status` | `#28A745` | `#30D158` | The "open to roles" dot only (non-text) |
 | `--pass` / `--fail` | dot `#28A745` + ink text on `#E8F7EE`; `#B42318` on `#FDECEC` (5.8:1) | dot `#30D158` + ink on `#10261A`; `#FF6B6B` on `#2A1414` (6.3:1) | Build-log chips |
+| `--cover-1…6` | blue `#D4E5FB`, peach `#FBE0C9`, green `#D2ECDA`, lilac `#E3D8F6`, pink `#F8D5DE`, teal `#CDEAE8`; bars/labels in a deep ink of the same hue (≥ 6.8:1) | deep tones of the same six hues | Music covers only (picked per song from the title). A song card's text area is a wash of its cover: 30 % on white (light), 45 % over `--card` (dark); card text stays ≥ 4.6:1 (D-70) |
 
 Rules:
-- Blue is the only accent. Green exists only as the availability dot and pass chips (semantic, tiny).
+- Blue is the only accent. Green exists only as the availability dot and pass chips (semantic, tiny). The music covers are the one deliberate exception: six soft hues, one per song, kept to the music cards (D-70).
 - **Buttons:**
   - Primary: blue capsule, white label.
   - Secondary: ink capsule with a `--bg` label (inverts per theme).

@@ -137,6 +137,9 @@ export function sweep(button, dark, onDone) {
 
   document.head.append(still, clip)
   root.classList.add('theme-sweep')
+  // The scrollbar is painted live, not from the old snapshot, so it would take the new theme the moment it is
+  // applied and snap back on the first sweep frame. Pin it to where the sweep starts before applying anything.
+  tintScrollbar(progress)
   hide()
   try {
     vt = document.startViewTransition(() => {
@@ -197,7 +200,7 @@ function layer() {
 
 // Page scrollbar colours per theme; keep in step with `--scroll-thumb` / `--bg` in app/globals.css.
 const SCROLL = {
-  light: { thumb: [196, 196, 192], track: [255, 255, 255] },
+  light: { thumb: [193, 193, 198], track: [255, 255, 255] },
   dark: { thumb: [61, 61, 61], track: [10, 10, 10] },
 }
 function mix(a, b, k) {

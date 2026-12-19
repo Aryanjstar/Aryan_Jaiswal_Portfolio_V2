@@ -452,3 +452,10 @@ At Aryan's request the "Let's talk" avatar is now his X profile picture (@Aryanj
   - Event timeline at 6× CPU throttle with a tap before hydration: before, a dark page swept to dark; after, it goes to light and saves it. Slow frames no longer end the sweep (22–23 frames at 6×).
   - Music: I Thought I Saw Your Face Today, Soch Na Sake (title corrected from "Soch Na Sakein"; original Arijit Singh / Tulsi Kumar, from Airlift) and Shri Raghuvar Komal Kamalnayan Ko Pehnao Jaimala now have line, title, description, vibe; Deepavali caption trimmed to one diya. Open question: the original singer of the Raghuvar bhajan (not confirmed; left empty rather than guessed).
   - Checks: lint, typecheck, build, content guard, e2e 71/71 Chromium, budget / 149.5 KB gz. Firefox and WebKit are not installed in this container, so not run.
+
+- **D-70 (19 Dec 2026, Aryan)** — Scrollbar blink, light greys, song colours, five lines on every card.
+  - Scrollbar: recorded with headless scrollbars shown; per frame the scrollbar track colour. Before: 2 reversals on every toggle (new theme, then back, then sweep). After: 0 reversals in 4/4 toggles, page sweep still 0 reversals.
+  - Light tokens back to #F5F5F7 / #D2D2D7 / #1D1D1F / #424245 / #6E6E73; light terminal back to #1D1D1F. Six cover hues deepened, teal replaces slate, card washes 30% light / 45% dark; lowest text contrast on a card 4.63:1.
+  - All 29 songs rewritten to five short lines; a fit harness at 390/768/1024/1280/1440 shows every Hindi line, description, vibe and artist on one line. Only the two longest titles wrap (full names kept on purpose).
+  - Rule recorded in CONTENT.md §10.1, the add-song skill and `scripts/check-content.ts`.
+  - Checks: lint 0, typecheck 0, build, content guard (29 songs), e2e 71/71 Chromium, budget / 149.5 KB gz.

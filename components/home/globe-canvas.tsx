@@ -74,10 +74,10 @@ export default function GlobeCanvas({ label }: { label: string }) {
     const readColors = () => {
       const cs = getComputedStyle(box);
       colors = {
-        dot: cs.getPropertyValue("--ink").trim() || "#141414",
+        dot: cs.getPropertyValue("--ink").trim() || "#1d1d1f",
         blue: cs.getPropertyValue("--blue").trim() || "#0071e3",
-        rim: cs.getPropertyValue("--hairline").trim() || "#e2e2de",
-        label: cs.getPropertyValue("--ink-2").trim() || cs.getPropertyValue("--ink").trim() || "#141414",
+        rim: cs.getPropertyValue("--hairline").trim() || "#d2d2d7",
+        label: cs.getPropertyValue("--ink-2").trim() || cs.getPropertyValue("--ink").trim() || "#1d1d1f",
       };
       font = cs.fontFamily || font;
     };
