@@ -13,7 +13,7 @@ export default function Now() {
   const latest = [...songs].sort((a, b) => b.postedAt.localeCompare(a.postedAt))[0];
   const items = [
     { k: "Work", v: <>Forward Deployed Engineer at Exotel, shipping LLM voice agents for clients and running every new bot through AutoLoop before it goes live. <Link className="link" href="/work/argus-autoloop">How that works ›</Link></> },
-    { k: "Looking", v: <>{profile.status}. If you&apos;re hiring, <Link className="link" href="/#contact">say hi</Link>.</> },
+    { k: "Looking", v: <>{profile.status}. If you&apos;re hiring, <Link className="link" href="/#contact" prefetch={false}>say hi</Link>.</> },
     { k: "Building", v: <>LEELA, a studio that turns a topic, notes or code into a narrated short film (<a className="link" href="https://leela-kappa.vercel.app" target="_blank" rel="noopener noreferrer">live</a>), and this site, v3.</> },
     { k: "Singing", v: <>Latest cover: {latest.title}. Currently vibing to {musicCopy.nowListening.song} • {musicCopy.nowListening.from}. <Link className="link" href="/notesbyaryan">All covers ›</Link></> },
   ];

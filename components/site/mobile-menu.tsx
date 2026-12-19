@@ -36,7 +36,7 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
         <ul>
           {links.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} onClick={() => ref.current && (ref.current.open = false)} className="flex min-h-11 items-center justify-between rounded-[12px] px-4 text-[17px] font-medium text-ink hover:bg-bg-alt">
+              <Link href={l.href} prefetch={l.href.startsWith("/#") ? false : undefined} onClick={() => ref.current && (ref.current.open = false)} className="flex min-h-11 items-center justify-between rounded-[12px] px-4 text-[17px] font-medium text-ink hover:bg-bg-alt">
                 {l.label}
                 <span className="chev text-muted" aria-hidden>›</span>
               </Link>

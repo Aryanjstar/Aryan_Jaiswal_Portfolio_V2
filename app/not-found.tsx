@@ -17,8 +17,8 @@ export default function NotFound() {
         <li><span className="text-link">↻</span> suggesting alternatives</li>
       </ol>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href="/" className="btn btn-primary">Home</Link>
-        <Link href="/#work" className="btn btn-ghost">Work</Link>
+        <Link href="/" prefetch={false} className="btn btn-primary">Home</Link>
+        <Link href="/#work" prefetch={false} className="btn btn-ghost">Work</Link>
         <Link href="/resume" className="btn btn-ghost">Resume</Link>
         <OpenPaletteButton className="btn btn-ghost" />
       </div>

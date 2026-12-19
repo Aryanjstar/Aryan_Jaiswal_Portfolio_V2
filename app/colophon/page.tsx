@@ -137,7 +137,7 @@ export default function Colophon() {
           {BUILD_DATE && <span className="text-muted">Last built {BUILD_DATE}.</span>}
         </p>
         <p className="mt-6 text-[15px]">
-          <Link href="/" className="link-quiet font-medium">
+          <Link href="/" prefetch={false} className="link-quiet font-medium">
             <span aria-hidden>‹ </span>Home
           </Link>
         </p>
