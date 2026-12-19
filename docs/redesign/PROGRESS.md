@@ -459,3 +459,5 @@ At Aryan's request the "Let's talk" avatar is now his X profile picture (@Aryanj
   - All 29 songs rewritten to five short lines; a fit harness at 390/768/1024/1280/1440 shows every Hindi line, description, vibe and artist on one line. Only the two longest titles wrap (full names kept on purpose).
   - Rule recorded in CONTENT.md §10.1, the add-song skill and `scripts/check-content.ts`.
   - Checks: lint 0, typecheck 0, build, content guard (29 songs), e2e 71/71 Chromium, budget / 149.5 KB gz.
+
+- **20 Dec 2026** — PR #8 (D-63..D-70) merged to main by Claude at Aryan's request. Raghuvar bhajan artist set to Ravindra Jain (Aryan). Live scrollbar/theme recording re-run after deploy.
