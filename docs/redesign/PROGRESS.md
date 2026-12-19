@@ -438,3 +438,8 @@ At Aryan's request the "Let's talk" avatar is now his X profile picture (@Aryanj
 - **D-66 (19 Dec 2026, Aryan)** — Link chips and WhatsApp.
   - Hero chips stay on one row at 390/768/1024/1440; at 390 status and both actions are still above the fold. Contact symmetry 88/88 px at 1440, 116/116 at 1024.
   - Checks: lint, typecheck, content guard, e2e 71/71 Chromium (axe both themes), budget / 149.7 KB gz.
+- **D-67 (19 Dec 2026, Aryan)** — Theme sweep reveals the real new theme; colour leftovers.
+  - Root cause of the pale blue: the sweep inverted the page and restored only the hue, so lightness flipped (logo `#0071e3` → `#71b8ff`, links `#0066cc` → `#80bfff`). Now every mid-sweep pixel sample is exactly the old or the new theme's colour (logo `#0071e3` throughout).
+  - Verified at 1440 and 390, both directions: sweep 1.2–2.0 s, a click part-way through reverses to the right theme, saved theme matches, no leftover canvas, class or style, no console errors.
+  - Terminal `#141414`/`#050505`, dark segmented pill `#333`, `--muted-on-soft` `#52524e`/`#b8b8b8` (6.9:1 and 7.3:1 on the blue wash), `--blue-hover` `#0066cc` in both themes (5.6:1 with white).
+  - Checks: lint, typecheck, build, content guard, e2e 71/71 Chromium (axe both themes), budget / 149.7 KB gz. Firefox and WebKit not run here; Firefox before 144 has no View Transitions and switches instantly.

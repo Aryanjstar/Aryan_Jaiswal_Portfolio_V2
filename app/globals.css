@@ -18,9 +18,9 @@
   --muted: #6e6e6a;
   --hairline: #e2e2de;
   --scroll-thumb: #c4c4c0;
-  --muted-on-soft: #5a5a5f;
+  --muted-on-soft: #52524e;
   --blue: #0071e3;
-  --blue-hover: #0077ed;
+  --blue-hover: #0066cc;
   --link: #0066cc;
   --blue-soft: #e8f1fd;
   --status: #28a745;
@@ -61,9 +61,9 @@
   --muted: #a1a1a1;
   --hairline: #2a2a2a;
   --scroll-thumb: #3d3d3d;
-  --muted-on-soft: #b4b4b9;
+  --muted-on-soft: #b8b8b8;
   --blue: #0071e3;
-  --blue-hover: #0a7cf0;
+  --blue-hover: #0066cc;
   --link: #2997ff;
   --blue-soft: #0b2a4a;
   --status: #30d158;
@@ -311,15 +311,19 @@ a:focus-visible > .chev, .group:focus-within .chev { transform: translateX(3px);
 @keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
-/* Theme switch (F7): the symbiote sweep draws on its own canvases (components/site/symbiote.js).
-   Route view transitions leave the root alone. */
+/* Theme switch (F7, D-67): the sweep runs inside a View Transition. The old page is the frozen snapshot, the live
+   page (already on the new theme) shows through a clip-path the sweep redraws every frame (components/site/symbiote.js),
+   and the creature canvas is its own group above both. Route view transitions leave the root alone too. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
-/* D-60: the sweep ends a few levels from the real palette; the swap crossfades those levels (symbiote.js). */
-html.theme-fade::view-transition-new(root) { animation: fade 180ms ease both; }
+html.theme-sweep::view-transition { pointer-events: none; }
+html.theme-sweep::view-transition-group(symbiote-ink),
+html.theme-sweep::view-transition-image-pair(symbiote-ink),
+html.theme-sweep::view-transition-new(symbiote-ink) { animation: none; mix-blend-mode: normal; }
+html.theme-sweep::view-transition-old(symbiote-ink) { display: none; }
 /* The page scrollbar is drawn in theme colours so the sweep can tint it as it crosses (keep in step with SCROLL). */
 html { scrollbar-color: var(--scroll-thumb) var(--bg); }
 
@@ -617,7 +621,7 @@ li[data-place] > .tile { transition: transform var(--dur-ui) var(--ease-out), bo
 .seg { height: 32px; padding: 0 14px; border-radius: 980px; font-size: 14px; font-weight: 500; color: var(--ink-2); cursor: pointer; transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-fast) ease, box-shadow var(--dur-ui) ease, transform var(--dur-press) var(--ease-out); }
 .seg:active { transform: scale(0.96); }
 .seg.is-on { background: var(--bg); color: var(--ink); box-shadow: 0 1px 4px rgb(0 0 0 / 0.12); }
-[data-theme="dark"] .seg.is-on { background: #3a3a3c; }
+[data-theme="dark"] .seg.is-on { background: #333333; }
 @media (hover: hover) and (pointer: fine) { .seg:not(.is-on):hover { color: var(--ink); } }
 
 @media (prefers-reduced-motion: no-preference) { .track-in { animation: enter 360ms var(--ease-out) both; } }
@@ -823,8 +827,8 @@ a.music-chip:active { transform: scale(0.98); }
 .spec:focus-visible .spec-icon { color: var(--brand, var(--link)); }
 
 /* Terminal (always dark-ish: it is a terminal) */
-:root { --term-bg: #1d1d1f; --term-fg: #f5f5f7; --term-dim: #a1a1a6; --term-accent: #30d158; --term-line: #38383a; }
-[data-theme="dark"] { --term-bg: #0b0b0c; --term-fg: #f5f5f7; --term-dim: #a1a1a6; --term-accent: #30d158; --term-line: #2c2c2e; }
+:root { --term-bg: #141414; --term-fg: #fafafa; --term-dim: #a1a1a1; --term-accent: #30d158; --term-line: #2a2a2a; }
+[data-theme="dark"] { --term-bg: #050505; --term-fg: #fafafa; --term-dim: #a1a1a1; --term-accent: #30d158; --term-line: #1d1d1d; }
 .term-caret { display: inline-block; width: 0.6em; height: 1.1em; margin-left: 2px; vertical-align: -0.2em; background: var(--term-fg); }
 @media (prefers-reduced-motion: no-preference) { .term-caret { animation: caret 1s steps(1, end) infinite; } .term-out { animation: fade 200ms ease both; } }
 @media print { .terminal { display: none; } }
