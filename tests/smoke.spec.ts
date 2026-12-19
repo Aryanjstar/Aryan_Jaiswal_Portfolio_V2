@@ -59,6 +59,15 @@ test("music: nothing from Instagram before a song is opened; keyboard opens the 
   await expect(sheet).toBeHidden();
   await expect(first).toBeFocused();
 
+  // Default view is Aryan's picks: the array order, his top three first (CONTENT.md §10.1)
+  await expect(page.locator(".track-in h3").first()).toHaveText(songs[0].title);
+  await page.getByRole("radio", { name: "Live" }).click();
+  await expect(page.locator(".track-in")).toHaveCount(songs.filter((s) => s.live || s.place).length);
+  await page.getByRole("radio", { name: "Newest" }).click();
+  const newest = [...songs].filter((s) => s.live || s.place).sort((a, b) => b.postedAt.localeCompare(a.postedAt))[0];
+  await expect(page.locator(".track-in h3").first()).toHaveText(newest.title);
+  await page.getByRole("radio", { name: "Aryan's picks" }).click();
+
   // Filters are a radiogroup with arrow keys
   await page.getByRole("radio", { name: "All" }).focus();
   await expect(page.getByRole("radio", { name: "All" })).toBeFocused();
@@ -66,6 +75,13 @@ test("music: nothing from Instagram before a song is opened; keyboard opens the 
   await expect(page.getByRole("radio", { name: "Hindi" })).toHaveAttribute("aria-checked", "true");
   await page.keyboard.press("ArrowRight");
   await expect(page.locator(".track-in")).toHaveCount(songs.filter((s) => s.lang === "en").length);
+});
+
+test("homepage music shows Aryan's top three picks, in order", async ({ page }) => {
+  await page.goto("/");
+  const titles = page.locator('a[href^="https://www.instagram.com/reel/"] span.font-semibold');
+  await expect(titles).toHaveText(songs.slice(0, 3).map((s) => s.title));
+  expect(songs.slice(0, 3).map((s) => s.title)).toEqual(["I Think They Call This Love", "Khat", "Mere Nishaan"]);
 });
 
 test("no horizontal scroll at 320px", async ({ browser }) => {
