@@ -259,7 +259,7 @@ Notes on old data to drop: the Tailwind `accent`/`pattern` gradient fields, emoj
 ## 11. Contact
 
 - Heading: "Let's talk."
-- Body: "Hiring for your team? Write to me." (Aryan, 19 Dec 2026)
+- Body: "Hiring for your team? Write to me." (Aryan, 19 Dec 2026; a wider en space after "?", same day)
 - Email shown in full + Copy + "Write email" (`mailto:` subject: "Hi Aryan — <role> at <company>", role from the lens). Below a divider, a 2×2 of outlined chips: LinkedIn · GitHub · WhatsApp · Resume PDF (D-66).
 - "Based in Bangalore · open to roles anywhere in the world"
 

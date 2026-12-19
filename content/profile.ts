@@ -49,7 +49,8 @@ export const profile = {
   contact: {
     heading: "Let's talk.",
     // D-22: the role list from CONTENT.md §11 is dropped from public copy.
-    body: "Hiring for your team? Write to me.",
+    // \u2002 is an en space: a little more room after the question (Aryan, 19 Dec 2026).
+    body: "Hiring for your team?\u2002Write to me.",
   },
   meta: {
     title: "Aryan Jaiswal: Software Engineer (AI · Backend · Full-stack · Cloud)",

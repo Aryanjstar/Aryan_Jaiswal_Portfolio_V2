@@ -54,11 +54,17 @@ export function sweep(button, dark, onDone) {
     root.dataset.theme = value ? 'dark' : 'light'
     root.style.colorScheme = value ? 'dark' : 'light'
   }
+  // Before the first frame the live page is fully hidden, in both directions. (Revealing "light outside an empty
+  // rim" here showed the whole light page for a frame or two before the sweep began: the dark → light blink.)
+  const hide = () => {
+    clip.textContent = 'html.theme-sweep::view-transition-new(root){clip-path:inset(50% 50% 50% 50%)}'
+  }
   // Dark is always inside the rim. The live page shows dark inside it, or light outside it.
   function reveal(rim) {
-    let d = rim.length ? `M${rim.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')}Z` : ''
+    if (!rim.length) return hide()
+    let d = `M${rim.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')}Z`
     if (!target) d = `M-1 -1H${w + 1}V${h + 1}H-1Z${d}`
-    clip.textContent = `html.theme-sweep::view-transition-new(root){clip-path:path(evenodd,"${d || 'M0 0Z'}")}`
+    clip.textContent = `html.theme-sweep::view-transition-new(root){clip-path:path(evenodd,"${d}")}`
   }
 
   function finish(value = state.dark) {
@@ -69,12 +75,13 @@ export function sweep(button, dark, onDone) {
     cancelAnimationFrame(frame)
     // A reversed sweep ends where it began; the live page's share is empty there, so the swap back is unseen.
     apply(value)
+    // Clear the creature now, so its last drawing can't linger for a frame once the transition ends.
+    ink.width = 0
     root.style.scrollbarColor = ''
     void getComputedStyle(document.body).color
     onDone(value)
     const end = () => {
       ink.remove()
-      ink.width = 0
       clip.remove()
       root.classList.remove('theme-sweep')
       requestAnimationFrame(() => requestAnimationFrame(() => still.remove()))
@@ -86,7 +93,7 @@ export function sweep(button, dark, onDone) {
   }
   const resetTimeout = () => {
     clearTimeout(timeout)
-    timeout = setTimeout(() => finish(), ms + 1500)
+    timeout = setTimeout(() => finish(), 2 * ms + 1000)
   }
 
   // The page scrollbar is drawn by the browser, outside the snapshots. Tint it by how much of the right edge the
@@ -106,13 +113,15 @@ export function sweep(button, dark, onDone) {
     root.style.scrollbarColor = `${mix(SCROLL.light.thumb, SCROLL.dark.thumb, k)} ${mix(SCROLL.light.track, SCROLL.dark.track, k)}`
   }
 
-  let previous = 0
+  let previous = -1
   let progress = dark ? 0 : 1
   function paint(now) {
     if (done) return
-    const elapsed = now - previous
-    if (elapsed > 250) return finish()
-    if (elapsed >= 15) {
+    // The clock starts on the first frame. A slow frame (the first toggle after a load pays for the snapshot and
+    // the script) is capped instead of ending the sweep, so it slows for a moment rather than jumping to the end.
+    if (previous < 0) previous = now
+    const elapsed = min(now - previous, 100)
+    if (now - previous >= 15) {
       previous = now
       progress = clamp(progress + (state.dark ? elapsed : -elapsed) / ms)
       if (progress === 0 || progress === 1) return finish(state.dark)
@@ -128,7 +137,7 @@ export function sweep(button, dark, onDone) {
 
   document.head.append(still, clip)
   root.classList.add('theme-sweep')
-  reveal([])
+  hide()
   try {
     vt = document.startViewTransition(() => {
       apply(target)
@@ -151,7 +160,7 @@ export function sweep(button, dark, onDone) {
       if (done) return
       // Hold the transition open while the sweep runs; cancelling this lets it end on the live page.
       holder = root.animate({ opacity: [1, 1] }, { duration: 60000, pseudoElement: '::view-transition-group(root)' })
-      previous = performance.now()
+      resetTimeout()
       frame = requestAnimationFrame(paint)
     })
     .catch(() => finish())
