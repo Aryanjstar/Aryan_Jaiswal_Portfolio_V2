@@ -25,8 +25,6 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
-        // The old plain "Resume view" (?mode=resume) now lives only at /resume; keep old links working.
-        { source: "/", has: [{ type: "query", key: "mode", value: "resume" }], destination: "/r/legacy-resume" },
         { source: "/", has: [{ type: "query", key: "role", value: ROLE }], destination: "/r/:role" },
       ],
       afterFiles: [],
@@ -35,6 +33,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The old plain "Resume view" (?mode=resume) now lives only at /resume; keep old links working.
+      // A redirect passes the visitor's query through, so `&role=x` reaches /resume too (it ignores `mode`).
+      { source: "/", has: [{ type: "query", key: "mode", value: "resume" }], destination: "/resume", permanent: false },
       { source: "/r/:path*", destination: "/", permanent: false },
       { source: "/experience", destination: "/#work", permanent: true },
       { source: "/music", destination: "/notesbyaryan", permanent: true },
