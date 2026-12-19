@@ -952,3 +952,62 @@ a.stage-link:active { transform: scale(0.97); }
 
 .tile-link:focus-visible { outline: none; }
 .tile-link:focus-visible::after { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ------------------------------------------------------------------
+   Phone layout (D-58): same content, compressed in place. Nothing here applies at 768px and up.
+   - `.m-gallery`: a swipe row with the next card peeking in (JS-off: still a scrollable row).
+   - `[data-more]`: "Show more" groups (components/home/show-more.tsx). Hidden only with JS, so the
+     server HTML stays complete; role-matched items are never hidden.
+   ------------------------------------------------------------------ */
+.more-btn, .more-head, .m-count { display: none; }
+@media (max-width: 767px) {
+  .m-gallery {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+  .m-gallery::-webkit-scrollbar { display: none; }
+  .m-gallery > * { flex: 0 0 86%; scroll-snap-align: start; min-width: 0; }
+  .m-gallery > * + * { margin-top: 0 !important; }
+  /* Scroll reveals track the page's vertical scroll; inside a sideways row they would never run. */
+  .m-gallery .reveal { animation: none !important; }
+  .js .m-count { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+  .m-count > span:first-child > span { height: 3px; flex: 1; border-radius: 2px; background: var(--hairline); transition: background-color var(--dur-fast) ease; }
+  .m-count > span:first-child > span.is-on { background: var(--blue); }
+
+  .js [data-more]:not([data-open]) [data-more-extra]:not(.lens-match) { display: none; }
+  .js .more-btn {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 16px;
+    min-height: 44px; padding: 0 18px; border-radius: 999px;
+    background: var(--bg); color: var(--link); font-size: 15px; font-weight: 500;
+    box-shadow: inset 0 0 0 1px var(--hairline);
+  }
+  .js .more-title { display: none; }
+  .js .more-head {
+    display: flex; width: 100%; align-items: center; gap: 12px;
+    min-height: 56px; padding: 14px 0; text-align: left;
+  }
+}
+
+/* Globe pick label and hover name (D-59). Positioned by the draw loop; colours follow the theme. */
+.globe-chip, .globe-tip { will-change: transform; transition: opacity 160ms ease; z-index: 2; }
+.globe-chip { width: 0; }
+.globe-chip-in {
+  transform: translate(-50%, calc(-100% - 14px)); width: max-content;
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 7px 12px; border-radius: 12px; white-space: nowrap;
+  background: var(--bg); box-shadow: 0 0 0 1px var(--hairline), var(--shadow-float);
+}
+.globe-chip-in b { font-size: 14px; font-weight: 600; color: var(--ink); }
+.globe-chip-in span { font-size: 12px; color: var(--muted); }
+.globe-tip {
+  padding: 3px 8px; border-radius: 8px; font-size: 12px; font-weight: 500; white-space: nowrap;
+  color: var(--ink); background: var(--bg); box-shadow: 0 0 0 1px var(--hairline);
+}

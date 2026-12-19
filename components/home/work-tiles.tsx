@@ -7,6 +7,8 @@ import { matches } from "@/content/roles";
 import type { RoleKey } from "@/content/schema";
 import { cn } from "@/lib/cn";
 
+import { GalleryCount } from "./gallery-count";
+
 const TAGS: Record<string, string[]> = {
   "argus-autoloop": ["AI", "Evaluation", "Python"],
   "enterprise-integrations": ["Backend", "Apache Camel", "Jenkins"],
@@ -25,7 +27,8 @@ const PLACE: Record<string, string> = {
 /** 5 Apple-style tiles (28px radius). Desktop: 1 wide + 2×2. Order follows the role (I10). */
 export function WorkTiles({ studies, role }: { studies: CaseStudy[]; role: RoleKey }) {
   return (
-    <ul className="grid gap-4 md:grid-cols-2 md:gap-5">
+    <>
+    <ul id="work-tiles" className="m-gallery grid gap-4 md:grid-cols-2 md:gap-5" aria-label="Five case studies, swipe for the next">
       {studies.map((c, i) => {
         const wide = i === 0;
         const live = c.links.find((l) => l.label === "Live");
@@ -35,7 +38,7 @@ export function WorkTiles({ studies, role }: { studies: CaseStudy[]; role: RoleK
             <div
               className={cn(
                 "tile glow group lift relative flex h-full flex-col overflow-hidden rounded-[28px] bg-card",
-                wide ? "min-h-[460px] md:min-h-[440px] md:flex-row md:items-stretch" : "min-h-[440px]",
+                wide ? "min-h-[460px] max-md:min-h-0 md:min-h-[440px] md:flex-row md:items-stretch" : "min-h-[440px] max-md:min-h-0",
                 matches(c.roles, role) && "tile-match",
               )}
             >
@@ -81,5 +84,7 @@ export function WorkTiles({ studies, role }: { studies: CaseStudy[]; role: RoleK
         );
       })}
     </ul>
+    <GalleryCount target="work-tiles" total={studies.length} />
+    </>
   );
 }
