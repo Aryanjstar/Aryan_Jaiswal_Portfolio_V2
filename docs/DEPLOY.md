@@ -16,7 +16,7 @@ Written so a person **or an AI coding agent** can set this up from zero. The sit
 
 1. Create a Vercel account and **Add New → Project → Import** `Aryanjstar/Aryan_Jaiswal_Portfolio_V2`.
    - Framework preset: **Next.js**. Build command `next build`, output default. Root directory: repo root.
-   - Environment variables: none required. Optional: `NEXT_PUBLIC_ANALYTICS=vercel` to turn on Vercel Web Analytics + Speed Insights (then enable both in the Vercel project's Analytics tab).
+   - Environment variables: none required. Optional: `NEXT_PUBLIC_ANALYTICS=vercel` to turn on Vercel Web Analytics + Speed Insights (then enable both in the Vercel project's Analytics tab). It is read at build time: without it the two packages are aliased to a no-op and not bundled (D-68).
 2. **Domains** (Project → Settings → Domains): add `aryanjaiswal.in` and `www.aryanjaiswal.in`; set `www` to **redirect (308) to `aryanjaiswal.in`**. At your DNS provider:
    - apex `aryanjaiswal.in` → `A 76.76.21.21`
    - `www` → `CNAME cname.vercel-dns.com`

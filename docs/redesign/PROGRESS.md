@@ -443,3 +443,7 @@ At Aryan's request the "Let's talk" avatar is now his X profile picture (@Aryanj
   - Verified at 1440 and 390, both directions: sweep 1.2–2.0 s, a click part-way through reverses to the right theme, saved theme matches, no leftover canvas, class or style, no console errors.
   - Terminal `#141414`/`#050505`, dark segmented pill `#333`, `--muted-on-soft` `#52524e`/`#b8b8b8` (6.9:1 and 7.3:1 on the blue wash), `--blue-hover` `#0066cc` in both themes (5.6:1 with white).
   - Checks: lint, typecheck, build, content guard, e2e 71/71 Chromium (axe both themes), budget / 149.7 KB gz. Firefox and WebKit not run here; Firefox before 144 has no View Transitions and switches instantly.
+- **D-68 (19 Dec 2026, Aryan)** — Next.js 16.5.3.
+  - `npm audit` (all deps) 0 vulnerabilities. Homepage first-load JS 151.9 KB gz after the bare upgrade → 150.0 with analytics aliased out → 149.5 with the server-rendered project list. With `NEXT_PUBLIC_ANALYTICS=vercel` the Vercel scripts are still bundled (checked).
+  - Project preview re-checked at 1440: card follows the mouse, swaps per row, hides on leave, docks beside a keyboard-focused row; no page errors.
+  - Checks: lint, typecheck, build, content guard, e2e 71/71 Chromium, budget (all six routes ≤ 150 KB).
