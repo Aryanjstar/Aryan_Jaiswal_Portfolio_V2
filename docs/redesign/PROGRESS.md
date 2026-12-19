@@ -425,6 +425,6 @@ At Aryan's request the "Let's talk" avatar is now his X profile picture (@Aryanj
   - *DNS:* pending Aryan's switch to Netlify DNS; verify NS, apex geo-routing, HTTPS and TTFB afterwards.
 - **D-63 (19 Dec 2026, Aryan)** — Blue through the sweep, side-by-side contact, Vishal's neutrals.
   - *Sweep:* mid-sweep frames at 1440 both directions show links, the role word and the logo in blue (before: orange). The green status dot now reads blue mid-sweep instead of magenta; it lands green as before.
-  - *Contact:* ≥ 1024 px two columns (contact left, globe right); 390 unchanged (stacked).
+  - *Contact:* ≥ 1024 px two columns (contact left, globe right); the globe square rises by the 4 % gap above its drawn circle so circle top → caption bottom centres on photo top → email-card bottom (gaps 106/106 at 1024, 60/60 at 1280–1920). 390 unchanged (stacked).
   - *Palette:* light `#fff` / `#f6f6f4` / ink `#141414`; dark `#0a0a0a` / `#141414` / `#1d1d1d` / ink `#fafafa`. theme-color, globe fallbacks, scrollbar tint and the two tests that pin colours updated.
   - *Checks:* lint, typecheck, build, content guard, e2e 71/71 Chromium (axe in both themes included), budget / 149.7 KB gz (unchanged; the sweep loads on click). Firefox and WebKit not run in this container.

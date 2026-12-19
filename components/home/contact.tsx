@@ -50,7 +50,9 @@ export function Contact({ role }: { role: RoleKey }) {
           </p>
         </div>
         </div>
-        <figure className="reveal mt-14 md:mt-16 lg:mt-0">
+        <figure className="reveal @container mt-14 md:mt-16 lg:mt-0">
+          {/* The globe draws its circle at 92% of its square, so on desktop the square rises by the 4% gap above the
+              circle: the circle top and the caption bottom then centre against photo top and email-card bottom. */}
           <Globe label={`Globe with ${profile.location} marked`} />
           <figcaption className="mt-4 text-center text-[14px] text-muted">{profile.locationShort}</figcaption>
         </figure>
