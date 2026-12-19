@@ -157,10 +157,15 @@ p, li, dd { text-wrap: pretty; }
 }
 .link-quiet { color: var(--link); text-decoration: none; }
 .social-icon { display: inline-block; vertical-align: -2px; margin-right: 6px; }
-.social-links { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
-.social-link { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; color: var(--ink-2); transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease; }
-.social-link .social-icon { margin: 0; vertical-align: 0; }
-@media (hover: hover) and (pointer: fine) { .social-link:hover { color: var(--link); background: var(--blue-soft); } }
+/* D-66: tier-two link chips. Same capsule as .btn, smaller and outlined, so they read as quieter siblings. */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chip { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 36px; padding: 0 14px; border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--ink-2); white-space: nowrap; transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease, background-color var(--dur-fast) ease; }
+.chip .social-icon { margin: 0; vertical-align: 0; flex: none; }
+.chip:active { transform: scale(0.97); transition-duration: var(--dur-press); }
+@media (hover: hover) and (pointer: fine) { .chip:hover { color: var(--ink); border-color: var(--muted); background: var(--bg); } }
+/* In the contact card: an equal-width 2×2 at every width, centred under the two buttons. */
+.chips-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 420px; margin-inline: auto; }
+.chips-grid .chip { width: 100%; }
 
 .chev { display: inline-block; transition: transform var(--dur-ui) var(--ease-out); }
 

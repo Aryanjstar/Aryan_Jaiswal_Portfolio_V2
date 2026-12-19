@@ -13,7 +13,7 @@ Conventions: `[roles: …]` tags feed the Role Lens (`sde`, `ai`, `backend`, `fr
 - **Current:** Forward Deployed Engineer, Exotel (Jun 2026–Present)
 - **Education:** B.Tech, Computer Science and Engineering, IIIT Dharwad, 2022–2026, CGPA 7.76/10. Graduated May 2026.
 - **Email:** aryanjstar3@gmail.com (public). **Phone: do not publish** (see plan Q1).
-- **Links:** GitHub https://github.com/Aryanjstar · LinkedIn https://www.linkedin.com/in/aryanjstar · LeetCode https://leetcode.com/u/aryanjstar/ · GeeksforGeeks https://www.geeksforgeeks.org/profile/aryanjstar · X https://x.com/Aryanjstar · Instagram https://instagram.com/aryanjstar · Music Instagram https://www.instagram.com/notesbyaryan/
+- **Links:** GitHub https://github.com/Aryanjstar · LinkedIn https://www.linkedin.com/in/aryanjstar · WhatsApp https://wa.me/919794771263 (Aryan, 19 Dec 2026) · LeetCode https://leetcode.com/u/aryanjstar/ · GeeksforGeeks https://www.geeksforgeeks.org/profile/aryanjstar · X https://x.com/Aryanjstar · Instagram https://instagram.com/aryanjstar · Music Instagram https://www.instagram.com/notesbyaryan/
 - **Status pill:** `Open to new roles · anywhere in the world` (updated 19 Dec 2026)
 - **Eyebrow:** `Forward Deployed Engineer at Exotel · CSE '26, IIIT Dharwad`
 
@@ -52,7 +52,7 @@ Conventions: `[roles: …]` tags feed the Role Lens (`sde`, `ai`, `backend`, `fr
 | devops | WebSocket workers scaled behind NGINX, Prometheus/Grafana monitoring, Ansible provisioning, Jenkins + AWS automation, and Docker → Azure Container Apps through GitHub Actions. |
 | fde | Requirements, demos, prompts, integrations and go-lives across 10+ client accounts. I sit with the customer, find the real problem and ship the fix the same day. |
 
-**Actions:** `Download résumé ↓` (lens PDF) · `Copy email` · `GitHub ›` · `LinkedIn ›`
+**Actions:** `Download résumé ↓` (lens PDF) · `Copy email`; below them, outlined chips with mark + name: GitHub · LinkedIn · WhatsApp (D-66)
 
 ## 3. Highlights (6 shown; order follows the lens; the "roles" column sets priority)
 
@@ -260,7 +260,7 @@ Notes on old data to drop: the Tailwind `accent`/`pattern` gradient fields, emoj
 
 - Heading: "Let's talk."
 - Body: "Hiring for your team? Write to me." (Aryan, 19 Dec 2026)
-- Email shown in full + Copy + "Write email" (`mailto:` subject: "Hi Aryan — <role> at <company>", role from the lens). LinkedIn › · GitHub › · Résumé ›.
+- Email shown in full + Copy + "Write email" (`mailto:` subject: "Hi Aryan — <role> at <company>", role from the lens). Below a divider, a 2×2 of outlined chips: LinkedIn · GitHub · WhatsApp · Resume PDF (D-66).
 - "Based in Bangalore · open to roles anywhere in the world"
 
 ## 12. Footer

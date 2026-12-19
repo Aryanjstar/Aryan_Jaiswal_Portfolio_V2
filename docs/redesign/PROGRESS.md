@@ -435,3 +435,6 @@ At Aryan's request the "Let's talk" avatar is now his X profile picture (@Aryanj
   - Contact symmetry re-measured after the copy change: 58/58 px at 1440, 86/86 at 1024; no move needed.
   - Open question: Aryan's WhatsApp number (given as 11 digits). Set `profile.links.whatsapp` to `https://wa.me/91<10 digits>` and the icon appears in hero and contact.
   - Checks: lint, typecheck, content guard, e2e 71/71 Chromium (axe both themes), budget / 149.7 KB gz.
+- **D-66 (19 Dec 2026, Aryan)** — Link chips and WhatsApp.
+  - Hero chips stay on one row at 390/768/1024/1440; at 390 status and both actions are still above the fold. Contact symmetry 88/88 px at 1440, 116/116 at 1024.
+  - Checks: lint, typecheck, content guard, e2e 71/71 Chromium (axe both themes), budget / 149.7 KB gz.

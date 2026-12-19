@@ -29,9 +29,7 @@ export const profile = {
   links: {
     github: "https://github.com/Aryanjstar",
     linkedin: "https://www.linkedin.com/in/aryanjstar",
-    // TODO(aryan): WhatsApp link, https://wa.me/91XXXXXXXXXX (10-digit mobile). The number given on 19 Dec 2026 had
-    // 11 digits, so it is left empty until confirmed; the icon appears only once this is set (D-65).
-    whatsapp: "",
+    whatsapp: "https://wa.me/919794771263", // Aryan, 19 Dec 2026
     leetcode: "https://leetcode.com/u/aryanjstar/",
     gfg: "https://www.geeksforgeeks.org/profile/aryanjstar",
     x: "https://x.com/Aryanjstar",

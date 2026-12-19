@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { CopyEmail } from "@/components/site/copy-email";
-import { SocialLinks } from "@/components/site/social-icon";
+import { LinkChips, socialChips } from "@/components/site/social-icon";
 import { profile } from "@/content/profile";
 import { pdfFor, roles } from "@/content/roles";
 import type { RoleKey } from "@/content/schema";
@@ -55,8 +55,8 @@ export function Hero({ role }: { role: RoleKey }) {
           <ResumeButton href={pdf.href} variant={pdf.variant} />
           <CopyEmail />
         </div>
-        <div className="enter mt-4 flex justify-center" style={i(6)}>
-          <SocialLinks links={profile.links} />
+        <div className="enter mt-5" style={i(6)}>
+          <LinkChips items={socialChips(profile.links, ["github", "linkedin", "whatsapp"])} className="justify-center" />
         </div>
 
         {role !== "all" && (

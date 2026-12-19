@@ -1,8 +1,6 @@
-import Link from "next/link";
-
 import { Globe } from "@/components/home/globe";
 import { CopyEmail } from "@/components/site/copy-email";
-import { SocialLinks } from "@/components/site/social-icon";
+import { LinkChips, socialChips } from "@/components/site/social-icon";
 import { Img } from "@/components/site/img";
 import { profile } from "@/content/profile";
 import { pdfFor, roles } from "@/content/roles";
@@ -35,15 +33,16 @@ export function Contact({ role }: { role: RoleKey }) {
               Write email
             </a>
           </div>
-          <SocialLinks links={profile.links} className="mt-5 justify-center" />
-          <p className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px]">
-            <a className="link-quiet" href={pdf.href} download>
-              Resume PDF <span className="chev" aria-hidden>›</span>
-            </a>
-            <Link className="link-quiet" href="/resume">
-              Resume page <span className="chev" aria-hidden>›</span>
-            </Link>
-          </p>
+          {/* Divider: email above, the other ways to reach me below (D-66). */}
+          <div className="mt-7 border-t border-hairline pt-6">
+            <LinkChips
+              items={[
+                ...socialChips(profile.links, ["linkedin", "github", "whatsapp"]),
+                { name: "resume", href: pdf.href, label: "Resume PDF", download: true },
+              ]}
+              className="chips-grid"
+            />
+          </div>
         </div>
         </div>
         <figure className="reveal @container mt-14 md:mt-16 lg:mt-0">
