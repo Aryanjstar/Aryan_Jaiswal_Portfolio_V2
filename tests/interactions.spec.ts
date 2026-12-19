@@ -161,6 +161,54 @@ test.describe("phone layout (D-58)", () => {
   });
 });
 
+test.describe("desktop trim (D-61)", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("Exotel shows five bullets, then Show 5 more opens the rest", async ({ page }) => {
+    await page.goto("/");
+    const list = page.locator("#work [data-more]").first();
+    const more = list.getByRole("button", { name: "Show 5 more" });
+    await more.scrollIntoViewIfNeeded();
+    const desk = list.locator("[data-more-desk]");
+    const phoneOnly = list.locator("[data-more-extra]:not([data-more-desk])");
+    expect(await phoneOnly.count()).toBeGreaterThan(0);
+    for (const el of await phoneOnly.all()) await expect(el).toBeVisible();
+    await expect(desk.first()).toBeHidden();
+    await more.click();
+    await expect(list.getByRole("button", { name: "Show less" })).toHaveAttribute("aria-expanded", "true");
+    for (const el of await desk.all()) await expect(el).toBeVisible();
+  });
+
+  test("How I ship: every step becomes active as it is scrolled to", async ({ page }) => {
+    await page.goto("/");
+    const steps = page.locator(".ship-step");
+    const n = await steps.count();
+    for (let i = 0; i < n; i++) {
+      await steps.nth(i).evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+      await expect(steps.nth(i)).not.toHaveClass(/ship-dim/);
+    }
+  });
+
+  test("spec icons come from the cached sprite", async ({ page, request }) => {
+    await page.goto("/");
+    const href = await page.locator("#specs svg use").first().getAttribute("href");
+    expect(href).toMatch(/^\/icons\/specs\.svg\?v=\w+#/);
+    const res = await request.get(href!.split("#")[0]);
+    expect(res.ok()).toBe(true);
+    expect(res.headers()["content-type"]).toContain("image/svg+xml");
+    expect(await res.text()).toContain(`id="${href!.split("#")[1]}"`);
+  });
+
+  for (const scheme of ["light", "dark"] as const) {
+    test(`the page scrollbar follows the ${scheme} theme`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.goto("/");
+      const sc = await page.evaluate(() => getComputedStyle(document.documentElement).scrollbarColor);
+      expect(sc).toBe(scheme === "light" ? "rgb(193, 193, 198) rgb(255, 255, 255)" : "rgb(85, 85, 90) rgb(18, 18, 20)");
+    });
+  }
+});
+
 test.describe("globe (D-59)", () => {
   test.use({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
 

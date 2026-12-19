@@ -1,5 +1,6 @@
 import { specId, specs, USED_IN_LABELS } from "@/content/specs";
 import { SPEC_ICONS } from "@/lib/spec-icons";
+import { SPEC_SPRITE_URL } from "@/lib/spec-sprite";
 
 import { MoreGroup } from "./show-more";
 
@@ -43,7 +44,7 @@ export function TechSpecs() {
                       <span aria-hidden className="spec-icon mt-[3px] grid h-[18px] w-[18px] flex-none place-items-center">
                         {SPEC_ICONS[i.name] ? (
                           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                            <path d={SPEC_ICONS[i.name].path} />
+                            <use href={`${SPEC_SPRITE_URL}#${specId(i.name)}`} />
                           </svg>
                         ) : (
                           <span className="h-1.5 w-1.5 rounded-full bg-current" />

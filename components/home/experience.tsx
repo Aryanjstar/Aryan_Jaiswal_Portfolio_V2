@@ -10,6 +10,7 @@ import { ShowMore } from "./show-more";
 
 /** Bullets shown on phones before "Show more" (D-58). */
 const PHONE_BULLETS = 3;
+const DESK_BULLETS = 5;
 
 const PLACE: Record<string, string> = {
   "argus-autoloop": "argus exotel",
@@ -32,12 +33,17 @@ function BulletText({ b }: { b: Bullet }) {
 /** Dated Exotel block with a promotion connector, bullets highlighted by role (F3, I8), and an "Earlier" disclosure. */
 export function Experience({ role }: { role: RoleKey }) {
   // On phones: the current role's first bullets; the rest (and earlier roles) behind "Show more".
+  // On desktop (D-61): the first five, the rest behind the same button.
   const extra = (ri: number, bi: number) => ri > 0 || bi >= PHONE_BULLETS;
-  const hidden = exotel.roles.flatMap((r, ri) => r.bullets.filter((b, bi) => extra(ri, bi) && !matches(b.roles, role))).length;
+  const deskExtra = (ri: number, bi: number) => ri > 0 || bi >= DESK_BULLETS;
+  const count = (cut: (ri: number, bi: number) => boolean) =>
+    exotel.roles.flatMap((r, ri) => r.bullets.filter((b, bi) => cut(ri, bi) && !matches(b.roles, role))).length;
+  const hidden = count(extra);
+  const deskHidden = count(deskExtra);
   const roleShown = (ri: number) => ri === 0 || exotel.roles[ri].bullets.some((b) => matches(b.roles, role));
   return (
     <div className="space-y-4">
-      <ShowMore count={hidden} className="glow reveal rounded-[28px] bg-card p-6 md:p-10">
+      <ShowMore count={hidden} deskCount={deskHidden} className="glow reveal rounded-[28px] bg-card p-6 md:p-10">
       <article>
         <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
           <h3 className="text-[28px] font-semibold tracking-[-0.02em]">{exotel.company}</h3>
@@ -50,13 +56,13 @@ export function Experience({ role }: { role: RoleKey }) {
           {exotel.roles.map((r, ri) => (
             <li key={r.title} className="relative">
               {ri > 0 && (
-                <div {...(roleShown(ri) ? {} : { "data-more-extra": "" })} className="promo my-6 flex items-center gap-3 text-[13px] font-medium text-muted" aria-label={exotel.connector}>
+                <div {...(roleShown(ri) ? {} : { "data-more-extra": "", "data-more-desk": "" })} className="promo my-6 flex items-center gap-3 text-[13px] font-medium text-muted" aria-label={exotel.connector}>
                   <span className="promo-line" aria-hidden />
                   <span className="rounded-full bg-bg px-3 py-1">{exotel.connector} ↑</span>
                   <span className="promo-line" aria-hidden />
                 </div>
               )}
-              <div {...(roleShown(ri) ? {} : { "data-more-extra": "" })} className="flex flex-wrap items-baseline justify-between gap-x-4">
+              <div {...(roleShown(ri) ? {} : { "data-more-extra": "", "data-more-desk": "" })} className="flex flex-wrap items-baseline justify-between gap-x-4">
                 <h4 className="text-[19px] font-semibold tracking-[-0.01em] md:text-[21px]">{r.title}</h4>
                 <p className="mono text-[13px] text-muted">{r.dates}</p>
               </div>
@@ -65,6 +71,7 @@ export function Experience({ role }: { role: RoleKey }) {
                   <li
                     key={b.text}
                     {...(extra(ri, bi) ? { "data-more-extra": "" } : {})}
+                    {...(deskExtra(ri, bi) ? { "data-more-desk": "" } : {})}
                     data-place={b.caseStudy ? PLACE[b.caseStudy] : "exotel"}
                     className={cn("exp-bullet lens-item group relative rounded-[12px] py-2.5 pl-5 pr-3 text-[16px] leading-relaxed text-ink-2 md:text-[17px]", matches(b.roles, role) && "lens-match")}
                   >
