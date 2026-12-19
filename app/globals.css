@@ -156,6 +156,7 @@ p, li, dd { text-wrap: pretty; }
   transition: text-decoration-color var(--dur-fast) ease, text-decoration-thickness var(--dur-fast) ease;
 }
 .link-quiet { color: var(--link); text-decoration: none; }
+.social-icon { display: inline-block; vertical-align: -2px; margin-right: 6px; }
 
 .chev { display: inline-block; transition: transform var(--dur-ui) var(--ease-out); }
 

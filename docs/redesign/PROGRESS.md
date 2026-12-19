@@ -428,3 +428,6 @@ At Aryan's request the "Let's talk" avatar is now his X profile picture (@Aryanj
   - *Contact:* ≥ 1024 px two columns (contact left, globe right); the globe square rises by the 4 % gap above its drawn circle so circle top → caption bottom centres on photo top → email-card bottom (gaps 106/106 at 1024, 60/60 at 1280–1920). 390 unchanged (stacked).
   - *Palette:* light `#fff` / `#f6f6f4` / ink `#141414`; dark `#0a0a0a` / `#141414` / `#1d1d1d` / ink `#fafafa`. theme-color, globe fallbacks, scrollbar tint and the two tests that pin colours updated.
   - *Checks:* lint, typecheck, build, content guard, e2e 71/71 Chromium (axe in both themes included), budget / 149.7 KB gz (unchanged; the sweep loads on click). Firefox and WebKit not run in this container.
+- **D-64 (19 Dec 2026, Aryan)** — "Anywhere in the world", one-line contact body, 10+ in the hero, GitHub/LinkedIn marks.
+  - Contact body is one line at 768–1440 px (17 px at 1024, 21 px at 1440); two lines at 390. Hero at 390 still shows status and both actions above the fold.
+  - Checks: lint, typecheck, content guard, e2e 71/71 Chromium, budget / 149.7 KB gz.

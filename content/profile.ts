@@ -6,11 +6,11 @@ export const profile = {
   name: "Aryan Jaiswal",
   first: "Aryan",
   location: "Bangalore, India",
-  locationShort: "Based in Bangalore · open to anywhere in India or remote",
+  locationShort: "Based in Bangalore · open to roles anywhere in the world, happy to relocate",
   current: { title: "Forward Deployed Engineer", company: "Exotel", since: "Jun 2026" },
   eyebrow: "Forward Deployed Engineer at Exotel · CSE '26, IIIT Dharwad",
   // D-22: no list of tracks in public copy (Aryan, 3 Nov 2026).
-  status: "Open to new roles · anywhere in India or remote",
+  status: "Open to new roles · anywhere in the world",
   statusTip: "Replies within a day",
   headline: { before: "I build software that", accent: "ships", after: "to production." },
   identity:
@@ -48,7 +48,7 @@ export const profile = {
   contact: {
     heading: "Let's talk.",
     // D-22: the role list from CONTENT.md §11 is dropped from public copy.
-    body: "Hiring for an engineering role? Write to me. I reply within a day.",
+    body: "Hiring for your team? Write to me, I'll reply within a day.",
   },
   meta: {
     title: "Aryan Jaiswal: Software Engineer (AI · Backend · Full-stack · Cloud)",

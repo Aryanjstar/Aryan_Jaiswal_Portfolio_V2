@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { CopyEmail } from "@/components/site/copy-email";
+import { SocialIcon } from "@/components/site/social-icon";
 import { profile } from "@/content/profile";
 import { pdfFor, roles } from "@/content/roles";
 import type { RoleKey } from "@/content/schema";
@@ -31,7 +32,15 @@ export function Hero({ role }: { role: RoleKey }) {
         </h1>
 
         <p key={role} className="sub-line enter mx-auto mt-5 max-w-[680px] text-[17px] text-ink-2 md:mt-6 md:text-[19px]" style={i(3)}>
-          {r.sub}
+          {r.subStrong && r.sub.includes(r.subStrong) ? (
+            <>
+              {r.sub.split(r.subStrong)[0]}
+              <strong className="marker font-semibold text-ink">{r.subStrong}</strong>
+              {r.sub.split(r.subStrong)[1]}
+            </>
+          ) : (
+            r.sub
+          )}
         </p>
 
         <div className="enter mt-6 flex justify-center" style={i(4)}>
@@ -48,10 +57,10 @@ export function Hero({ role }: { role: RoleKey }) {
         </div>
         <div className="enter mt-4 flex items-center justify-center gap-6 text-[15px]" style={i(6)}>
           <a className="link-quiet" href={profile.links.github} target="_blank" rel="noopener noreferrer">
-            GitHub <span className="chev" aria-hidden>›</span>
+            <SocialIcon name="github" /> GitHub <span className="chev" aria-hidden>›</span>
           </a>
           <a className="link-quiet" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn <span className="chev" aria-hidden>›</span>
+            <SocialIcon name="linkedin" /> LinkedIn <span className="chev" aria-hidden>›</span>
           </a>
         </div>
 

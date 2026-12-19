@@ -10,6 +10,8 @@ type RoleDef = {
   article: "a" | "an";
   pdf: "general" | "sde" | "aiFde";
   sub: string;
+  /** Phrase inside `sub` set in the marker style (D-64). */
+  subStrong?: string;
 };
 
 export const roles: Record<RoleKey, RoleDef> = {
@@ -18,7 +20,8 @@ export const roles: Record<RoleKey, RoleDef> = {
     word: "software engineer",
     article: "a",
     pdf: "general",
-    sub: "Forward Deployed Engineer at Exotel and a CS grad from IIIT Dharwad ('26). I've shipped LLM voice agents to production, built the eval platform behind them, wired the integrations, automated the pipelines, and built full-stack products on the side.",
+    sub: "Forward Deployed Engineer at Exotel and a CS grad from IIIT Dharwad ('26). I've shipped 10+ LLM voice agents to production, built the eval platform behind them, wired the integrations, automated the pipelines, and built full-stack products on the side.",
+    subStrong: "10+ LLM voice agents",
   },
   sde: {
     label: "SDE / MTS",

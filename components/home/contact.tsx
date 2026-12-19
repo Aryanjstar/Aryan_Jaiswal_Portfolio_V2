@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { Globe } from "@/components/home/globe";
 import { CopyEmail } from "@/components/site/copy-email";
+import { SocialIcon } from "@/components/site/social-icon";
 import { Img } from "@/components/site/img";
 import { profile } from "@/content/profile";
 import { pdfFor, roles } from "@/content/roles";
@@ -22,7 +23,7 @@ export function Contact({ role }: { role: RoleKey }) {
           <h2 id="contact-title" className="display mt-6 text-[clamp(2.5rem,6vw,4.25rem)]">
             {profile.contact.heading}
           </h2>
-          <p className="mx-auto mt-4 max-w-[560px] text-balance text-[17px] text-ink-2 md:text-[21px]">{profile.contact.body}</p>
+          <p className="mx-auto mt-4 max-w-[560px] text-balance text-[17px] text-ink-2 md:text-[21px] lg:max-w-none lg:whitespace-nowrap lg:text-[clamp(17px,1.55vw,21px)]">{profile.contact.body}</p>
         </div>
 
         <div className="reveal mx-auto mt-10 max-w-[640px] rounded-[28px] bg-card-alt p-6 text-center md:p-10 glow">
@@ -36,10 +37,10 @@ export function Contact({ role }: { role: RoleKey }) {
           </div>
           <p className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px]">
             <a className="link-quiet" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
-              LinkedIn <span className="chev" aria-hidden>›</span>
+              <SocialIcon name="linkedin" /> LinkedIn <span className="chev" aria-hidden>›</span>
             </a>
             <a className="link-quiet" href={profile.links.github} target="_blank" rel="noopener noreferrer">
-              GitHub <span className="chev" aria-hidden>›</span>
+              <SocialIcon name="github" /> GitHub <span className="chev" aria-hidden>›</span>
             </a>
             <a className="link-quiet" href={pdf.href} download>
               Resume PDF <span className="chev" aria-hidden>›</span>

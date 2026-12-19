@@ -9,12 +9,12 @@ Conventions: `[roles: …]` tags feed the Role Lens (`sde`, `ai`, `backend`, `fr
 ## 1. Identity
 
 - **Name:** Aryan Jaiswal
-- **Location:** Bangalore, India (open to roles anywhere in India or remote; Aryan, 3 Nov 2026)
+- **Location:** Bangalore, India (open to roles anywhere in the world, happy to relocate; Aryan, 19 Dec 2026)
 - **Current:** Forward Deployed Engineer, Exotel (Jun 2026–Present)
 - **Education:** B.Tech, Computer Science and Engineering, IIIT Dharwad, 2022–2026, CGPA 7.76/10. Graduated May 2026.
 - **Email:** aryanjstar3@gmail.com (public). **Phone: do not publish** (see plan Q1).
 - **Links:** GitHub https://github.com/Aryanjstar · LinkedIn https://www.linkedin.com/in/aryanjstar · LeetCode https://leetcode.com/u/aryanjstar/ · GeeksforGeeks https://www.geeksforgeeks.org/profile/aryanjstar · X https://x.com/Aryanjstar · Instagram https://instagram.com/aryanjstar · Music Instagram https://www.instagram.com/notesbyaryan/
-- **Status pill:** `Open to new roles · anywhere in India or remote` (updated 3 Nov 2026)
+- **Status pill:** `Open to new roles · anywhere in the world` (updated 19 Dec 2026)
 - **Eyebrow:** `Forward Deployed Engineer at Exotel · CSE '26, IIIT Dharwad`
 
 ## 2. Hero copy
@@ -43,7 +43,7 @@ Conventions: `[roles: …]` tags feed the Role Lens (`sde`, `ai`, `backend`, `fr
 
 | Lens | Sub-line |
 |---|---|
-| all | Forward Deployed Engineer at Exotel and a CS grad from IIIT Dharwad ('26). I've shipped LLM voice agents to production, built the eval platform behind them, wired the integrations, automated the pipelines, and built full-stack products on the side. |
+| all | Forward Deployed Engineer at Exotel and a CS grad from IIIT Dharwad ('26). I've shipped **10+ LLM voice agents** to production, built the eval platform behind them, wired the integrations, automated the pipelines, and built full-stack products on the side. |
 | sde | CS grad (IIIT Dharwad '26) shipping production code since 2025: platform features, integrations and tooling at Exotel, plus 867 LeetCode problems and a COMSNETS 2026 paper. |
 | ai | 10+ LLM voice agents in production across 5 languages, an eval and prompt-optimization harness with chat → voice → real-call simulation, and multi-agent apps like AURA. |
 | backend | Signed integration routes, retries and guards, batching that took bulk loads from 25 to 2 minutes, and FastAPI/Redis services behind a voice-AI platform. |
@@ -259,9 +259,9 @@ Notes on old data to drop: the Tailwind `accent`/`pattern` gradient fields, emoj
 ## 11. Contact
 
 - Heading: "Let's talk."
-- Body: "Hiring for an entry-level engineering role — SDE, AI, backend, frontend, full-stack, DevOps/cloud or FDE? I reply within a day."
+- Body: "Hiring for your team? Write to me, I'll reply within a day." (Aryan, 19 Dec 2026; one line on desktop)
 - Email shown in full + Copy + "Write email" (`mailto:` subject: "Hi Aryan — <role> at <company>", role from the lens). LinkedIn › · GitHub › · Résumé ›.
-- "Based in Bangalore · open to anywhere in India or remote"
+- "Based in Bangalore · open to roles anywhere in the world, happy to relocate"
 
 ## 12. Footer
 
