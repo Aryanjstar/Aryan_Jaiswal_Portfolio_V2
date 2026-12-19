@@ -5,18 +5,27 @@ import { type ReactNode, useState } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * Phone-only "Show more" (D-58). The server HTML holds every item; on phones (with JS) CSS hides the ones
- * marked `data-more-extra` until this opens. Desktop and JS-off always show everything, and role-matched
- * items (`.lens-match`) are never hidden, so `count` should leave them out.
+ * "Show more" (D-58, D-61). The server HTML holds every item; with JS, CSS hides the ones marked
+ * `data-more-extra` on phones, and, when `deskCount` is given, the ones marked `data-more-desk` on wider screens,
+ * until this opens. JS-off always shows everything, and role-matched items (`.lens-match`) are never hidden, so
+ * the counts should leave them out.
  */
-export function ShowMore({ count, children, className }: { count: number; children: ReactNode; className?: string }) {
+export function ShowMore({ count, deskCount, children, className }: { count: number; deskCount?: number; children: ReactNode; className?: string }) {
   const [open, setOpen] = useState(false);
+  const desk = deskCount ?? 0;
   return (
-    <div data-more="" data-open={open || undefined} className={className}>
+    <div data-more="" data-desk={desk > 0 || undefined} data-open={open || undefined} className={className}>
       {children}
-      {count > 0 && (
+      {(count > 0 || desk > 0) && (
         <button type="button" className="more-btn" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-          {open ? "Show less" : `Show ${count} more`}
+          {open ? (
+            "Show less"
+          ) : (
+            <>
+              <span className="more-n-phone">{`Show ${count} more`}</span>
+              <span className="more-n-desk">{`Show ${desk} more`}</span>
+            </>
+          )}
           <span aria-hidden className={cn("chev", open ? "-rotate-90" : "rotate-90")}>
             ›
           </span>

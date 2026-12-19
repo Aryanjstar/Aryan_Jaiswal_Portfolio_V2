@@ -15,6 +15,7 @@
   --ink-2: #424245;
   --muted: #6e6e73;
   --hairline: #d2d2d7;
+  --scroll-thumb: #c1c1c6;
   --muted-on-soft: #5a5a5f;
   --blue: #0071e3;
   --blue-hover: #0077ed;
@@ -56,6 +57,7 @@
   --ink-2: #d1d1d6;
   --muted: #a1a1a6;
   --hairline: #38383a;
+  --scroll-thumb: #55555a;
   --muted-on-soft: #b4b4b9;
   --blue: #0071e3;
   --blue-hover: #0a7cf0;
@@ -303,6 +305,10 @@ a:focus-visible > .chev, .group:focus-within .chev { transform: translateX(3px);
   animation: none;
   mix-blend-mode: normal;
 }
+/* D-60: the sweep ends a few levels from the real palette; the swap crossfades those levels (symbiote.js). */
+html.theme-fade::view-transition-new(root) { animation: fade 180ms ease both; }
+/* The page scrollbar is drawn in theme colours so the sweep can tint it as it crosses (keep in step with SCROLL). */
+html { scrollbar-color: var(--scroll-thumb) var(--bg); }
 
 /* Role highlight (F3): matching items get a soft-blue wash + blue bar. Never hidden. */
 [data-lens] .lens-item { transition: opacity var(--dur-layout) ease, background-color var(--dur-layout) ease, box-shadow var(--dur-layout) ease; }
@@ -532,7 +538,7 @@ a:focus-visible > .chev, .group:focus-within .chev { transform: translateX(3px);
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .js .ship { display: grid; grid-template-columns: 1fr 1.05fr; gap: 4rem; }
   .js .ship-steps > * + * { margin-top: 0; }
-  .js .ship-step { display: flex; flex-direction: column; justify-content: center; min-height: 64vh; }
+  .js .ship-step { display: flex; flex-direction: column; justify-content: center; min-height: 44vh; }
   .js .ship-inline { display: none; }
   .js .ship-panel { display: block; }
   .js .ship-dim { opacity: 0.35; }
@@ -960,6 +966,22 @@ a.stage-link:active { transform: scale(0.97); }
      server HTML stays complete; role-matched items are never hidden.
    ------------------------------------------------------------------ */
 .more-btn, .more-head, .m-count { display: none; }
+.more-btn {
+  align-items: center; gap: 8px; margin-top: 16px;
+  min-height: 44px; padding: 0 18px; border-radius: 999px;
+  background: var(--bg); color: var(--link); font-size: 15px; font-weight: 500;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  transition: box-shadow var(--dur-fast) ease;
+}
+@media (hover: hover) and (pointer: fine) { .more-btn:hover { box-shadow: inset 0 0 0 1px var(--link); } }
+.more-n-desk { display: none; }
+/* Desktop light trim (D-61): only groups that opt in with `data-desk` (the Exotel card) fold on desktop. */
+@media (min-width: 768px) {
+  .more-n-phone { display: none; }
+  .more-n-desk { display: inline; }
+  .js [data-more][data-desk]:not([data-open]) [data-more-desk]:not(.lens-match) { display: none; }
+  .js [data-desk] > .more-btn { display: inline-flex; }
+}
 @media (max-width: 767px) {
   .m-gallery {
     position: relative;
@@ -983,12 +1005,7 @@ a.stage-link:active { transform: scale(0.97); }
   .m-count > span:first-child > span.is-on { background: var(--blue); }
 
   .js [data-more]:not([data-open]) [data-more-extra]:not(.lens-match) { display: none; }
-  .js .more-btn {
-    display: inline-flex; align-items: center; gap: 8px; margin-top: 16px;
-    min-height: 44px; padding: 0 18px; border-radius: 999px;
-    background: var(--bg); color: var(--link); font-size: 15px; font-weight: 500;
-    box-shadow: inset 0 0 0 1px var(--hairline);
-  }
+  .js .more-btn { display: inline-flex; }
   .js .more-title { display: none; }
   .js .more-head {
     display: flex; width: 100%; align-items: center; gap: 12px;
@@ -1011,3 +1028,12 @@ a.stage-link:active { transform: scale(0.97); }
   padding: 3px 8px; border-radius: 8px; font-size: 12px; font-weight: 500; white-space: nowrap;
   color: var(--ink); background: var(--bg); box-shadow: 0 0 0 1px var(--hairline);
 }
+
+/* Wide work tile (desktop): designed visuals sit in the middle of their half; screenshot frames keep bleeding off
+   the bottom edge. Without this the Argus waveform hugged the bottom and left the half looking empty. */
+@media (min-width: 768px) {
+  .tile-center > a:not(:has(.device)),
+  .tile-center > a:not(:has(.device)) > div { align-items: center; }
+  .tile-center .zoom-target:not(.device) { padding-top: 2rem; }
+}
+

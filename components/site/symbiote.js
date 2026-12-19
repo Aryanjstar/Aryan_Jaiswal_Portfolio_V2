@@ -1,7 +1,9 @@
 // Symbiote · Copyright (c) 2026 Vishal Kaithoju · MIT License · https://github.com/vishalx0707/symbiote
 // Adapted for aryanjaiswal.in: the drawing code below `layer()` is the original, except that the wash skips canvases
-// marked `data-symbiote-wash` (transparent artwork like the globe). The runner differs: it does not own the button or
-// storage (next-themes does); it animates, swaps the theme in one frame, then calls `onDone` with the final choice.
+// marked `data-symbiote-wash` (transparent artwork like the globe) and lands on this site's palette: a pure invert
+// plus a small "lift" layer, because the dark theme is invert(light) + rgb(18 18 20) (D-60). The runner differs: it
+// does not own the button or storage (next-themes does); it tints the page scrollbar as the sweep crosses it, swaps
+// the theme in one frame (crossfading the last few levels where View Transitions exist), then calls `onDone`.
 // Loaded on demand from the theme toggle, so it costs nothing on first load.
 
 /**
@@ -18,12 +20,17 @@ export function sweep(button, dark, onDone) {
   const ms = mobile ? (dark ? 1280 : 1140) : dark ? 1780 : 1620
   const rect = button.getBoundingClientRect()
   const wash = layer('wash')
+  // The lift needs `plus-lighter`; without it the sweep still works and lands a few levels off (as before D-60).
+  const lift = CSS.supports('mix-blend-mode', 'plus-lighter') ? layer('lift') : null
   const ink = layer('ink')
+  const root = document.documentElement
+  const ox = rect.left + rect.width / 2,
+    oy = rect.top + rect.height / 2
   const events = new AbortController()
   const state = { dark }
   let frame, timeout, done = false
 
-  function finish(value = state.dark) {
+  function finish(value = state.dark, natural = false) {
     if (done) return
     done = true
     events.abort()
@@ -32,18 +39,34 @@ export function sweep(button, dark, onDone) {
     // Swap the real theme and drop the canvases in the same frame. If the wash outlived the swap by even one
     // frame, the page would be inverted twice and flash the old theme (D-56). Colour transitions are held
     // off for the swap so nothing fades in from the old palette afterwards.
-    const still = document.createElement('style')
-    still.textContent = '*,*::before,*::after{transition:none!important}'
-    document.head.append(still)
-    const root = document.documentElement
-    root.dataset.theme = value ? 'dark' : 'light'
-    root.style.colorScheme = value ? 'dark' : 'light'
-    wash.remove()
-    ink.remove()
-    wash.width = ink.width = 0
-    void getComputedStyle(document.body).color
-    onDone(value)
-    requestAnimationFrame(() => requestAnimationFrame(() => still.remove()))
+    const swap = () => {
+      const still = document.createElement('style')
+      still.textContent = '*,*::before,*::after{transition:none!important}'
+      document.head.append(still)
+      root.dataset.theme = value ? 'dark' : 'light'
+      root.style.colorScheme = value ? 'dark' : 'light'
+      root.style.scrollbarColor = ''
+      for (const canvas of [wash, lift, ink]) {
+        if (!canvas) continue
+        canvas.remove()
+        canvas.width = 0
+      }
+      void getComputedStyle(document.body).color
+      onDone(value)
+      requestAnimationFrame(() => requestAnimationFrame(() => still.remove()))
+    }
+    // A sweep that ran to its end already shows the new theme to within a few levels (white cards on grey,
+    // blue links); a short crossfade carries those last levels instead of a step. Interrupted sweeps swap at once.
+    if (natural && document.startViewTransition && !document.hidden) {
+      root.classList.add('theme-fade')
+      try {
+        document.startViewTransition(swap).finished.finally(() => root.classList.remove('theme-fade'))
+        return
+      } catch {
+        root.classList.remove('theme-fade')
+      }
+    }
+    swap()
   }
   const resetTimeout = () => {
     clearTimeout(timeout)
@@ -52,17 +75,36 @@ export function sweep(button, dark, onDone) {
 
   let render
   try {
-    render = makeField(ink, wash, rect.left + rect.width / 2, rect.top + rect.height / 2, dark, mobile)
+    render = makeField(ink, wash, lift, ox, oy, dark, mobile)
   } catch {
     render = null
   }
   if (!render) return null
-  document.body.append(wash, ink)
+  document.body.append(...[wash, lift, ink].filter(Boolean))
   const settle = () => finish()
   const passive = { signal: events.signal, passive: true }
   for (const event of ['resize', 'scroll', 'pagehide']) window.addEventListener(event, settle, passive)
   document.addEventListener('visibilitychange', settle, passive)
   window.visualViewport?.addEventListener('resize', settle, passive)
+
+  // The page scrollbar is drawn by the browser, outside the canvases. Tint it by how much of the right edge the
+  // dark side of the sweep (always inside the circle) covers, so it changes with the wave instead of at the end.
+  // Phones use overlay scrollbars, so skip the per-frame style write there.
+  const far = Math.hypot(Math.max(ox, root.clientWidth - ox), Math.max(oy, root.clientHeight - oy))
+  let lastTint = -1
+  function tintScrollbar(t) {
+    if (mobile) return
+    const w = root.clientWidth,
+      h = root.clientHeight
+    const radius = (far + 8) * (0.62 * t + 0.38 * smooth(t))
+    const dx = w - ox
+    const half = radius > Math.abs(dx) ? Math.sqrt(radius * radius - dx * dx) : 0
+    const covered = clamp((Math.min(h, oy + half) - Math.max(0, oy - half)) / h)
+    const k = Math.round(covered * 48) / 48
+    if (k === lastTint) return
+    lastTint = k
+    root.style.scrollbarColor = `${mix(SCROLL.light.thumb, SCROLL.dark.thumb, k)} ${mix(SCROLL.light.track, SCROLL.dark.track, k)}`
+  }
 
   let previous = performance.now()
   let progress = dark ? 0 : 1
@@ -73,9 +115,10 @@ export function sweep(button, dark, onDone) {
     if (elapsed >= 15) {
       previous = now
       progress = clamp(progress + (state.dark ? elapsed : -elapsed) / ms)
-      if (progress === 0 || progress === 1) return finish()
+      if (progress === 0 || progress === 1) return finish(state.dark, true)
       try {
         render(progress)
+        tintScrollbar(progress)
       } catch {
         return finish()
       }
@@ -110,16 +153,29 @@ function layer(name) {
     border: '0',
     padding: '0',
     background: 'transparent',
-    mixBlendMode: name === 'wash' ? 'difference' : 'normal',
+    mixBlendMode: name === 'wash' ? 'difference' : name === 'lift' ? 'plus-lighter' : 'normal',
   })
   return canvas
 }
 
+// Page scrollbar colours per theme; keep in step with `--scroll-thumb` / `--bg` in app/globals.css.
+const SCROLL = {
+  light: { thumb: [193, 193, 198], track: [255, 255, 255] },
+  dark: { thumb: [85, 85, 90], track: [18, 18, 20] },
+}
+function mix(a, b, k) {
+  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(' ')})`
+}
+
 // Keep artwork in its original colors. Measure visible rectangles once per sweep.
-function makeWash(canvas, spreading, w, h) {
+// The wash inverts (difference with white); the lift adds rgb(18 18 20) on top, which turns the inverse of one
+// theme into the other theme's actual colours (D-60). Both skip the same holes.
+function makeWash(canvas, liftCanvas, spreading, w, h) {
   const ctx = canvas.getContext('2d', { willReadFrequently: true })
   if (!ctx) return null
   ctx.scale(canvas.width / w, canvas.height / h)
+  const lctx = liftCanvas?.getContext('2d')
+  if (lctx) lctx.scale(liftCanvas.width / w, liftCanvas.height / h)
   const holes = []
   // Solid-blue controls with white text look the same in both themes, so they keep their colour instead of
   // inverting to orange mid-sweep. Holes follow each element's corner radius.
@@ -130,22 +186,27 @@ function makeWash(canvas, spreading, w, h) {
     const radius = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, r.width / 2, r.height / 2)
     holes.push([r.left, r.top, r.width, r.height, radius])
   }
-  return (boundary) => {
-    ctx.clearRect(0, 0, w, h)
-    ctx.save()
-    if (!spreading) boundary.rect(0, 0, w, h)
-    ctx.clip(boundary, 'evenodd')
-    ctx.fillStyle = spreading ? '#f5f5f5' : '#ffffff'
-    ctx.fillRect(0, 0, w, h)
-    ctx.globalCompositeOperation = 'destination-out'
+  const paint = (c, boundary, color) => {
+    c.clearRect(0, 0, w, h)
+    c.save()
+    c.clip(boundary, 'evenodd')
+    c.fillStyle = color
+    c.fillRect(0, 0, w, h)
+    c.globalCompositeOperation = 'destination-out'
     for (const [x, y, hw, hh, radius] of holes) {
-      if (radius && ctx.roundRect) {
-        ctx.beginPath()
-        ctx.roundRect(x, y, hw, hh, radius)
-        ctx.fill()
-      } else ctx.clearRect(x, y, hw, hh)
+      if (radius && c.roundRect) {
+        c.beginPath()
+        c.roundRect(x, y, hw, hh, radius)
+        c.fill()
+      } else c.clearRect(x, y, hw, hh)
     }
-    ctx.restore()
+    c.restore()
+  }
+  return (boundary) => {
+    if (!spreading) boundary.rect(0, 0, w, h)
+    // Without the lift, keep the original's slightly grey wash going dark so it stays close to the palette.
+    paint(ctx, boundary, lctx || !spreading ? '#ffffff' : '#f5f5f5')
+    if (lctx) paint(lctx, boundary, 'rgb(18 18 20)')
   }
 }
 
@@ -218,7 +279,7 @@ function coat(c, points, closed = false) {
   ribbon(c, points, '#8e9bae', 0.7, (p) => 0.032 * smooth(0.75 - p.light + 0.32 * cos(p.phase)), closed)
 }
 
-function makeField(canvas, wash, x, y, spreading, mobile) {
+function makeField(canvas, wash, lift, x, y, spreading, mobile) {
   const root = document.documentElement
   const w = root.clientWidth,
     h = root.clientHeight
@@ -229,8 +290,12 @@ function makeField(canvas, wash, x, y, spreading, mobile) {
   const dpr = min(1.25, devicePixelRatio, Math.sqrt((mobile ? 540000 : 1250000) / (w * h)))
   canvas.width = wash.width = Math.ceil(w * dpr)
   canvas.height = wash.height = Math.ceil(h * dpr)
+  if (lift) {
+    lift.width = wash.width
+    lift.height = wash.height
+  }
   const c = canvas.getContext('2d', { willReadFrequently: true })
-  const shade = makeWash(wash, spreading, w, h)
+  const shade = makeWash(wash, lift, spreading, w, h)
   if (!c || !shade) return null
   c.scale(canvas.width / w, canvas.height / h)
   const count = mobile ? 36 : 54

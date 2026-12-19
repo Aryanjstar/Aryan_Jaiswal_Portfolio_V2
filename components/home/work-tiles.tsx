@@ -68,7 +68,7 @@ export function WorkTiles({ studies, role }: { studies: CaseStudy[]; role: RoleK
                   )}
                 </p>
               </div>
-              <div className={cn("zoom-media relative flex flex-1", wide ? "items-end md:items-center" : "items-end")}>
+              <div className={cn("zoom-media relative flex flex-1", wide ? "tile-center items-end md:items-center" : "items-end")}>
                 {/* Mouse/touch target for the visual half; the title link is the keyboard/screen-reader target. */}
                 <Link href={`/work/${c.slug}`} tabIndex={-1} aria-hidden className="flex w-full items-end self-stretch">
                   {/* Morphs into the case-study hero on navigation (React ViewTransition; plain navigation without support). */}
