@@ -232,7 +232,7 @@ export default function GlobeCanvas({ label }: { label: string }) {
       aria-label={`${label}. Drag, or use the arrow keys, to rotate. Home resets.`}
       className="globe-box relative aspect-square w-full cursor-grab rounded-full outline-offset-4 active:cursor-grabbing"
     >
-      <canvas ref={canvas} aria-hidden className="absolute inset-0 h-full w-full touch-pan-y select-none" />
+      <canvas ref={canvas} aria-hidden data-symbiote-wash className="absolute inset-0 h-full w-full touch-pan-y select-none" />
     </div>
   );
 }
