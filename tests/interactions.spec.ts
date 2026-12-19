@@ -118,12 +118,70 @@ test.describe("touch", () => {
 
   test("I12 tap pins a spec (focus), I19 music card buttons reachable, ⌘K opens from the search icon", async ({ page }) => {
     await page.goto("/");
+    // On phones the spec groups are disclosures (D-58): open the group, then the same check as before.
+    await page.getByRole("button", { name: /^Cloud & DevOps/ }).tap();
     await page.locator('.spec[data-spec="docker"]').tap();
     await expect(page.locator('.spec[data-spec="docker"]')).toBeFocused();
     await page.getByRole("button", { name: "Open command palette", exact: true }).tap();
     await expect(page.getByRole("dialog", { name: "Command palette" })).toBeVisible();
     await page.goto("/notesbyaryan");
     await expect(page.getByRole("link", { name: /watch on instagram/i }).first()).toBeVisible();
+  });
+});
+
+test.describe("phone layout (D-58)", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test("the homepage stays short, and Show more opens its items", async ({ page }) => {
+    await page.goto("/");
+    // 26.9 screens before D-58, about 14.3 after; fail if it creeps back up.
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(15 * 844);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+
+    const list = page.locator("section", { has: page.getByRole("heading", { name: "Built on the side." }) }).locator("[data-more]");
+    const more = list.getByRole("button", { name: /^Show \d+ more/ });
+    await more.scrollIntoViewIfNeeded();
+    await expect(more).toHaveAttribute("aria-expanded", "false");
+    const extra = list.locator("li[data-more-extra]");
+    expect(await extra.count()).toBeGreaterThan(0);
+    await expect(extra.first()).toBeHidden();
+    await more.tap();
+    await expect(list.getByRole("button", { name: /^Show less/ })).toHaveAttribute("aria-expanded", "true");
+    for (const li of await extra.all()) await expect(li).toBeVisible();
+  });
+
+  test("swipe galleries show where you are", async ({ page }) => {
+    await page.goto("/");
+    const row = page.locator("#work-tiles");
+    await row.scrollIntoViewIfNeeded();
+    const count = page.locator("#work-tiles + .m-count");
+    await expect(count).toContainText("1 / 5");
+    await row.evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: "instant" }));
+    await expect(count).toContainText("5 / 5");
+  });
+});
+
+test.describe("globe (D-59)", () => {
+  test.use({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
+
+  test("click names the country, Enter names the one in front, Esc clears", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#contact").scrollIntoViewIfNeeded();
+    const globe = page.locator(".globe-box");
+    await globe.scrollIntoViewIfNeeded();
+    const live = page.locator(".globe-box [aria-live]");
+    // At rest (no spin under reduced motion) the point in front is in southern India.
+    const box = (await globe.boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(live).toHaveText(/^India, [\d,]+ km from Bangalore$/);
+    await expect(page.locator(".globe-chip")).toContainText("India");
+    await page.keyboard.press("Escape");
+    await expect(live).toHaveText("");
+    await globe.focus();
+    await page.keyboard.press("Enter");
+    await expect(live).toHaveText(/^India, /);
+    await page.keyboard.press("Escape");
+    await expect(live).toHaveText("");
   });
 });
 

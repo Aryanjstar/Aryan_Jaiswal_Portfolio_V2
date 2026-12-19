@@ -13,7 +13,7 @@ The music list lives in `content/music.json` (array order = display order on `/n
 |---|---|---|
 | Reel link | yes | Any form: `/reel/`, `/p/`, with `?igsh=` etc. The script normalises it. |
 | Title | yes | Song name as it should appear, e.g. `Tum Se Hi` |
-| Position | yes | 1 = first on the page. If he doesn't say, ask. Default would be the end. |
+| Position | yes | 1 = first on the page. **Positions 1–3 are his homepage picks** (CONTENT.md §10.1): never put a new cover there unless he names that position. If he doesn't say, ask; the default is right after the picks (position 4) or the end, as he prefers. |
 | Hindi / poetic line | optional | Shown above the title, e.g. `मोहब्बत की वो एक धुन` |
 | Description | optional | First caption line, emoji welcome, e.g. `Aashiqui 2 feels 🫶🏻` |
 | Vibe | optional | Second line with the ✦, e.g. `Ab tum hi ho… zindagi ab tum hi ho` |

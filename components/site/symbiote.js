@@ -1,6 +1,7 @@
 // Symbiote · Copyright (c) 2026 Vishal Kaithoju · MIT License · https://github.com/vishalx0707/symbiote
-// Adapted for aryanjaiswal.in: the drawing code below `layer()` is the original. Only the runner differs: it does not
-// own the button, storage or `data-theme` (next-themes does); it animates, then calls `onDone` with the final choice.
+// Adapted for aryanjaiswal.in: the drawing code below `layer()` is the original, except that the wash skips canvases
+// marked `data-symbiote-wash` (transparent artwork like the globe). The runner differs: it does not own the button or
+// storage (next-themes does); it animates, swaps the theme in one frame, then calls `onDone` with the final choice.
 // Loaded on demand from the theme toggle, so it costs nothing on first load.
 
 /**
@@ -28,15 +29,21 @@ export function sweep(button, dark, onDone) {
     events.abort()
     clearTimeout(timeout)
     cancelAnimationFrame(frame)
-    // Set the real theme before the canvases go, so no frame shows the old theme.
-    document.documentElement.dataset.theme = value ? 'dark' : 'light'
-    document.documentElement.style.colorScheme = value ? 'dark' : 'light'
+    // Swap the real theme and drop the canvases in the same frame. If the wash outlived the swap by even one
+    // frame, the page would be inverted twice and flash the old theme (D-56). Colour transitions are held
+    // off for the swap so nothing fades in from the old palette afterwards.
+    const still = document.createElement('style')
+    still.textContent = '*,*::before,*::after{transition:none!important}'
+    document.head.append(still)
+    const root = document.documentElement
+    root.dataset.theme = value ? 'dark' : 'light'
+    root.style.colorScheme = value ? 'dark' : 'light'
+    wash.remove()
+    ink.remove()
+    wash.width = ink.width = 0
+    void getComputedStyle(document.body).color
     onDone(value)
-    requestAnimationFrame(() => {
-      wash.remove()
-      ink.remove()
-      wash.width = ink.width = 0
-    })
+    requestAnimationFrame(() => requestAnimationFrame(() => still.remove()))
   }
   const resetTimeout = () => {
     clearTimeout(timeout)
@@ -114,10 +121,14 @@ function makeWash(canvas, spreading, w, h) {
   if (!ctx) return null
   ctx.scale(canvas.width / w, canvas.height / h)
   const holes = []
-  for (const el of document.querySelectorAll('img,video,canvas,[data-symbiote-ignore]')) {
+  // Solid-blue controls with white text look the same in both themes, so they keep their colour instead of
+  // inverting to orange mid-sweep. Holes follow each element's corner radius.
+  const keep = 'img,video,canvas:not([data-symbiote-wash]),.btn-primary,.bg-blue.text-white,[data-symbiote-ignore]'
+  for (const el of document.querySelectorAll(keep)) {
     const r = el.getBoundingClientRect()
-    if (r.bottom <= 0 || r.top >= h || r.right <= 0 || r.left >= w) continue
-    holes.push([r.left, r.top, r.width, r.height])
+    if (!r.width || r.bottom <= 0 || r.top >= h || r.right <= 0 || r.left >= w) continue
+    const radius = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, r.width / 2, r.height / 2)
+    holes.push([r.left, r.top, r.width, r.height, radius])
   }
   return (boundary) => {
     ctx.clearRect(0, 0, w, h)
@@ -126,7 +137,14 @@ function makeWash(canvas, spreading, w, h) {
     ctx.clip(boundary, 'evenodd')
     ctx.fillStyle = spreading ? '#f5f5f5' : '#ffffff'
     ctx.fillRect(0, 0, w, h)
-    for (const hole of holes) ctx.clearRect(...hole)
+    ctx.globalCompositeOperation = 'destination-out'
+    for (const [x, y, hw, hh, radius] of holes) {
+      if (radius && ctx.roundRect) {
+        ctx.beginPath()
+        ctx.roundRect(x, y, hw, hh, radius)
+        ctx.fill()
+      } else ctx.clearRect(x, y, hw, hh)
+    }
     ctx.restore()
   }
 }

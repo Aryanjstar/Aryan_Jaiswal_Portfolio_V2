@@ -201,9 +201,10 @@ Only list an item if at least one experience bullet or project uses it (Linux: c
 - Sub: "When the terminal goes quiet, the mic comes on. A few from notesbyaryan:" (Aryan, 3 Nov 2026: no language named, less direct)
 - Homepage shows **pins 1–3** (Aryan's order, below); `/notesbyaryan` shows all 26.
 
-### 10.1 Song list — Aryan's pinned order (3 Nov 2026). This order IS the display order.
+### 10.1 Song list — Aryan's pinned order (3 Nov 2026; top 4 reordered 19 Dec 2026). This order IS the display order.
 
 Rules:
+- **Top picks (Aryan, 19 Dec 2026):** 1 I Think They Call This Love, 2 Khat, 3 Mere Nishaan (the homepage's three), then 4 Khamoshiyan; everything else keeps its order. Covers added later go after the picks unless Aryan names a position.
 - **Display order = this table's order**, top to bottom, on `/notesbyaryan` (default view "Aryan's picks") and on the homepage (first 3). An optional "Newest first" sort may exist, but the default is this order.
 - In Aryan's message, item 8 contained two songs ("Khat" and "Kyun Main Jaagoon"), so there are **26 positions**. If a song ever appears twice in a future list, the **first occurrence** sets its position.
 - **URLs:** store the canonical form `https://www.instagram.com/reel/<code>/` only. Strip share-tracking query strings (`?xtok=…`, `?dlrf=…`, `?srtk=…`, etc.) and convert old `/p/` links to `/reel/`.
@@ -215,13 +216,13 @@ Rules:
 | # | Title (display) | Reel code | Canonical URL | postedAt (from ID) | Status | Original artist | Lang | Place / note | Existing caption to reuse |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | I Think They Call This Love | DXN6uE9D6az | https://www.instagram.com/reel/DXN6uE9D6az/ | 2026-04-17 | in codebase | Matthew i-Field / Elliot James Reay | en | — | "English cover" · "When love finds its own language" |
-| 2 | Mujhe Tum Nazar Se | DR0dnM5k46A | https://www.instagram.com/reel/DR0dnM5k46A/ | 2025-12-04 | in codebase | Mehdi Hassan | hi | — | "Soulful cover" · "When words fail, music speaks" |
-| 3 | Khamoshiyan | DSAwZVzk950 | https://www.instagram.com/reel/DSAwZVzk950/ | 2025-12-08 | in codebase (was `/p/`) | Arijit Singh | hi | — | "खामोशियाँ आकाश है, तुम उड़ने तो आओ ज़रा" |
-| 4 | Aankhein Teri — "Some songs aren't sung" | DenuMfvBtsX | https://www.instagram.com/reel/DenuMfvBtsX/ | 2026-10-18 | **new** | TODO(aryan) | hi | — | — (Aryan's label: "some songs aren't sung"; confirm title vs subtitle) |
-| 5 | Mere Nisha | Db-_Dm3ywoB | https://www.instagram.com/reel/Db-_Dm3ywoB/ | 2026-08-13 | **new** | TODO(aryan) | hi | — | — |
-| 6 | Main Hoon Saath Tere | DbvpI3LvATl | https://www.instagram.com/reel/DbvpI3LvATl/ | 2026-08-07 | **new** | TODO(aryan) | hi | — | — |
-| 7 | Tum Se Hi | DYxNJAQvLvE | https://www.instagram.com/reel/DYxNJAQvLvE/ | 2026-05-25 | **new** | TODO(aryan) | hi | — | — |
-| 8 | Khat | DUs_-siD7CG | https://www.instagram.com/reel/DUs_-siD7CG/ | 2026-02-13 | in codebase | Navjot Ahuja | hi | — | "Love is choosing the same person… every single day" |
+| 2 | Khat | DUs_-siD7CG | https://www.instagram.com/reel/DUs_-siD7CG/ | 2026-02-13 | in codebase | Navjot Ahuja | hi | — | "Love is choosing the same person… every single day" |
+| 3 | Mere Nisha | Db-_Dm3ywoB | https://www.instagram.com/reel/Db-_Dm3ywoB/ | 2026-08-13 | **new** | TODO(aryan) | hi | — | — |
+| 4 | Khamoshiyan | DSAwZVzk950 | https://www.instagram.com/reel/DSAwZVzk950/ | 2025-12-08 | in codebase (was `/p/`) | Arijit Singh | hi | — | "खामोशियाँ आकाश है, तुम उड़ने तो आओ ज़रा" |
+| 5 | Mujhe Tum Nazar Se | DR0dnM5k46A | https://www.instagram.com/reel/DR0dnM5k46A/ | 2025-12-04 | in codebase | Mehdi Hassan | hi | — | "Soulful cover" · "When words fail, music speaks" |
+| 6 | Aankhein Teri — "Some songs aren't sung" | DenuMfvBtsX | https://www.instagram.com/reel/DenuMfvBtsX/ | 2026-10-18 | **new** | TODO(aryan) | hi | — | — (Aryan's label: "some songs aren't sung"; confirm title vs subtitle) |
+| 7 | Main Hoon Saath Tere | DbvpI3LvATl | https://www.instagram.com/reel/DbvpI3LvATl/ | 2026-08-07 | **new** | TODO(aryan) | hi | — | — |
+| 8 | Tum Se Hi | DYxNJAQvLvE | https://www.instagram.com/reel/DYxNJAQvLvE/ | 2026-05-25 | **new** | TODO(aryan) | hi | — | — |
 | 9 | Kyun Main Jaagoon | DfPccrMyWN8 | https://www.instagram.com/reel/DfPccrMyWN8/ | 2026-11-02 | **new** | TODO(aryan) | hi | — | — |
 | 10 | Aawara Angaara | DWeKxNJj764 | https://www.instagram.com/reel/DWeKxNJj764/ | 2026-03-29 | in codebase (was titled "Angaara") | Faheem Abdullah / A.R. Rahman (as in old data; confirm) | hi | — | "मैंने इश्क़ सिखा, मैंने प्यार सिखा" |
 | 11 | Main Rahoon Ya Na Rahoon | DT-qnIpD2Eb | https://www.instagram.com/reel/DT-qnIpD2Eb/ | 2026-01-26 | in codebase (was `/p/`) | Armaan Malik | hi | Nandi Hills, Bangalore (live) | "कुछ कहूँ या ना कहूँ, तुम मुझको सदा सुनते रहना" |

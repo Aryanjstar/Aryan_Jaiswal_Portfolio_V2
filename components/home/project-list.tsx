@@ -5,6 +5,11 @@ import { useRef, useState } from "react";
 import type { Project } from "@/content/schema";
 import { cn } from "@/lib/cn";
 
+import { ShowMore } from "./show-more";
+
+/** Rows shown on phones before "Show more" (D-58). */
+const PHONE_ROWS = 3;
+
 const PLACE: Record<string, string> = {
   "ai-career-navigator": "career-navigator",
   myriox: "myriox",
@@ -53,13 +58,15 @@ export function ProjectList({ projects, matchSlugs }: { projects: Project[]; mat
         if (!e.currentTarget.contains(e.relatedTarget as Node)) setHover(null);
       }}
     >
+      <ShowMore count={projects.filter((p, i) => i >= PHONE_ROWS && !matchSlugs.includes(p.slug)).length}>
       <ul className="-mx-3 divide-y divide-hairline border-y border-hairline">
-        {projects.map((p) => {
+        {projects.map((p, i) => {
           const primary = p.links[0];
           return (
             <li
               key={p.slug}
               data-place={PLACE[p.slug]}
+              {...(i >= PHONE_ROWS ? { "data-more-extra": "" } : {})}
               onPointerEnter={(e) => {
                 if (e.pointerType !== "mouse") return;
                 if (!hover) {
@@ -110,6 +117,7 @@ export function ProjectList({ projects, matchSlugs }: { projects: Project[]; mat
           );
         })}
       </ul>
+      </ShowMore>
 
       <div
         ref={card}

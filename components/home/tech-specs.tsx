@@ -1,6 +1,8 @@
 import { specId, specs, USED_IN_LABELS } from "@/content/specs";
 import { SPEC_ICONS } from "@/lib/spec-icons";
 
+import { MoreGroup } from "./show-more";
+
 /** Brand tint on hover, unless the brand colour is near-black/white (it would vanish in one theme). */
 function tint(hex: string) {
   const n = parseInt(hex.slice(1), 16);
@@ -26,10 +28,9 @@ export function TechSpecs() {
     <>
       <style>{rules}</style>
       <dl className="divide-y divide-hairline border-y border-hairline">
-        {specs.map((g) => (
-          <div key={g.group} className="reveal grid gap-3 py-6 md:grid-cols-[220px_1fr] md:gap-10 md:py-8">
-            <dt className="text-[17px] font-semibold md:text-[19px]">{g.group}</dt>
-            <dd>
+        {specs.map((g, gi) => (
+          // On phones each group is a disclosure; the first starts open (D-58). Desktop is unchanged.
+          <MoreGroup key={g.group} title={g.group} count={g.items.length} defaultOpen={gi === 0}>
               <ul className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
                 {g.items.map((i) => (
                   <li key={i.name}>
@@ -58,8 +59,7 @@ export function TechSpecs() {
                   </li>
                 ))}
               </ul>
-            </dd>
-          </div>
+          </MoreGroup>
         ))}
       </dl>
     </>

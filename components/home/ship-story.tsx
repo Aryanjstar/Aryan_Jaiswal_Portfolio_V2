@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ShipStep } from "@/content/ship";
 import { cn } from "@/lib/cn";
 
+import { GalleryCount } from "./gallery-count";
 import { ShipArtifactCard } from "./ship-artifact";
 
 /**
@@ -34,7 +35,7 @@ export function ShipStory({ steps }: { steps: ShipStep[] }) {
 
   return (
     <div className="ship">
-      <ol className="ship-steps">
+      <ol id="ship-steps" className="ship-steps m-gallery" aria-label="Six steps, swipe for the next">
         {steps.map((s, i) => (
           <li
             key={s.id}
@@ -42,7 +43,7 @@ export function ShipStory({ steps }: { steps: ShipStep[] }) {
               refs.current[i] = el;
             }}
             data-idx={i}
-            className={cn("ship-step reveal", active !== i && "ship-dim")}
+            className={cn("ship-step reveal max-md:rounded-[28px] max-md:bg-bg max-md:p-5", active !== i && "ship-dim")}
           >
             <div>
               <p className="mono text-[13px] text-muted">0{i + 1}</p>
@@ -65,6 +66,7 @@ export function ShipStory({ steps }: { steps: ShipStep[] }) {
           </li>
         ))}
       </ol>
+      <GalleryCount target="ship-steps" total={steps.length} />
 
       <div className="ship-panel relative" aria-hidden>
         <div className="sticky top-[calc(50vh-150px)]">
