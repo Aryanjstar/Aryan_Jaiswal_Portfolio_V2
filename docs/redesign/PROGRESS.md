@@ -423,3 +423,39 @@ At Aryan's request the "Let's talk" avatar is now his X profile picture (@Aryanj
   - *Bytes:* homepage HTML 410 → 310 KB raw, 91.7 → 43.7 KB gzipped. Hero at 1440 pixel-identical to main in both themes after the font changes. Budget: / 149.7 KB gz (main 149.6; tight margin, worth watching).
   - *Checks:* lint, typecheck, content guard, e2e 85/85 Chromium + Firefox and 85/85 WebKit at `--cpus=1`. New tests: Exotel desktop Show 5 more, every ship step activates, spec sprite served as SVG with the referenced symbol, root `scrollbar-color` per theme.
   - *DNS:* pending Aryan's switch to Netlify DNS; verify NS, apex geo-routing, HTTPS and TTFB afterwards.
+- **D-63 (19 Dec 2026, Aryan)** — Blue through the sweep, side-by-side contact, Vishal's neutrals.
+  - *Sweep:* mid-sweep frames at 1440 both directions show links, the role word and the logo in blue (before: orange). The green status dot now reads blue mid-sweep instead of magenta; it lands green as before.
+  - *Contact:* ≥ 1024 px two columns (contact left, globe right); the globe square rises by the 4 % gap above its drawn circle so circle top → caption bottom centres on photo top → email-card bottom (gaps 106/106 at 1024, 60/60 at 1280–1920). 390 unchanged (stacked).
+  - *Palette:* light `#fff` / `#f6f6f4` / ink `#141414`; dark `#0a0a0a` / `#141414` / `#1d1d1d` / ink `#fafafa`. theme-color, globe fallbacks, scrollbar tint and the two tests that pin colours updated.
+  - *Checks:* lint, typecheck, build, content guard, e2e 71/71 Chromium (axe in both themes included), budget / 149.7 KB gz (unchanged; the sweep loads on click). Firefox and WebKit not run in this container.
+- **D-64 (19 Dec 2026, Aryan)** — "Anywhere in the world", one-line contact body, 10+ in the hero, GitHub/LinkedIn marks.
+  - Contact body is one line at 768–1440 px (17 px at 1024, 21 px at 1440); two lines at 390. Hero at 390 still shows status and both actions above the fold.
+  - Checks: lint, typecheck, content guard, e2e 71/71 Chromium, budget / 149.7 KB gz.
+- **D-65 (19 Dec 2026, Aryan)** — Icon-only GitHub/LinkedIn, shorter contact copy, WhatsApp pending.
+  - Contact symmetry re-measured after the copy change: 58/58 px at 1440, 86/86 at 1024; no move needed.
+  - Open question: Aryan's WhatsApp number (given as 11 digits). Set `profile.links.whatsapp` to `https://wa.me/91<10 digits>` and the icon appears in hero and contact.
+  - Checks: lint, typecheck, content guard, e2e 71/71 Chromium (axe both themes), budget / 149.7 KB gz.
+- **D-66 (19 Dec 2026, Aryan)** — Link chips and WhatsApp.
+  - Hero chips stay on one row at 390/768/1024/1440; at 390 status and both actions are still above the fold. Contact symmetry 88/88 px at 1440, 116/116 at 1024.
+  - Checks: lint, typecheck, content guard, e2e 71/71 Chromium (axe both themes), budget / 149.7 KB gz.
+- **D-67 (19 Dec 2026, Aryan)** — Theme sweep reveals the real new theme; colour leftovers.
+  - Root cause of the pale blue: the sweep inverted the page and restored only the hue, so lightness flipped (logo `#0071e3` → `#71b8ff`, links `#0066cc` → `#80bfff`). Now every mid-sweep pixel sample is exactly the old or the new theme's colour (logo `#0071e3` throughout).
+  - Verified at 1440 and 390, both directions: sweep 1.2–2.0 s, a click part-way through reverses to the right theme, saved theme matches, no leftover canvas, class or style, no console errors.
+  - Terminal `#141414`/`#050505`, dark segmented pill `#333`, `--muted-on-soft` `#52524e`/`#b8b8b8` (6.9:1 and 7.3:1 on the blue wash), `--blue-hover` `#0066cc` in both themes (5.6:1 with white).
+  - Checks: lint, typecheck, build, content guard, e2e 71/71 Chromium (axe both themes), budget / 149.7 KB gz. Firefox and WebKit not run here; Firefox before 144 has no View Transitions and switches instantly.
+- **D-68 (19 Dec 2026, Aryan)** — Next.js 16.5.3.
+  - `npm audit` (all deps) 0 vulnerabilities. Homepage first-load JS 151.9 KB gz after the bare upgrade → 150.0 with analytics aliased out → 149.5 with the server-rendered project list. With `NEXT_PUBLIC_ANALYTICS=vercel` the Vercel scripts are still bundled (checked).
+  - Project preview re-checked at 1440: card follows the mouse, swaps per row, hides on leave, docks beside a keyboard-focused row; no page errors.
+  - Checks: lint, typecheck, build, content guard, e2e 71/71 Chromium, budget (all six routes ≤ 150 KB).
+- **D-69 (19 Dec 2026, Aryan)** — Toggle blink, first-toggle bugs, music cards, contact spacing.
+  - Method: CDP screencast of every painted frame, 4 toggles each at 1440 light/dark and 390 light/dark; per frame the share of light pixels on a 16×16 grid. Before: every dark → light toggle went 0.05 → 0.95 → 0.05 (a full light flash for 1–2 frames) before sweeping. After: 16/16 toggles move one way only. Sweep 1.9–2.1 s desktop, 1.2–1.4 s phone.
+  - Event timeline at 6× CPU throttle with a tap before hydration: before, a dark page swept to dark; after, it goes to light and saves it. Slow frames no longer end the sweep (22–23 frames at 6×).
+  - Music: I Thought I Saw Your Face Today, Soch Na Sake (title corrected from "Soch Na Sakein"; original Arijit Singh / Tulsi Kumar, from Airlift) and Shri Raghuvar Komal Kamalnayan Ko Pehnao Jaimala now have line, title, description, vibe; Deepavali caption trimmed to one diya. Open question: the original singer of the Raghuvar bhajan (not confirmed; left empty rather than guessed).
+  - Checks: lint, typecheck, build, content guard, e2e 71/71 Chromium, budget / 149.5 KB gz. Firefox and WebKit are not installed in this container, so not run.
+
+- **D-70 (19 Dec 2026, Aryan)** — Scrollbar blink, light greys, song colours, five lines on every card.
+  - Scrollbar: recorded with headless scrollbars shown; per frame the scrollbar track colour. Before: 2 reversals on every toggle (new theme, then back, then sweep). After: 0 reversals in 4/4 toggles, page sweep still 0 reversals.
+  - Light tokens back to #F5F5F7 / #D2D2D7 / #1D1D1F / #424245 / #6E6E73; light terminal back to #1D1D1F. Six cover hues deepened, teal replaces slate, card washes 30% light / 45% dark; lowest text contrast on a card 4.63:1.
+  - All 29 songs rewritten to five short lines; a fit harness at 390/768/1024/1280/1440 shows every Hindi line, description, vibe and artist on one line. Only the two longest titles wrap (full names kept on purpose).
+  - Rule recorded in CONTENT.md §10.1, the add-song skill and `scripts/check-content.ts`.
+  - Checks: lint 0, typecheck 0, build, content guard (29 songs), e2e 71/71 Chromium, budget / 149.5 KB gz.

@@ -429,7 +429,7 @@ export default function GlobeCanvas({ label }: { label: string }) {
       aria-label={`${label}. Drag, or use the arrow keys, to rotate. Tap a spot, or press Enter for the one in front, to name the country. Home resets.`}
       className="globe-box relative aspect-square w-full cursor-grab rounded-full outline-offset-4 active:cursor-grabbing"
     >
-      <canvas ref={canvas} aria-hidden data-symbiote-wash className="absolute inset-0 h-full w-full touch-pan-y select-none" />
+      <canvas ref={canvas} aria-hidden className="absolute inset-0 h-full w-full touch-pan-y select-none" />
       {/* The chip sits at the picked spot (moved by the draw loop); its text is set when a spot is picked. */}
       <div ref={chip} aria-hidden className="globe-chip pointer-events-none absolute left-0 top-0" style={{ opacity: 0 }}>
         <div className="globe-chip-in">

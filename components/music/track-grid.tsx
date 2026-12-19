@@ -6,7 +6,7 @@ import type { Song } from "@/content/schema";
 import { cn } from "@/lib/cn";
 import { fmtMonth } from "@/lib/format";
 
-import { CoverArt } from "./cover-art";
+import { CoverArt, toneOf } from "./cover-art";
 
 /** Arrow keys move and select within a radiogroup (WAI-ARIA radio pattern). */
 function radioKeys(e: React.KeyboardEvent<HTMLDivElement>) {
@@ -124,10 +124,10 @@ export function TrackGrid({ songs }: { songs: Song[] }) {
         {visible.length} songs shown
       </p>
 
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {visible.map(({ s, i }, pos) => (
           <li key={s.code} className="track-in">
-            <article className="song-card glow group relative flex h-full flex-col overflow-hidden rounded-[28px] bg-card">
+            <article className="song-card glow group relative flex h-full flex-col overflow-hidden rounded-[28px]" style={{ "--tone": `var(--cover-${toneOf(s)})` } as React.CSSProperties}>
               <button type="button" onClick={(e) => open(i, e)} className="cover-link block text-left" aria-label={`Play ${s.title} here`}>
                 {/* Numbered by position in the current order, so "Newest" reads 01, 02, 03… */}
                 <CoverArt song={s} index={pos} variant="banner" />
@@ -138,7 +138,7 @@ export function TrackGrid({ songs }: { songs: Song[] }) {
                     {s.line}
                   </p>
                 )}
-                <h3 className="mt-1 text-[24px] font-semibold leading-tight tracking-[-0.02em]">{s.title}</h3>
+                <h3 className="mt-1 text-[22px] font-semibold leading-tight tracking-[-0.02em]">{s.title}</h3>
                 {s.subtitle && <p className="text-[14px] italic text-ink-2">{s.subtitle}</p>}
                 {s.description && (
                   <p lang={langOf(s.description)} className="mt-2 text-[16px] text-ink-2">

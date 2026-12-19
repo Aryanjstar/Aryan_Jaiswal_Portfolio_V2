@@ -9,12 +9,12 @@ Conventions: `[roles: …]` tags feed the Role Lens (`sde`, `ai`, `backend`, `fr
 ## 1. Identity
 
 - **Name:** Aryan Jaiswal
-- **Location:** Bangalore, India (open to roles anywhere in India or remote; Aryan, 3 Nov 2026)
+- **Location:** Bangalore, India (open to roles anywhere in the world; Aryan, 19 Dec 2026)
 - **Current:** Forward Deployed Engineer, Exotel (Jun 2026–Present)
 - **Education:** B.Tech, Computer Science and Engineering, IIIT Dharwad, 2022–2026, CGPA 7.76/10. Graduated May 2026.
 - **Email:** aryanjstar3@gmail.com (public). **Phone: do not publish** (see plan Q1).
-- **Links:** GitHub https://github.com/Aryanjstar · LinkedIn https://www.linkedin.com/in/aryanjstar · LeetCode https://leetcode.com/u/aryanjstar/ · GeeksforGeeks https://www.geeksforgeeks.org/profile/aryanjstar · X https://x.com/Aryanjstar · Instagram https://instagram.com/aryanjstar · Music Instagram https://www.instagram.com/notesbyaryan/
-- **Status pill:** `Open to new roles · anywhere in India or remote` (updated 3 Nov 2026)
+- **Links:** GitHub https://github.com/Aryanjstar · LinkedIn https://www.linkedin.com/in/aryanjstar · WhatsApp https://wa.me/919794771263 (Aryan, 19 Dec 2026) · LeetCode https://leetcode.com/u/aryanjstar/ · GeeksforGeeks https://www.geeksforgeeks.org/profile/aryanjstar · X https://x.com/Aryanjstar · Instagram https://instagram.com/aryanjstar · Music Instagram https://www.instagram.com/notesbyaryan/
+- **Status pill:** `Open to new roles · anywhere in the world` (updated 19 Dec 2026)
 - **Eyebrow:** `Forward Deployed Engineer at Exotel · CSE '26, IIIT Dharwad`
 
 ## 2. Hero copy
@@ -43,7 +43,7 @@ Conventions: `[roles: …]` tags feed the Role Lens (`sde`, `ai`, `backend`, `fr
 
 | Lens | Sub-line |
 |---|---|
-| all | Forward Deployed Engineer at Exotel and a CS grad from IIIT Dharwad ('26). I've shipped LLM voice agents to production, built the eval platform behind them, wired the integrations, automated the pipelines, and built full-stack products on the side. |
+| all | Forward Deployed Engineer at Exotel and a CS grad from IIIT Dharwad ('26). I've shipped **10+ LLM voice agents** to production, built the eval platform behind them, wired the integrations, automated the pipelines, and built full-stack products on the side. |
 | sde | CS grad (IIIT Dharwad '26) shipping production code since 2025: platform features, integrations and tooling at Exotel, plus 867 LeetCode problems and a COMSNETS 2026 paper. |
 | ai | 10+ LLM voice agents in production across 5 languages, an eval and prompt-optimization harness with chat → voice → real-call simulation, and multi-agent apps like AURA. |
 | backend | Signed integration routes, retries and guards, batching that took bulk loads from 25 to 2 minutes, and FastAPI/Redis services behind a voice-AI platform. |
@@ -52,7 +52,7 @@ Conventions: `[roles: …]` tags feed the Role Lens (`sde`, `ai`, `backend`, `fr
 | devops | WebSocket workers scaled behind NGINX, Prometheus/Grafana monitoring, Ansible provisioning, Jenkins + AWS automation, and Docker → Azure Container Apps through GitHub Actions. |
 | fde | Requirements, demos, prompts, integrations and go-lives across 10+ client accounts. I sit with the customer, find the real problem and ship the fix the same day. |
 
-**Actions:** `Download résumé ↓` (lens PDF) · `Copy email` · `GitHub ›` · `LinkedIn ›`
+**Actions:** `Download résumé ↓` (lens PDF) · `Copy email`; below them, outlined chips with mark + name: GitHub · LinkedIn · WhatsApp (D-66)
 
 ## 3. Highlights (6 shown; order follows the lens; the "roles" column sets priority)
 
@@ -209,6 +209,7 @@ Rules:
 - In Aryan's message, item 8 contained two songs ("Khat" and "Kyun Main Jaagoon"), so there are **26 positions**. If a song ever appears twice in a future list, the **first occurrence** sets its position.
 - **URLs:** store the canonical form `https://www.instagram.com/reel/<code>/` only. Strip share-tracking query strings (`?xtok=…`, `?dlrf=…`, `?srtk=…`, etc.) and convert old `/p/` links to `/reel/`.
 - **Dates:** `postedAt` below is **decoded from the reel's Instagram ID** (the ID embeds its creation time; IST). It replaces the old hand-typed dates in `data/performances.json`, which were wrong (e.g. "Har Kisi Ko" was listed as 2026-02-15 but was posted 2025-11-25). Aryan can override any date.
+- **Five lines on every card (Aryan, 19 Dec 2026, standing rule):** Hindi line (blue, Devanagari) · title · description · vibe (✦) · original artist. Each must sit on **one line** of the card at every width (roughly ≤ 30 characters for the Hindi line, description and vibe; one emoji at most per line). When Aryan gives the words, use them (trim only to fit); when he doesn't, Claude writes them from the song's mood and context, in his voice (Hinglish welcome), without quoting copyrighted lyrics at length. Song titles stay the real names and may wrap when the name itself is long. `npm run test:content` fails if a song lacks a line, description or vibe.
 - **Original artist:** carry over from `data/performances.json` where known. `TODO(aryan)` where unknown or new. **Never guess an artist.** Leave the field empty and hide it on the card until filled.
 - **Captions/subtitles:** reuse Aryan's existing words from `performances.json` (`line` = old `titleHindi`, `description`, `vibe`). **Emoji kept** (Aryan, 3 Nov 2026; overrides Q11). New songs get no caption until Aryan adds one.
 - **Devanagari title (`titleHi`):** the old data's `titleHindi` fields are mostly poetic lines, not titles. Keep them as `caption` text. Claude Code may propose a Devanagari *song title*, but must mark it `needsReview: true` and show it only after Aryan approves.
@@ -259,9 +260,9 @@ Notes on old data to drop: the Tailwind `accent`/`pattern` gradient fields, emoj
 ## 11. Contact
 
 - Heading: "Let's talk."
-- Body: "Hiring for an entry-level engineering role — SDE, AI, backend, frontend, full-stack, DevOps/cloud or FDE? I reply within a day."
-- Email shown in full + Copy + "Write email" (`mailto:` subject: "Hi Aryan — <role> at <company>", role from the lens). LinkedIn › · GitHub › · Résumé ›.
-- "Based in Bangalore · open to anywhere in India or remote"
+- Body: "Hiring for your team? Write to me." (Aryan, 19 Dec 2026; a wider en space after "?", same day)
+- Email shown in full + Copy + "Write email" (`mailto:` subject: "Hi Aryan — <role> at <company>", role from the lens). Below a divider, a 2×2 of outlined chips: LinkedIn · GitHub · WhatsApp · Resume PDF (D-66).
+- "Based in Bangalore · open to roles anywhere in the world"
 
 ## 12. Footer
 

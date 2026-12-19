@@ -204,7 +204,7 @@ test.describe("desktop trim (D-61)", () => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto("/");
       const sc = await page.evaluate(() => getComputedStyle(document.documentElement).scrollbarColor);
-      expect(sc).toBe(scheme === "light" ? "rgb(193, 193, 198) rgb(255, 255, 255)" : "rgb(85, 85, 90) rgb(18, 18, 20)");
+      expect(sc).toBe(scheme === "light" ? "rgb(193, 193, 198) rgb(255, 255, 255)" : "rgb(61, 61, 61) rgb(10, 10, 10)");
     });
   }
 });

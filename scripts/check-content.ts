@@ -76,6 +76,8 @@ if (songs.length < 26) fail(`music: expected at least the 26 songs from CONTENT.
 if (new Set(songs.map((s) => s.code)).size !== songs.length) fail("music: duplicate reel codes");
 songs.forEach((s) => {
   if (s.url !== `https://www.instagram.com/reel/${s.code}/`) fail(`music: non-canonical URL for ${s.title}`);
+  // D-70 (Aryan, 19 Dec 2026): every card has its five lines. The original artist may wait for Aryan (never guessed).
+  for (const k of ["line", "description", "vibe"] as const) if (!s[k]?.trim()) fail(`music: ${s.title} has no ${k} (every card needs line, title, description, vibe, artist)`);
 });
 // New songs (added with `npm run add-cover`) may sit anywhere; the 26 from CONTENT.md must keep their relative order.
 const codes = songs.map((s) => s.code);

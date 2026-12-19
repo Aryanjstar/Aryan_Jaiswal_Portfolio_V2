@@ -7,6 +7,7 @@
    ------------------------------------------------------------------ */
 :root {
   color-scheme: light;
+  /* D-70: back to Apple's cool neutrals for light (Vishal's warm #f6f6f4 read as beige beside white and the blue). */
   --bg: #ffffff;
   --bg-alt: #f5f5f7;
   --card: #f5f5f7;
@@ -16,9 +17,9 @@
   --muted: #6e6e73;
   --hairline: #d2d2d7;
   --scroll-thumb: #c1c1c6;
-  --muted-on-soft: #5a5a5f;
+  --muted-on-soft: #515154;
   --blue: #0071e3;
-  --blue-hover: #0077ed;
+  --blue-hover: #0066cc;
   --link: #0066cc;
   --blue-soft: #e8f1fd;
   --status: #28a745;
@@ -29,13 +30,14 @@
   --shadow-float: 0 8px 30px rgb(0 0 0 / 0.08);
   --nav-bg: rgb(255 255 255 / 0.72);
 
-  /* six-colour cover palette (light) */
-  --cover-1: #e8f1fd; --cover-1-ink: #0b3a6e;
-  --cover-2: #fdf0e6; --cover-2-ink: #7a3a0b;
-  --cover-3: #eaf6ef; --cover-3-ink: #14532d;
-  --cover-4: #f3eefb; --cover-4-ink: #3f2a6b;
-  --cover-5: #fdecef; --cover-5-ink: #7a1530;
-  --cover-6: #eef1f4; --cover-6-ink: #26323f;
+  /* Music covers, light (D-70): six hues, a step richer than the old pastels so they hold up on white; each song
+     card's text area is a wash of its cover (.song-card below), so a card reads as one colour. Slate became teal. */
+  --cover-1: #d4e5fb; --cover-1-ink: #0b3a6e;
+  --cover-2: #fbe0c9; --cover-2-ink: #7a3a0b;
+  --cover-3: #d2ecda; --cover-3-ink: #14532d;
+  --cover-4: #e3d8f6; --cover-4-ink: #3f2a6b;
+  --cover-5: #f8d5de; --cover-5-ink: #7a1530;
+  --cover-6: #cdeae8; --cover-6-ink: #134e4a;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -49,18 +51,19 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #121214;
-  --bg-alt: #1c1c1e;
-  --card: #1c1c1e;
-  --card-on-alt: #232326;
-  --ink: #f5f5f7;
-  --ink-2: #d1d1d6;
-  --muted: #a1a1a6;
-  --hairline: #38383a;
-  --scroll-thumb: #55555a;
-  --muted-on-soft: #b4b4b9;
+  /* D-63: Vishal's near-black (paper #0a0a0a, ink #fafafa, secondary #d4d4d4, soft #a1a1a1, gutter #1d1d1d). */
+  --bg: #0a0a0a;
+  --bg-alt: #141414;
+  --card: #141414;
+  --card-on-alt: #1d1d1d;
+  --ink: #fafafa;
+  --ink-2: #d4d4d4;
+  --muted: #a1a1a1;
+  --hairline: #2a2a2a;
+  --scroll-thumb: #3d3d3d;
+  --muted-on-soft: #b8b8b8;
   --blue: #0071e3;
-  --blue-hover: #0a7cf0;
+  --blue-hover: #0066cc;
   --link: #2997ff;
   --blue-soft: #0b2a4a;
   --status: #30d158;
@@ -69,14 +72,14 @@
   --fail-ink: #ff6b6b;
   --fail-bg: #2a1414;
   --shadow-float: 0 8px 30px rgb(0 0 0 / 0.5);
-  --nav-bg: rgb(18 18 20 / 0.72);
+  --nav-bg: rgb(10 10 10 / 0.72);
 
   --cover-1: #10243d; --cover-1-ink: #9cc8ff;
   --cover-2: #2d1e12; --cover-2-ink: #ffc796;
   --cover-3: #11271b; --cover-3-ink: #96e0b4;
   --cover-4: #221a33; --cover-4-ink: #cbb6f5;
   --cover-5: #2d141b; --cover-5-ink: #ffadc0;
-  --cover-6: #1d2228; --cover-6-ink: #c4ced9;
+  --cover-6: #10282a; --cover-6-ink: #8fd9d2;
 }
 
 @theme inline {
@@ -153,6 +156,16 @@ p, li, dd { text-wrap: pretty; }
   transition: text-decoration-color var(--dur-fast) ease, text-decoration-thickness var(--dur-fast) ease;
 }
 .link-quiet { color: var(--link); text-decoration: none; }
+.social-icon { display: inline-block; vertical-align: -2px; margin-right: 6px; }
+/* D-66: tier-two link chips. Same capsule as .btn, smaller and outlined, so they read as quieter siblings. */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chip { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 36px; padding: 0 14px; border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--ink-2); white-space: nowrap; transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease, background-color var(--dur-fast) ease; }
+.chip .social-icon { margin: 0; vertical-align: 0; flex: none; }
+.chip:active { transform: scale(0.97); transition-duration: var(--dur-press); }
+@media (hover: hover) and (pointer: fine) { .chip:hover { color: var(--ink); border-color: var(--muted); background: var(--bg); } }
+/* In the contact card: an equal-width 2×2 at every width, centred under the two buttons. */
+.chips-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 420px; margin-inline: auto; }
+.chips-grid .chip { width: 100%; }
 
 .chev { display: inline-block; transition: transform var(--dur-ui) var(--ease-out); }
 
@@ -298,15 +311,19 @@ a:focus-visible > .chev, .group:focus-within .chev { transform: translateX(3px);
 @keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
-/* Theme switch (F7): the symbiote sweep draws on its own canvases (components/site/symbiote.js).
-   Route view transitions leave the root alone. */
+/* Theme switch (F7, D-67): the sweep runs inside a View Transition. The old page is the frozen snapshot, the live
+   page (already on the new theme) shows through a clip-path the sweep redraws every frame (components/site/symbiote.js),
+   and the creature canvas is its own group above both. Route view transitions leave the root alone too. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
-/* D-60: the sweep ends a few levels from the real palette; the swap crossfades those levels (symbiote.js). */
-html.theme-fade::view-transition-new(root) { animation: fade 180ms ease both; }
+html.theme-sweep::view-transition { pointer-events: none; }
+html.theme-sweep::view-transition-group(symbiote-ink),
+html.theme-sweep::view-transition-image-pair(symbiote-ink),
+html.theme-sweep::view-transition-new(symbiote-ink) { animation: none; mix-blend-mode: normal; }
+html.theme-sweep::view-transition-old(symbiote-ink) { display: none; }
 /* The page scrollbar is drawn in theme colours so the sweep can tint it as it crosses (keep in step with SCROLL). */
 html { scrollbar-color: var(--scroll-thumb) var(--bg); }
 
@@ -604,7 +621,7 @@ li[data-place] > .tile { transition: transform var(--dur-ui) var(--ease-out), bo
 .seg { height: 32px; padding: 0 14px; border-radius: 980px; font-size: 14px; font-weight: 500; color: var(--ink-2); cursor: pointer; transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-fast) ease, box-shadow var(--dur-ui) ease, transform var(--dur-press) var(--ease-out); }
 .seg:active { transform: scale(0.96); }
 .seg.is-on { background: var(--bg); color: var(--ink); box-shadow: 0 1px 4px rgb(0 0 0 / 0.12); }
-[data-theme="dark"] .seg.is-on { background: #3a3a3c; }
+[data-theme="dark"] .seg.is-on { background: #333333; }
 @media (hover: hover) and (pointer: fine) { .seg:not(.is-on):hover { color: var(--ink); } }
 
 @media (prefers-reduced-motion: no-preference) { .track-in { animation: enter 360ms var(--ease-out) both; } }
@@ -784,6 +801,9 @@ a.music-chip:active { transform: scale(0.98); }
 
 /* Song cards */
 .song-card { transition: transform var(--dur-ui) var(--ease-out), box-shadow var(--dur-ui) var(--ease-out); }
+/* D-70: the card's text area is a wash of its cover colour (--tone, set per card), so cover and text read as one. */
+.song-card { background: color-mix(in srgb, var(--tone, var(--card)) 30%, #ffffff); }
+[data-theme="dark"] .song-card { background: color-mix(in srgb, var(--tone, var(--card)) 45%, var(--card)); }
 @media (hover: hover) and (pointer: fine) {
   .song-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-float); }
   .song-card:hover .cover-play { opacity: 1; transform: none; }
@@ -811,7 +831,7 @@ a.music-chip:active { transform: scale(0.98); }
 
 /* Terminal (always dark-ish: it is a terminal) */
 :root { --term-bg: #1d1d1f; --term-fg: #f5f5f7; --term-dim: #a1a1a6; --term-accent: #30d158; --term-line: #38383a; }
-[data-theme="dark"] { --term-bg: #0b0b0c; --term-fg: #f5f5f7; --term-dim: #a1a1a6; --term-accent: #30d158; --term-line: #2c2c2e; }
+[data-theme="dark"] { --term-bg: #050505; --term-fg: #fafafa; --term-dim: #a1a1a1; --term-accent: #30d158; --term-line: #1d1d1d; }
 .term-caret { display: inline-block; width: 0.6em; height: 1.1em; margin-left: 2px; vertical-align: -0.2em; background: var(--term-fg); }
 @media (prefers-reduced-motion: no-preference) { .term-caret { animation: caret 1s steps(1, end) infinite; } .term-out { animation: fade 200ms ease both; } }
 @media print { .terminal { display: none; } }

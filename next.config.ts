@@ -16,8 +16,16 @@ const ROLE = "(?<role>sde|ai|backend|frontend|fullstack|devops|fde)";
 
 const withAnalyzer = bundleAnalyzer({ enabled: process.env.ANALYZE === "true" });
 
+// Vercel Analytics is opt-in (D-20). When it is off, swap the packages for a no-op so their client code
+// stays out of the bundle (about 2 KB gz on every page).
+const analyticsOff = process.env.NEXT_PUBLIC_ANALYTICS !== "vercel";
+const noAnalytics = "./components/site/analytics-off.tsx";
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  turbopack: analyticsOff
+    ? { resolveAlias: { "@vercel/analytics/next": noAnalytics, "@vercel/speed-insights/next": noAnalytics } }
+    : {},
   env: { BUILD_DATE: new Date().toISOString().slice(0, 10), BUILD_SHA: sha },
   images: {
     formats: ["image/avif", "image/webp"],

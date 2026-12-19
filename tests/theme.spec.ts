@@ -10,7 +10,7 @@ for (const scheme of ["light", "dark"] as const) {
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("data-theme", scheme);
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(bg).toBe(scheme === "dark" ? "rgb(18, 18, 20)" : "rgb(255, 255, 255)");
+    expect(bg).toBe(scheme === "dark" ? "rgb(10, 10, 10)" : "rgb(255, 255, 255)");
     await ctx.close();
   });
 }

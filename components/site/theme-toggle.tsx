@@ -25,13 +25,16 @@ export function ThemeToggle() {
       running.current.flip(running.current.dark);
       return;
     }
+    // Read the theme the page is showing now, not React state: a tap that lands while the page is still hydrating
+    // runs before `mounted` is true, and the state would say "light" on a dark page (a dark → dark sweep).
+    const toDark = document.documentElement.dataset.theme !== "dark";
+    const next = toDark ? "dark" : "light";
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const btn = ref.current;
     if (reduce || !btn) {
       setTheme(next);
       return;
     }
-    const toDark = next === "dark";
     try {
       const { sweep } = await load();
       const ctl = sweep(btn, toDark, (dark) => {
