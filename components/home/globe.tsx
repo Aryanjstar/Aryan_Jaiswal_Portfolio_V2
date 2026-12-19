@@ -18,7 +18,7 @@ export function Globe({ label }: { label: string }) {
   }, []);
 
   return (
-    <div ref={ref} className="mx-auto aspect-square w-full max-w-[360px] md:max-w-[420px]">
+    <div ref={ref} className="mx-auto aspect-square w-full max-w-[360px] md:max-w-[420px] lg:max-w-[520px]">
       {near && (
         <Suspense fallback={null}>
           <GlobeCanvas label={label} />

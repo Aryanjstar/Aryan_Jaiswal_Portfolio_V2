@@ -1,7 +1,9 @@
 // Symbiote · Copyright (c) 2026 Vishal Kaithoju · MIT License · https://github.com/vishalx0707/symbiote
 // Adapted for aryanjaiswal.in: the drawing code below `layer()` is the original, except that the wash skips canvases
 // marked `data-symbiote-wash` (transparent artwork like the globe) and lands on this site's palette: a pure invert
-// plus a small "lift" layer, because the dark theme is invert(light) + rgb(18 18 20) (D-60). The runner differs: it
+// plus a small "lift" layer, because the dark theme is invert(light) + rgb(10 10 10) (D-60, D-63), and a "hue" layer
+// that keeps blue blue: inverted blue is orange, so inside the sweep every coloured pixel takes the accent's hue
+// while greys (no saturation) are left alone (D-63). The runner differs: it
 // does not own the button or storage (next-themes does); it tints the page scrollbar as the sweep crosses it, swaps
 // the theme in one frame (crossfading the last few levels where View Transitions exist), then calls `onDone`.
 // Loaded on demand from the theme toggle, so it costs nothing on first load.
@@ -22,6 +24,7 @@ export function sweep(button, dark, onDone) {
   const wash = layer('wash')
   // The lift needs `plus-lighter`; without it the sweep still works and lands a few levels off (as before D-60).
   const lift = CSS.supports('mix-blend-mode', 'plus-lighter') ? layer('lift') : null
+  const hue = CSS.supports('mix-blend-mode', 'hue') ? layer('hue') : null
   const ink = layer('ink')
   const root = document.documentElement
   const ox = rect.left + rect.width / 2,
@@ -46,7 +49,7 @@ export function sweep(button, dark, onDone) {
       root.dataset.theme = value ? 'dark' : 'light'
       root.style.colorScheme = value ? 'dark' : 'light'
       root.style.scrollbarColor = ''
-      for (const canvas of [wash, lift, ink]) {
+      for (const canvas of [wash, lift, hue, ink]) {
         if (!canvas) continue
         canvas.remove()
         canvas.width = 0
@@ -75,12 +78,12 @@ export function sweep(button, dark, onDone) {
 
   let render
   try {
-    render = makeField(ink, wash, lift, ox, oy, dark, mobile)
+    render = makeField(ink, wash, lift, hue, ox, oy, dark, mobile)
   } catch {
     render = null
   }
   if (!render) return null
-  document.body.append(...[wash, lift, ink].filter(Boolean))
+  document.body.append(...[wash, lift, hue, ink].filter(Boolean))
   const settle = () => finish()
   const passive = { signal: events.signal, passive: true }
   for (const event of ['resize', 'scroll', 'pagehide']) window.addEventListener(event, settle, passive)
@@ -153,29 +156,33 @@ function layer(name) {
     border: '0',
     padding: '0',
     background: 'transparent',
-    mixBlendMode: name === 'wash' ? 'difference' : name === 'lift' ? 'plus-lighter' : 'normal',
+    mixBlendMode: name === 'wash' ? 'difference' : name === 'lift' ? 'plus-lighter' : name === 'hue' ? 'hue' : 'normal',
   })
   return canvas
 }
 
 // Page scrollbar colours per theme; keep in step with `--scroll-thumb` / `--bg` in app/globals.css.
 const SCROLL = {
-  light: { thumb: [193, 193, 198], track: [255, 255, 255] },
-  dark: { thumb: [85, 85, 90], track: [18, 18, 20] },
+  light: { thumb: [196, 196, 192], track: [255, 255, 255] },
+  dark: { thumb: [61, 61, 61], track: [10, 10, 10] },
 }
 function mix(a, b, k) {
   return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(' ')})`
 }
 
 // Keep artwork in its original colors. Measure visible rectangles once per sweep.
-// The wash inverts (difference with white); the lift adds rgb(18 18 20) on top, which turns the inverse of one
-// theme into the other theme's actual colours (D-60). Both skip the same holes.
-function makeWash(canvas, liftCanvas, spreading, w, h) {
+// The wash inverts (difference with white); the lift adds rgb(10 10 10) on top, which turns the inverse of one
+// theme into the other theme's actual colours (D-60). The hue layer gives every coloured pixel under it the accent's
+// hue, so inverted blue (orange) reads as blue again; greys have no saturation and stay as they are (D-63).
+// All three skip the same holes.
+function makeWash(canvas, liftCanvas, hueCanvas, spreading, w, h) {
   const ctx = canvas.getContext('2d', { willReadFrequently: true })
   if (!ctx) return null
   ctx.scale(canvas.width / w, canvas.height / h)
   const lctx = liftCanvas?.getContext('2d')
   if (lctx) lctx.scale(liftCanvas.width / w, liftCanvas.height / h)
+  const hctx = hueCanvas?.getContext('2d')
+  if (hctx) hctx.scale(hueCanvas.width / w, hueCanvas.height / h)
   const holes = []
   // Solid-blue controls with white text look the same in both themes, so they keep their colour instead of
   // inverting to orange mid-sweep. Holes follow each element's corner radius.
@@ -206,7 +213,8 @@ function makeWash(canvas, liftCanvas, spreading, w, h) {
     if (!spreading) boundary.rect(0, 0, w, h)
     // Without the lift, keep the original's slightly grey wash going dark so it stays close to the palette.
     paint(ctx, boundary, lctx || !spreading ? '#ffffff' : '#f5f5f5')
-    if (lctx) paint(lctx, boundary, 'rgb(18 18 20)')
+    if (lctx) paint(lctx, boundary, 'rgb(10 10 10)')
+    if (hctx) paint(hctx, boundary, '#0071e3')
   }
 }
 
@@ -279,7 +287,7 @@ function coat(c, points, closed = false) {
   ribbon(c, points, '#8e9bae', 0.7, (p) => 0.032 * smooth(0.75 - p.light + 0.32 * cos(p.phase)), closed)
 }
 
-function makeField(canvas, wash, lift, x, y, spreading, mobile) {
+function makeField(canvas, wash, lift, hue, x, y, spreading, mobile) {
   const root = document.documentElement
   const w = root.clientWidth,
     h = root.clientHeight
@@ -290,12 +298,13 @@ function makeField(canvas, wash, lift, x, y, spreading, mobile) {
   const dpr = min(1.25, devicePixelRatio, Math.sqrt((mobile ? 540000 : 1250000) / (w * h)))
   canvas.width = wash.width = Math.ceil(w * dpr)
   canvas.height = wash.height = Math.ceil(h * dpr)
-  if (lift) {
-    lift.width = wash.width
-    lift.height = wash.height
+  for (const extra of [lift, hue]) {
+    if (!extra) continue
+    extra.width = wash.width
+    extra.height = wash.height
   }
   const c = canvas.getContext('2d', { willReadFrequently: true })
-  const shade = makeWash(wash, lift, spreading, w, h)
+  const shade = makeWash(wash, lift, hue, spreading, w, h)
   if (!c || !shade) return null
   c.scale(canvas.width / w, canvas.height / h)
   const count = mobile ? 36 : 54

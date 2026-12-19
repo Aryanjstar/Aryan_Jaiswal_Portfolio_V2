@@ -17,17 +17,17 @@ The site reads like an Apple product page whose product is an engineer. It uses 
 
 ## 3. Colour tokens
 
-Contrast ratios below are measured against the stated background.
+Contrast ratios below are measured against the stated background. Neutrals follow Vishal Kaithoju's site (D-63, 19 Dec 2026); blue is unchanged.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--bg` | `#FFFFFF` | `#121214` | Default chapter |
-| `--bg-alt` | `#F5F5F7` | `#1C1C1E` | Alternate chapters, cards on `--bg` |
-| `--card` | `#FFFFFF` on alt / `#F5F5F7` on bg | `#1C1C1E` on bg / `#232326` on alt | Tiles, cards |
-| `--ink` | `#1D1D1F` (16.8:1) | `#F5F5F7` (17.2:1) | Headlines, body |
-| `--ink-2` | `#424245` (10.0:1) | `#D1D1D6` | Secondary text |
-| `--muted` | `#6E6E73` (5.1:1); `#636366` on alt (5.5:1) | `#A1A1A6` (7.3:1; 6.6 on alt) | Meta, captions |
-| `--hairline` | `#D2D2D7` | `#38383A` | Card outlines, inputs (decorative, not text) |
+| `--bg` | `#FFFFFF` | `#0A0A0A` | Default chapter |
+| `--bg-alt` | `#F6F6F4` | `#141414` | Alternate chapters, cards on `--bg` |
+| `--card` | `#FFFFFF` on alt / `#F6F6F4` on bg | `#141414` on bg / `#1D1D1D` on alt | Tiles, cards |
+| `--ink` | `#141414` (17.0:1 on alt) | `#FAFAFA` | Headlines, body |
+| `--ink-2` | `#404040` (9.6:1 on alt) | `#D4D4D4` (11.4:1 on `#1D1D1D`) | Secondary text |
+| `--muted` | `#6E6E6A` (5.1:1; 4.7 on alt) | `#A1A1A1` (7.7:1; 6.5 on `#1D1D1D`) | Meta, captions |
+| `--hairline` | `#E2E2DE` | `#2A2A2A` | Card outlines, inputs (decorative, not text) |
 | `--blue` | `#0071E3` | `#0071E3` | **Fills:** primary buttons, selected segments, progress, focus halo. White text on it: 4.7:1 |
 | `--link` | `#0066CC` (5.6:1 on white, 5.1 on alt) | `#2997FF` (6.2:1; 5.6 on alt) | Links and the hero role word (text) |
 | `--blue-soft` | `#E8F1FD` (ink on it 14.8:1) | `#0B2A4A` (ink on it 13.4:1) | Role Lens highlight wash, selection |

@@ -14,7 +14,9 @@ export function Contact({ role }: { role: RoleKey }) {
   const pdf = pdfFor(role);
   return (
     <section id="contact" aria-labelledby="contact-title" className="on-alt bg-bg-alt py-[clamp(72px,11vw,148px)]">
-      <div className="mx-auto max-w-[980px] px-5 md:px-8">
+      {/* D-63: from 1024 px the contact column sits left and the globe right; phones and tablets stack as before. */}
+      <div className="mx-auto max-w-[980px] px-5 md:px-8 lg:grid lg:max-w-[1200px] lg:grid-cols-2 lg:items-center lg:gap-16">
+        <div>
         <div className="reveal text-center">
           <Img src="/aryan-x.jpg" alt="Aryan Jaiswal" width={176} height={176} className="mx-auto h-40 w-40 rounded-full object-cover shadow-[0_0_0_3px_var(--bg-alt),0_0_0_4px_var(--hairline)] md:h-44 md:w-44" />
           <h2 id="contact-title" className="display mt-6 text-[clamp(2.5rem,6vw,4.25rem)]">
@@ -47,7 +49,8 @@ export function Contact({ role }: { role: RoleKey }) {
             </Link>
           </p>
         </div>
-        <figure className="reveal mt-14 md:mt-16">
+        </div>
+        <figure className="reveal mt-14 md:mt-16 lg:mt-0">
           <Globe label={`Globe with ${profile.location} marked`} />
           <figcaption className="mt-4 text-center text-[14px] text-muted">{profile.locationShort}</figcaption>
         </figure>

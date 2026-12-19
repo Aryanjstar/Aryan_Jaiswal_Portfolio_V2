@@ -423,3 +423,8 @@ At Aryan's request the "Let's talk" avatar is now his X profile picture (@Aryanj
   - *Bytes:* homepage HTML 410 → 310 KB raw, 91.7 → 43.7 KB gzipped. Hero at 1440 pixel-identical to main in both themes after the font changes. Budget: / 149.7 KB gz (main 149.6; tight margin, worth watching).
   - *Checks:* lint, typecheck, content guard, e2e 85/85 Chromium + Firefox and 85/85 WebKit at `--cpus=1`. New tests: Exotel desktop Show 5 more, every ship step activates, spec sprite served as SVG with the referenced symbol, root `scrollbar-color` per theme.
   - *DNS:* pending Aryan's switch to Netlify DNS; verify NS, apex geo-routing, HTTPS and TTFB afterwards.
+- **D-63 (19 Dec 2026, Aryan)** — Blue through the sweep, side-by-side contact, Vishal's neutrals.
+  - *Sweep:* mid-sweep frames at 1440 both directions show links, the role word and the logo in blue (before: orange). The green status dot now reads blue mid-sweep instead of magenta; it lands green as before.
+  - *Contact:* ≥ 1024 px two columns (contact left, globe right); 390 unchanged (stacked).
+  - *Palette:* light `#fff` / `#f6f6f4` / ink `#141414`; dark `#0a0a0a` / `#141414` / `#1d1d1d` / ink `#fafafa`. theme-color, globe fallbacks, scrollbar tint and the two tests that pin colours updated.
+  - *Checks:* lint, typecheck, build, content guard, e2e 71/71 Chromium (axe in both themes included), budget / 149.7 KB gz (unchanged; the sweep loads on click). Firefox and WebKit not run in this container.

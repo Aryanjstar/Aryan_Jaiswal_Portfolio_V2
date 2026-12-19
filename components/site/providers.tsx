@@ -15,10 +15,10 @@ function ThemeColorSync() {
       if (!m.dataset.media) m.dataset.media = m.media;
       if (theme === "system") {
         m.media = m.dataset.media ?? "";
-        m.content = m.dataset.media?.includes("dark") ? "#121214" : "#ffffff";
+        m.content = m.dataset.media?.includes("dark") ? "#0a0a0a" : "#ffffff";
       } else {
         m.media = "";
-        m.content = resolvedTheme === "dark" ? "#121214" : "#ffffff";
+        m.content = resolvedTheme === "dark" ? "#0a0a0a" : "#ffffff";
       }
     });
   }, [resolvedTheme, theme]);
