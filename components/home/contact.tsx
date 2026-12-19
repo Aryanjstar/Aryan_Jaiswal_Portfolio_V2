@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { Globe } from "@/components/home/globe";
 import { CopyEmail } from "@/components/site/copy-email";
-import { SocialIcon } from "@/components/site/social-icon";
+import { SocialLinks } from "@/components/site/social-icon";
 import { Img } from "@/components/site/img";
 import { profile } from "@/content/profile";
 import { pdfFor, roles } from "@/content/roles";
@@ -35,13 +35,8 @@ export function Contact({ role }: { role: RoleKey }) {
               Write email
             </a>
           </div>
-          <p className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px]">
-            <a className="link-quiet" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
-              <SocialIcon name="linkedin" /> LinkedIn <span className="chev" aria-hidden>›</span>
-            </a>
-            <a className="link-quiet" href={profile.links.github} target="_blank" rel="noopener noreferrer">
-              <SocialIcon name="github" /> GitHub <span className="chev" aria-hidden>›</span>
-            </a>
+          <SocialLinks links={profile.links} className="mt-5 justify-center" />
+          <p className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px]">
             <a className="link-quiet" href={pdf.href} download>
               Resume PDF <span className="chev" aria-hidden>›</span>
             </a>

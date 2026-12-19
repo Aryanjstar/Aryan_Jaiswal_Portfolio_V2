@@ -9,7 +9,7 @@ Conventions: `[roles: …]` tags feed the Role Lens (`sde`, `ai`, `backend`, `fr
 ## 1. Identity
 
 - **Name:** Aryan Jaiswal
-- **Location:** Bangalore, India (open to roles anywhere in the world, happy to relocate; Aryan, 19 Dec 2026)
+- **Location:** Bangalore, India (open to roles anywhere in the world; Aryan, 19 Dec 2026)
 - **Current:** Forward Deployed Engineer, Exotel (Jun 2026–Present)
 - **Education:** B.Tech, Computer Science and Engineering, IIIT Dharwad, 2022–2026, CGPA 7.76/10. Graduated May 2026.
 - **Email:** aryanjstar3@gmail.com (public). **Phone: do not publish** (see plan Q1).
@@ -259,9 +259,9 @@ Notes on old data to drop: the Tailwind `accent`/`pattern` gradient fields, emoj
 ## 11. Contact
 
 - Heading: "Let's talk."
-- Body: "Hiring for your team? Write to me, I'll reply within a day." (Aryan, 19 Dec 2026; one line on desktop)
+- Body: "Hiring for your team? Write to me." (Aryan, 19 Dec 2026)
 - Email shown in full + Copy + "Write email" (`mailto:` subject: "Hi Aryan — <role> at <company>", role from the lens). LinkedIn › · GitHub › · Résumé ›.
-- "Based in Bangalore · open to roles anywhere in the world, happy to relocate"
+- "Based in Bangalore · open to roles anywhere in the world"
 
 ## 12. Footer
 

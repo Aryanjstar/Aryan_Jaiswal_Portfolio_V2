@@ -431,3 +431,7 @@ At Aryan's request the "Let's talk" avatar is now his X profile picture (@Aryanj
 - **D-64 (19 Dec 2026, Aryan)** — "Anywhere in the world", one-line contact body, 10+ in the hero, GitHub/LinkedIn marks.
   - Contact body is one line at 768–1440 px (17 px at 1024, 21 px at 1440); two lines at 390. Hero at 390 still shows status and both actions above the fold.
   - Checks: lint, typecheck, content guard, e2e 71/71 Chromium, budget / 149.7 KB gz.
+- **D-65 (19 Dec 2026, Aryan)** — Icon-only GitHub/LinkedIn, shorter contact copy, WhatsApp pending.
+  - Contact symmetry re-measured after the copy change: 58/58 px at 1440, 86/86 at 1024; no move needed.
+  - Open question: Aryan's WhatsApp number (given as 11 digits). Set `profile.links.whatsapp` to `https://wa.me/91<10 digits>` and the icon appears in hero and contact.
+  - Checks: lint, typecheck, content guard, e2e 71/71 Chromium (axe both themes), budget / 149.7 KB gz.
