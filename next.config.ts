@@ -31,6 +31,14 @@ const nextConfig: NextConfig = {
       fallback: [],
     };
   },
+  async headers() {
+    return [
+      // Netlify's Next runtime caches pages keyed only on its own query params (_rsc, __nextDataReq), so every
+      // `?role=` view of "/" would share one cache entry. It merges this header into its own (headers.js in
+      // @netlify/plugin-nextjs), so the CDN keeps one entry per role. Other hosts ignore it.
+      { source: "/", headers: [{ key: "Netlify-Vary", value: "query=role|mode" }] },
+    ];
+  },
   async redirects() {
     return [
       // The old plain "Resume view" (?mode=resume) now lives only at /resume; keep old links working.
