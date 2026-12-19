@@ -591,7 +591,7 @@ Esc exits.
 | Q15 | Any DevOps/cloud work beyond what's listed (certs, personal infra projects) to strengthen that track? | Use what CONTENT.md has |
 
 ---
-- **Q (19 Dec 2026):** Who sang the original "Shri Raghuvar Komal Kamalnayan Ko Pehnao Jaimala" you covered? Ravindra Jain (Ramayan, 1987) is a lead but not confirmed. Default: the card shows no original artist until you name one.
+- ~~**Q (19 Dec 2026):** Who sang the original "Shri Raghuvar Komal Kamalnayan Ko Pehnao Jaimala"?~~ **Answered (20 Dec 2026, Aryan):** Ravindra Jain (2007). The card now credits him.
 
 ## 10. Gap checklist (tick during Phase 6)
 - [x] Template remnants gone (code, package.json, README, favicons, meta, alt text) — grep clean; new `>_` mark
