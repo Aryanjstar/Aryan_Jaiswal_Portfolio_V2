@@ -72,7 +72,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
       <header className="mx-auto max-w-[980px] px-5 pb-10 pt-14 md:px-8 md:pt-20">
         <p className="enter text-[15px] font-semibold text-muted">
-          <Link href="/#selected-work" className="link">
+          <Link href="/#selected-work" prefetch={false} className="link">
             Selected work
           </Link>{" "}
           · {c.kicker} · <span className="mono text-[13px]">{readingMinutes(c)} min read</span>

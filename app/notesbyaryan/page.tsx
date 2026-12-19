@@ -86,7 +86,7 @@ export default function Music() {
       <section className="bg-bg-alt py-20 text-center">
         <p className="mx-auto max-w-[680px] px-5 text-[clamp(1.25rem,3vw,1.75rem)] font-medium leading-snug tracking-[-0.01em]">{musicCopy.closing}</p>
         <p className="mt-8 text-[15px]">
-          <Link href="/" className="link-quiet font-medium">
+          <Link href="/" prefetch={false} className="link-quiet font-medium">
             <span aria-hidden>‹ </span>Back to the engineering side
           </Link>
         </p>

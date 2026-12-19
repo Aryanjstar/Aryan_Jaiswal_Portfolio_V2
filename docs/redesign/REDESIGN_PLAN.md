@@ -547,6 +547,10 @@ Esc exits.
 | D-36 | (3 Nov 2026, Aryan) Phone on public resume PDFs; not in HTML | Aryan's request; HTML is crawlable |
 | D-37 | (3 Nov 2026, Aryan) Reel embeds on click | Aryan liked the preview |
 | D-38 | (3 Nov 2026, Aryan) Drafted song captions; artists from web search, guesses flagged | Aryan's request |
+| D-52 | (19 Dec 2026, Aryan) Homepage is static: one prebuilt page per `?role=` (`/r/[role]`, reached by a `next.config.ts` rewrite; `/r/*` typed directly redirects to `/`). `?mode=resume` redirects via a tiny route handler. `/projects` stays per-request | First visits waited on a server render with `Cache-Control: no-store`; now the CDN serves the HTML. No visual change (pixel-diffed) |
+| D-53 | (19 Dec 2026, Aryan) Theme toggle runs the symbiote sweep (vishalx0707/symbiote, MIT) instead of the circular View Transition. Adapted in `components/site/symbiote.js`: original drawing code, our runner (next-themes keeps storage and `data-theme`); loaded on hover/focus/click; instant with reduced motion; a second click reverses | Aryan's request; first-load JS unchanged |
+| D-54 | (19 Dec 2026, Aryan) A rotatable globe at the end of Contact. Exception to the plan's "no globe" rule, kept inside its reasons: 2D canvas (no three.js/WebGL), ~4.7K Natural Earth land dots (17 KB gz), loaded only near the viewport, drag/swipe/arrow keys, pauses offscreen, no auto-spin with reduced motion | Aryan's request; homepage first-load 148.9 KB gz |
+| D-55 | (19 Dec 2026, Aryan) Highlights: "1st author · IEEE COMSNETS 2026 paper, presented in person (Chancery Pavilion, Bangalore)" replaces 313/313 in the default six; 313/313 stays for backend/sde/fde links | Aryan: route checks read as generic |
 
 ---
 

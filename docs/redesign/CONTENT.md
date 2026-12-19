@@ -59,6 +59,7 @@ Conventions: `[roles: …]` tags feed the Role Lens (`sde`, `ai`, `backend`, `fr
 | Big | Label | Scope note (required) | roles |
 |---|---|---|---|
 | `10+` | LLM voice agents in production | Exotel; 5 languages; 16 bots for 15+ clients through formal eval | ai, fde, all |
+| `1st author` | IEEE COMSNETS 2026 paper, presented in person | Bid-driven EV-charging scheduling · main conference, pp. 60–66 · presented at Chancery Pavilion, Bangalore (Aryan, 19 Dec 2026) | sde, ai |
 | `313/313` | integration route checks passed | Hotel-booking provider migration, staging harness; plus 114/114 booking checks | backend, sde, fde |
 | `25→2 min` | bulk lead loads | ~10K-row lists; ~10,000 requests → ~150 via batching and pacing | backend, devops, sde |
 | `1→8` | WebSocket workers behind NGINX | Pipecat media pipeline, least_conn, with Prometheus/Grafana monitoring and 5 Ansible roles (worker count, not a capacity multiple) | devops, backend |
@@ -67,7 +68,7 @@ Conventions: `[roles: …]` tags feed the Role Lens (`sde`, `ai`, `backend`, `fr
 | `867` | LeetCode problems (165 hard) | Oct 2026 snapshot; also GFG institute rank 2 at IIIT Dharwad | sde, all |
 | `150K` | lead entries automated | Kinetic Green campaign cycles with Python, Jenkins, AWS S3/SES (cumulative entries, not unique people) | devops, backend |
 
-With `all`, show: 7 · 313/313 · 25→2 min · 1→8 · 61 · 867.
+With `all`, show: 10+ · 1st author · 25→2 min · 1→8 · 61 · 867. (19 Dec 2026, Aryan: 313/313 moved out of the default set; it reads as generic. It still shows for backend/sde/fde links.)
 
 ## 4. Experience
 

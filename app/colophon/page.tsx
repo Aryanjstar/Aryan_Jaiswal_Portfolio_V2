@@ -19,15 +19,15 @@ const stack = [
   ["Framework", "Next.js 16 (App Router, Turbopack), React 19.3, TypeScript strict"],
   ["Styling", "Tailwind CSS v4 with CSS tokens; light and dark designed separately, following the system with a toggle and no flash"],
   ["Type", "Instrument Sans for everything, one Instrument Serif italic word per page, JetBrains Mono for numbers and code"],
-  ["Motion", "CSS first: scroll-driven reveals and highlighter, View Transitions for the theme switch and tile → case-study morph, a few small client components (terminal, count-up, ⌘K). Reduced motion turns movement off everywhere"],
+  ["Motion", "CSS first: scroll-driven reveals and highlighter, the symbiote sweep for the theme switch (by Vishal Kaithoju, MIT, loaded on click), a View Transition for the tile → case-study morph, a few small client components (terminal, count-up, ⌘K, a 2D-canvas dotted globe drawn from Natural Earth data). Reduced motion turns movement off everywhere"],
   ["Content", "One typed, Zod-validated source in content/. A build check fails if a claim that must not be published appears, and the music list is checked against Aryan's order"],
   ["Testing", "Playwright + axe in both themes, a link checker, Lighthouse"],
-  ["Rendering", "Static where possible; the homepage renders per request so ?role= links are tailored on the server"],
+  ["Rendering", "Static, served from the CDN; each ?role= view of the homepage is prebuilt, so tailored links load as fast as the default"],
 ];
 
 const decisions = [
   "Rebuilt instead of restyling: the old site's showpieces were template components, and they carried most of its weight.",
-  "No 3D on the homepage. The craft is in behaviour: the How I ship story, the Tech Specs cross-highlight, build logs, ⌘K.",
+  "No 3D library or WebGL on the homepage. The one globe is ~4.7K dots on a 2D canvas, loaded only when you scroll to it. The craft is in behaviour: the How I ship story, the Tech Specs cross-highlight, build logs, ⌘K.",
   "One accent colour, Apple blue. Green only means “available” or “passed”.",
   "No role menu. Proof re-orders quietly when a link carries ?role=, so the page reads as one engineer, not a list of job titles.",
   "Music covers are generated, not Instagram thumbnails: consistent, theme-aware, and nothing third-party loads until you press play.",
@@ -137,7 +137,7 @@ export default function Colophon() {
           {BUILD_DATE && <span className="text-muted">Last built {BUILD_DATE}.</span>}
         </p>
         <p className="mt-6 text-[15px]">
-          <Link href="/" className="link-quiet font-medium">
+          <Link href="/" prefetch={false} className="link-quiet font-medium">
             <span aria-hidden>‹ </span>Home
           </Link>
         </p>

@@ -3,6 +3,9 @@ import { expect, test, type Page } from "@playwright/test";
 // DESIGN.md §8 catalog: every interactive item has a focus and a touch path, works in both themes,
 // and respects reduced motion. (I1 and I6 are hidden by D-22.)
 
+// Budget for the two actions that do real work after a key press (client navigation, View Transition theme swap).
+const SLOW_WEBKIT_MS = 15_000;
+
 const pseudoOpacity = (page: Page, sel: string) => page.locator(sel).first().evaluate((el) => getComputedStyle(el, "::after").opacity);
 const bg = (page: Page, sel: string) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).backgroundColor);
 
@@ -44,6 +47,7 @@ for (const scheme of ["light", "dark"] as const) {
 
     test("I14 ⌘K palette: open, filter, Enter navigates, Esc restores focus", async ({ page }) => {
       await page.goto("/");
+      await expect(page.getByRole("button", { name: /switch to (dark|light) theme/i })).toBeVisible(); // hydrated
       const trigger = page.getByRole("button", { name: /open command palette \(command k\)/i });
       await trigger.focus();
       await page.keyboard.press("Enter");
@@ -56,7 +60,9 @@ for (const scheme of ["light", "dark"] as const) {
       await expect(dialog).toBeVisible();
       await page.keyboard.type("wedding");
       await page.keyboard.press("Enter");
-      await expect(page).toHaveURL(/\/work\/the-wedding-home$/);
+      // A real client navigation (fetch + render). Emulated WebKit at 3x on a busy CI runner can need 5-8 s; the
+      // same timings were measured on main, so the budget is widened rather than the assertion changed.
+      await expect(page).toHaveURL(/\/work\/the-wedding-home$/, { timeout: SLOW_WEBKIT_MS });
     });
 
     test("I15 theme toggle works from the keyboard", async ({ page }) => {
@@ -64,7 +70,8 @@ for (const scheme of ["light", "dark"] as const) {
       const before = await page.locator("html").getAttribute("data-theme");
       await page.getByRole("button", { name: /switch to (dark|light) theme/i }).focus();
       await page.keyboard.press("Enter");
-      await expect(page.locator("html")).not.toHaveAttribute("data-theme", before ?? "");
+      // The swap runs inside a View Transition, which first snapshots the page: slow in emulated WebKit under load.
+      await expect(page.locator("html")).not.toHaveAttribute("data-theme", before ?? "", { timeout: SLOW_WEBKIT_MS });
     });
 
     test("I17 copy email toast is announced, then leaves", async ({ page, context, browserName }) => {

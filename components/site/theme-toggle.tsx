@@ -2,9 +2,8 @@
 
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
 
-/** Sun/moon toggle with a circular View Transition reveal from the button (F7, I15). */
+/** Sun/moon toggle; switching runs the symbiote sweep from the button (F7, I15). Instant with reduced motion. */
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -15,26 +14,35 @@ export function ThemeToggle() {
   const isDark = mounted && resolvedTheme === "dark";
   const next = isDark ? "light" : "dark";
 
-  function toggle() {
+  // The symbiote sweep (vishalx0707/symbiote, MIT) is fetched on first intent, so first-load JS is unchanged.
+  const load = () => import("./symbiote");
+  const running = useRef<{ flip: (dark: boolean) => void; dark: boolean } | null>(null);
+
+  async function toggle() {
+    // A second click mid-sweep reverses it.
+    if (running.current) {
+      running.current.dark = !running.current.dark;
+      running.current.flip(running.current.dark);
+      return;
+    }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
-    if (!doc.startViewTransition || reduce) {
+    const btn = ref.current;
+    if (reduce || !btn) {
       setTheme(next);
       return;
     }
-    const r = ref.current?.getBoundingClientRect();
-    const x = r ? r.left + r.width / 2 : window.innerWidth;
-    const y = r ? r.top + r.height / 2 : 0;
-    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-    const root = document.documentElement;
-    root.style.setProperty("--vt-x", `${x}px`);
-    root.style.setProperty("--vt-y", `${y}px`);
-    root.style.setProperty("--vt-r", `${radius}px`);
-    root.classList.add("theme-vt");
-    const vt = doc.startViewTransition(() => {
-      flushSync(() => setTheme(next));
-    }) as { finished?: Promise<void> } | undefined;
-    vt?.finished?.finally(() => root.classList.remove("theme-vt"));
+    const toDark = next === "dark";
+    try {
+      const { sweep } = await load();
+      const ctl = sweep(btn, toDark, (dark) => {
+        running.current = null;
+        setTheme(dark ? "dark" : "light");
+      });
+      if (ctl) running.current = { ...ctl, dark: toDark };
+      else setTheme(next);
+    } catch {
+      setTheme(next);
+    }
   }
 
   return (
@@ -42,6 +50,9 @@ export function ThemeToggle() {
       ref={ref}
       type="button"
       onClick={toggle}
+      onPointerEnter={() => void load()}
+      onFocus={() => void load()}
+      onTouchStart={() => void load()}
       className="icon-btn group"
       aria-label={mounted ? `Switch to ${next} theme (current: ${resolvedTheme})` : "Switch theme"}
     >

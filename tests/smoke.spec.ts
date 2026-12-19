@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import songs from "../content/music.json";
 
 test.describe("JS off", () => {
   test.use({ javaScriptEnabled: false });
@@ -44,7 +45,7 @@ test("music: nothing from Instagram before a song is opened; keyboard opens the 
     if (/instagram|cdninstagram|facebook/.test(r.url())) thirdParty.push(r.url());
   });
   await page.goto("/notesbyaryan");
-  await expect(page.locator(".track-in")).toHaveCount(26);
+  await expect(page.locator(".track-in")).toHaveCount(songs.length);
   const first = page.getByRole("button", { name: "Play I Think They Call This Love here" }).first();
   await page.waitForTimeout(500);
   expect(thirdParty).toEqual([]);
@@ -64,7 +65,7 @@ test("music: nothing from Instagram before a song is opened; keyboard opens the 
   await page.keyboard.press("ArrowRight");
   await expect(page.getByRole("radio", { name: "Hindi" })).toHaveAttribute("aria-checked", "true");
   await page.keyboard.press("ArrowRight");
-  await expect(page.locator(".track-in")).toHaveCount(2);
+  await expect(page.locator(".track-in")).toHaveCount(songs.filter((s) => s.lang === "en").length);
 });
 
 test("no horizontal scroll at 320px", async ({ browser }) => {

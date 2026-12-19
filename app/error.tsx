@@ -10,7 +10,7 @@ export default function Error({ reset }: { error: Error & { digest?: string }; r
       <p className="mt-4 text-ink-2">The rest of the site is fine. Try again, or head home.</p>
       <div className="mt-8 flex flex-wrap gap-3">
         <button type="button" onClick={reset} className="btn btn-primary">Try again</button>
-        <Link href="/" className="btn btn-ghost">Home</Link>
+        <Link href="/" prefetch={false} className="btn btn-ghost">Home</Link>
       </div>
     </section>
   );

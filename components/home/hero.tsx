@@ -58,7 +58,7 @@ export function Hero({ role }: { role: RoleKey }) {
         {role !== "all" && (
           <p className="enter mt-8 text-[13px] text-muted" style={i(7)}>
             Showing {r.label.toLowerCase()} work first ·{" "}
-            <Link href="/" scroll={false} className="link">
+            <Link href="/" scroll={false} prefetch={false} className="link">
               show everything
             </Link>
           </p>

@@ -296,21 +296,12 @@ a:focus-visible > .chev, .group:focus-within .chev { transform: translateX(3px);
 @keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
-/* ------------------------------------------------------------------
-   Theme switch: circular View Transition reveal (F7)
-   ------------------------------------------------------------------ */
+/* Theme switch (F7): the symbiote sweep draws on its own canvases (components/site/symbiote.js).
+   Route view transitions leave the root alone. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
-}
-/* Only the theme toggle gets the circular reveal; route transitions leave the root alone. */
-.theme-vt::view-transition-new(root) {
-  animation: theme-reveal 340ms var(--ease-in-out) both;
-}
-@keyframes theme-reveal {
-  from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0)); }
-  to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 0)); }
 }
 
 /* Role highlight (F3): matching items get a soft-blue wash + blue bar. Never hidden. */
@@ -329,7 +320,6 @@ a:focus-visible > .chev, .group:focus-within .chev { transform: translateX(3px);
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
   .status-dot::after { animation: none; }
-  .theme-vt::view-transition-new(root) { animation: none; }
   .lift:hover, .lift:has(:focus-visible) { transform: none; }
 }
 

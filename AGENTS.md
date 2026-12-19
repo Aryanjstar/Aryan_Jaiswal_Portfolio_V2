@@ -6,7 +6,7 @@ For any AI coding agent (Claude Code, Cursor, Codex, Copilot…) or developer pi
 
 ## What this is
 Aryan Jaiswal's portfolio, v3: Next.js 16 (App Router) + React 19 + TypeScript strict + Tailwind v4. Light and dark themes (system + toggle).
-Mostly static; `/` and `/projects` render per request so `?role=` links are tailored on the server. No database, no runtime secrets.
+Mostly static. `/` is prebuilt once per role: `next.config.ts` rewrites `/?role=x` to the prebuilt `/r/x` (body in `components/home/home-view.tsx`), so every homepage visit is served from the CDN. `/projects` still renders per request (its filter tabs soft-navigate between `?role=` values, which Next's client router can't do for a static page). No database, no runtime secrets.
 
 ## Commands
 ```bash

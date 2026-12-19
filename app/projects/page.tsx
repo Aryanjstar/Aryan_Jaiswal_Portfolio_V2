@@ -40,7 +40,7 @@ export default async function Projects({ searchParams }: Props) {
         </h1>
         <p className="enter mt-4 max-w-[600px] text-[17px] text-ink-2 md:text-[19px]" style={{ "--i": 2 } as React.CSSProperties}>
           Case studies first, then side projects and the archive. Work at Exotel lives on the{" "}
-          <Link href="/#work" className="link">homepage</Link>.
+          <Link href="/#work" prefetch={false} className="link">homepage</Link>.
         </p>
 
         <nav aria-label="Filter by track" className="enter mt-8 overflow-x-auto no-scrollbar" style={{ "--i": 3 } as React.CSSProperties}>

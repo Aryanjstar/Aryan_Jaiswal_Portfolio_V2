@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { Globe } from "@/components/home/globe";
 import { CopyEmail } from "@/components/site/copy-email";
 import { Img } from "@/components/site/img";
 import { profile } from "@/content/profile";
@@ -46,7 +47,10 @@ export function Contact({ role }: { role: RoleKey }) {
             </Link>
           </p>
         </div>
-        <p className="reveal mt-6 text-center text-[14px] text-muted">{profile.locationShort}</p>
+        <figure className="reveal mt-14 md:mt-16">
+          <Globe label={`Globe with ${profile.location} marked`} />
+          <figcaption className="mt-4 text-center text-[14px] text-muted">{profile.locationShort}</figcaption>
+        </figure>
       </div>
     </section>
   );

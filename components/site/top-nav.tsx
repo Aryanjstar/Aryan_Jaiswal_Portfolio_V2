@@ -16,7 +16,9 @@ export function TopNav() {
   return (
     <header className="site-nav no-print sticky top-0 z-50">
       <nav aria-label="Primary" className="mx-auto flex h-[52px] max-w-[1200px] items-center justify-between gap-4 px-5 md:px-8">
-        <Link href="/" className="group flex items-center gap-2 text-ink" aria-label="Aryan Jaiswal, home">
+        {/* Links to the homepage never prefetch: it is static now, and prefetching it (as the page itself, on load) only
+            competes with hydration; WebKit also reports the aborted prefetch as an error on reload. Same as before D-52. */}
+        <Link href="/" prefetch={false} className="group flex items-center gap-2 text-ink" aria-label="Aryan Jaiswal, home">
           <LogoMark className="logo transition-transform duration-200 ease-out group-hover:-rotate-6 group-active:scale-95" />
           {/* Same small-caps treatment as the resume header: initials ~2 pt larger (Aryan, 3 Nov 2026). */}
           <span className="wordmark" aria-hidden>
@@ -27,7 +29,7 @@ export function TopNav() {
         <ul className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className="nav-link">
+              <Link href={l.href} prefetch={l.href.startsWith("/#") ? false : undefined} className="nav-link">
                 {l.label}
               </Link>
             </li>
