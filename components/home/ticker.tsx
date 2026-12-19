@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Counts every number inside a string up from 0 when it scrolls into view ("313/313", "25→2 min"). Static with reduced motion. */
+/** Counts every number inside a string up from 0 when it scrolls into view ("10+", "25→2 min"; ordinals like "1st" stay put). Static with reduced motion. */
 export function Ticker({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [p, setP] = useState(1);
@@ -33,7 +33,7 @@ export function Ticker({ value }: { value: string }) {
     };
   }, []);
 
-  const text = p === 1 ? value : value.replace(/\d+/g, (d) => String(Math.round(Number(d) * p)));
+  const text = p === 1 ? value : value.replace(/\d+(?!\d|st|nd|rd|th)/g, (d) => String(Math.round(Number(d) * p)));
   return (
     <span ref={ref}>
       <span className="sr-only">{value}</span>
