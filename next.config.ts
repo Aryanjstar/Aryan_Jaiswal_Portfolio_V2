@@ -10,6 +10,10 @@ const sha = (() => {
   }
 })();
 
+// `?role=` tailoring without per-request rendering: each role's page is prebuilt under /r/[role] and the
+// CDN rewrites to it, keeping the visitor's URL. Unknown roles fall through to the static default page.
+const ROLE = "(?<role>sde|ai|backend|frontend|fullstack|devops|fde)";
+
 const withAnalyzer = bundleAnalyzer({ enabled: process.env.ANALYZE === "true" });
 
 const nextConfig: NextConfig = {
@@ -18,8 +22,20 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        // The old plain "Resume view" (?mode=resume) now lives only at /resume; keep old links working.
+        { source: "/", has: [{ type: "query", key: "mode", value: "resume" }], destination: "/r/legacy-resume" },
+        { source: "/", has: [{ type: "query", key: "role", value: ROLE }], destination: "/r/:role" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async redirects() {
     return [
+      { source: "/r/:path*", destination: "/", permanent: false },
       { source: "/experience", destination: "/#work", permanent: true },
       { source: "/music", destination: "/notesbyaryan", permanent: true },
       { source: "/contact", destination: "/#contact", permanent: true },

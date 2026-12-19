@@ -547,6 +547,7 @@ Esc exits.
 | D-36 | (3 Nov 2026, Aryan) Phone on public resume PDFs; not in HTML | Aryan's request; HTML is crawlable |
 | D-37 | (3 Nov 2026, Aryan) Reel embeds on click | Aryan liked the preview |
 | D-38 | (3 Nov 2026, Aryan) Drafted song captions; artists from web search, guesses flagged | Aryan's request |
+| D-52 | (19 Dec 2026, Aryan) Homepage is static: one prebuilt page per `?role=` (`/r/[role]`, reached by a `next.config.ts` rewrite; `/r/*` typed directly redirects to `/`). `?mode=resume` redirects via a tiny route handler. `/projects` stays per-request | First visits waited on a server render with `Cache-Control: no-store`; now the CDN serves the HTML. No visual change (pixel-diffed) |
 
 ---
 

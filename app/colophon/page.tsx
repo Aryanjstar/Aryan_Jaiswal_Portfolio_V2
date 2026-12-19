@@ -22,7 +22,7 @@ const stack = [
   ["Motion", "CSS first: scroll-driven reveals and highlighter, View Transitions for the theme switch and tile → case-study morph, a few small client components (terminal, count-up, ⌘K). Reduced motion turns movement off everywhere"],
   ["Content", "One typed, Zod-validated source in content/. A build check fails if a claim that must not be published appears, and the music list is checked against Aryan's order"],
   ["Testing", "Playwright + axe in both themes, a link checker, Lighthouse"],
-  ["Rendering", "Static where possible; the homepage renders per request so ?role= links are tailored on the server"],
+  ["Rendering", "Static, served from the CDN; each ?role= view of the homepage is prebuilt, so tailored links load as fast as the default"],
 ];
 
 const decisions = [
