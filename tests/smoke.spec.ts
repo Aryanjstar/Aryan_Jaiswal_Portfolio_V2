@@ -15,7 +15,7 @@ test.describe("JS off", () => {
 
   test("old ?mode=resume links land on /resume", async ({ page }) => {
     await page.goto("/?mode=resume&role=sde");
-    await expect(page).toHaveURL(/\/resume\?role=sde$/);
+    await expect(page).toHaveURL(/\/resume\?(.+&)?role=sde(&|$)/);
     await expect(page.getByRole("heading", { level: 1, name: "Aryan Jaiswal" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Forward Deployed Engineer" })).toBeVisible();
   });

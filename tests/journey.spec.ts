@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test";
 
+// A palette jump is a client navigation; on a 1-CPU WebKit runner it can take 3–8.5 s (see I14).
+const SLOW_WEBKIT_MS = 15_000;
+
 // Plan Phase 6: keyboard-only journey — palette → case study → contact. Runs on every browser project.
 test("keyboard journey: palette → case study → contact", async ({ page, browserName }) => {
   await page.goto("/");
@@ -10,14 +13,14 @@ test("keyboard journey: palette → case study → contact", async ({ page, brow
   await expect(dialog).toBeVisible();
   await page.keyboard.type("debuggable");
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/work\/argus-autoloop$/);
+  await expect(page).toHaveURL(/\/work\/argus-autoloop$/, { timeout: SLOW_WEBKIT_MS });
   await expect(page.getByRole("heading", { level: 1 })).toContainText("debuggable");
 
   await page.locator("body").press("/");
   await expect(dialog).toBeVisible();
   await page.keyboard.type("contact");
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/#contact$/);
+  await expect(page).toHaveURL(/\/#contact$/, { timeout: SLOW_WEBKIT_MS });
   await expect(page.locator("#contact-title")).toBeInViewport();
   // Contact actions are reachable by keyboard
   const write = page.getByRole("link", { name: "Write email" });

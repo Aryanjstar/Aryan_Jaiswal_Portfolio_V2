@@ -25,16 +25,25 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
-        // The old plain "Resume view" (?mode=resume) now lives only at /resume; keep old links working.
-        { source: "/", has: [{ type: "query", key: "mode", value: "resume" }], destination: "/r/legacy-resume" },
         { source: "/", has: [{ type: "query", key: "role", value: ROLE }], destination: "/r/:role" },
       ],
       afterFiles: [],
       fallback: [],
     };
   },
+  async headers() {
+    return [
+      // Netlify's Next runtime caches pages keyed only on its own query params (_rsc, __nextDataReq), so every
+      // `?role=` view of "/" would share one cache entry. It merges this header into its own (headers.js in
+      // @netlify/plugin-nextjs), so the CDN keeps one entry per role. Other hosts ignore it.
+      { source: "/", headers: [{ key: "Netlify-Vary", value: "query=role|mode" }] },
+    ];
+  },
   async redirects() {
     return [
+      // The old plain "Resume view" (?mode=resume) now lives only at /resume; keep old links working.
+      // A redirect passes the visitor's query through, so `&role=x` reaches /resume too (it ignores `mode`).
+      { source: "/", has: [{ type: "query", key: "mode", value: "resume" }], destination: "/resume", permanent: false },
       { source: "/r/:path*", destination: "/", permanent: false },
       { source: "/experience", destination: "/#work", permanent: true },
       { source: "/music", destination: "/notesbyaryan", permanent: true },
