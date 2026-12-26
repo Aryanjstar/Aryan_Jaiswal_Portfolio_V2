@@ -4,9 +4,12 @@ import type { ReactNode } from "react";
 
 import { Analytics } from "@/components/site/analytics";
 import { Footer } from "@/components/site/footer";
+import { JsonLd } from "@/components/site/json-ld";
 import { Providers } from "@/components/site/providers";
 import { TopNav } from "@/components/site/top-nav";
+import { about } from "@/content/about";
 import { profile, SITE_URL } from "@/content/profile";
+import { PERSON_ID, WEBSITE_ID } from "@/lib/seo";
 
 import "./globals.css";
 
@@ -46,17 +49,28 @@ export const viewport: Viewport = {
 };
 
 const personJsonLd = {
-  "@context": "https://schema.org",
   "@type": "Person",
+  "@id": PERSON_ID,
   name: profile.name,
   url: SITE_URL,
+  alternateName: ["aryanjstar", "notesbyaryan"],
+  description: about.identity,
   image: `${SITE_URL}/aryan-x.jpg`,
   email: `mailto:${profile.email}`,
   jobTitle: profile.current.title,
   worksFor: { "@type": "Organization", name: profile.current.company },
   alumniOf: { "@type": "CollegeOrUniversity", name: "IIIT Dharwad" },
   address: { "@type": "PostalAddress", addressLocality: "Bangalore", addressCountry: "IN" },
-  sameAs: [profile.links.linkedin, profile.links.github, profile.links.leetcode, profile.links.gfg, profile.links.x],
+  // Public profiles only. The personal Instagram is private and stays out.
+  sameAs: [profile.links.linkedin, profile.links.github, profile.links.x, profile.links.music, profile.links.youtube, profile.links.leetcode, profile.links.gfg],
+};
+
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": WEBSITE_ID, url: SITE_URL, name: profile.name, alternateName: "aryanjaiswal.in", inLanguage: "en", publisher: { "@id": PERSON_ID } },
+    personJsonLd,
+  ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -80,7 +94,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </main>
           <Footer />
         </Providers>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+        <JsonLd data={siteJsonLd} />
         <Analytics />
       </body>
     </html>

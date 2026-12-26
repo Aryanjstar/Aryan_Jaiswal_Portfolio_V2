@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
+import { caseStudies } from "@/content/caseStudies";
 import { archiveProjects, caseStudyProjects, moreProjects } from "@/content/projects";
 import { matches, orderByRole, parseRole } from "@/content/roles";
 import type { Project } from "@/content/schema";
+import { pageMeta } from "@/lib/seo";
 import { cn } from "@/lib/cn";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  path: "/projects",
   title: "Projects",
-  description: "Every project Aryan Jaiswal has built: year, what it does, stack and links.",
-  alternates: { canonical: "/projects" },
-};
+  description: "Projects by Aryan Jaiswal: AI agents, voice agents, backend and full-stack apps, with the year, the stack, links and case studies.",
+});
 
 const TRACKS = [
   { key: "all", label: "All" },
@@ -22,6 +23,9 @@ const TRACKS = [
 ] as const;
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
+
+// Case studies with no row in the table below: the work at Exotel.
+const workStudies = caseStudies.filter((c) => !caseStudyProjects.some((p) => p.slug === c.slug));
 
 const live = (p: Project) => p.links.find((l) => l.label === "Live")?.href;
 
@@ -42,6 +46,13 @@ export default async function Projects({ searchParams }: Props) {
           Case studies first, then side projects and the archive. Work at Exotel lives on the{" "}
           <Link href="/#work" prefetch={false} className="link">homepage</Link>.
         </p>
+        <ul aria-label="Case studies from work" className="enter mt-5 space-y-2 text-[16px]" style={{ "--i": 2 } as React.CSSProperties}>
+          {workStudies.map((c) => (
+            <li key={c.slug}>
+              <Link href={`/work/${c.slug}`} className="link">{c.title}</Link>
+            </li>
+          ))}
+        </ul>
 
         <nav aria-label="Filter by track" className="enter mt-8 overflow-x-auto no-scrollbar" style={{ "--i": 3 } as React.CSSProperties}>
           <ul className="segmented">

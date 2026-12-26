@@ -44,6 +44,9 @@ export function Footer() {
             <Link href="/colophon" className="foot-link">
               v3 · 2026 · Designed and built by Aryan
             </Link>
+            <Link href="/about" className="foot-link">
+              About
+            </Link>
             <Link href="/now" className="foot-link">
               Now
             </Link>

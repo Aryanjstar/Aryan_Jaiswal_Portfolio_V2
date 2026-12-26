@@ -1,19 +1,19 @@
-import type { Metadata } from "next";
 
 import { ResumeActions } from "@/components/resume/resume-actions";
 import { ResumeDoc } from "@/components/resume/resume-doc";
 import { resumePdf } from "@/content/profile";
 import { pdfFor, roles } from "@/content/roles";
 import type { RoleKey } from "@/content/schema";
+import { pageMeta } from "@/lib/seo";
 
 // Which PDF the single Download button serves for each ?role= (resolved here so the client bundle stays small).
 const PDF_BY_ROLE = Object.fromEntries((Object.keys(roles) as RoleKey[]).map((r) => [r, pdfFor(r).href]));
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  path: "/resume",
   title: "Resume",
-  description: "Aryan Jaiswal's resume: Forward Deployed Engineer at Exotel, IIIT Dharwad CSE '26.",
-  alternates: { canonical: "/resume" },
-};
+  description: "Resume of Aryan Jaiswal, AI and software engineer, IIIT Dharwad CSE '26: experience, projects, publication and a PDF to download.",
+});
 
 /** F16. Rendered from content/, the single source. Always light when printed. */
 export default function Resume() {

@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { musicCopy, songs } from "@/content/music";
 import { profile } from "@/content/profile";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Now", description: "What Aryan Jaiswal is doing now.", alternates: { canonical: "/now" } };
+export const metadata = pageMeta({ path: "/now", title: "Now", description: "What Aryan Jaiswal is working on, building and singing right now." });
 
 // A /now page (nownownow.com). Facts only; update the date when anything changes.
 const UPDATED = "3 Nov 2026";

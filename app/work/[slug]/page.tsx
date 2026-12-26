@@ -12,6 +12,7 @@ import { StageDiagram } from "@/components/work/stage-diagram";
 import { stageId } from "@/components/work/stage-id";
 import { TileVisual } from "@/components/work/tile-visual";
 import { caseStudies, caseStudyBySlug, tileOrder, type CaseStudy } from "@/content/caseStudies";
+import { pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,7 +24,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = caseStudyBySlug((await params).slug);
   if (!c) return {};
-  return { title: c.title, description: c.outcome, alternates: { canonical: `/work/${c.slug}` } };
+  return pageMeta({ path: `/work/${c.slug}`, title: c.seo.title, description: c.seo.description, type: "article", ownImage: true });
 }
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");

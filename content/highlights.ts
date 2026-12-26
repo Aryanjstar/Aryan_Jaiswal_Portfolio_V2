@@ -11,7 +11,7 @@ export const highlights: Highlight[] = [
   { id: "twh", big: "61", label: "API routes, CI with Playwright", scope: "The Wedding Home (Oct 2026 snapshot): 11 Vitest suites + typecheck + an e2e journey on every push", roles: ["fullstack", "frontend"] },
   { id: "delivery", big: "~1 wk→1–2 d", label: "per voice-bot build", scope: "Estimate across 10+ builds using the AutoLoop harness", roles: ["ai", "fde"] },
   { id: "lc", big: "867", label: "LeetCode problems (165 hard)", scope: "Oct 2026 snapshot; also GFG institute rank 2 at IIIT Dharwad", roles: ["sde", "all"] },
-  { id: "leads", big: "150K", label: "lead entries automated", scope: "Kinetic Green campaign cycles with Python, Jenkins, AWS S3/SES (cumulative entries, not unique people)", roles: ["devops", "backend"] },
+  { id: "leads", big: "300K+", label: "lead entries automated", scope: "Kinetic Green campaign cycles with Python, Jenkins, AWS S3/SES (cumulative entries, not unique people)", roles: ["devops", "backend"] },
 ];
 
 const DEFAULT_ORDER = ["agents", "paper", "bulk", "workers", "twh", "lc"];

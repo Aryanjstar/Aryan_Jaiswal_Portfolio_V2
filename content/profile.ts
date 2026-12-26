@@ -33,8 +33,9 @@ export const profile = {
     leetcode: "https://leetcode.com/u/aryanjstar/",
     gfg: "https://www.geeksforgeeks.org/profile/aryanjstar",
     x: "https://x.com/Aryanjstar",
-    instagram: "https://instagram.com/aryanjstar",
     music: "https://www.instagram.com/notesbyaryan/",
+    youtube: "https://www.youtube.com/@aryanjstar",
+    paper: "https://ieeexplore.ieee.org/document/11418229",
   },
   greeting: {
     caption: "The languages my production voice agents speak.",
@@ -53,9 +54,9 @@ export const profile = {
     body: "Hiring for your team?\u2002Write to me.",
   },
   meta: {
-    title: "Aryan Jaiswal: Software Engineer (AI · Backend · Full-stack · Cloud)",
+    title: "Aryan Jaiswal: AI Engineer and Software Engineer",
     description:
-      "Software engineer and Forward Deployed Engineer at Exotel. I ship AI systems, backend integrations, infrastructure and full-stack products to production.",
+      "Aryan Jaiswal is an AI engineer from India and an IIIT Dharwad graduate. I ship AI systems, backend integrations, infrastructure and full-stack products to production.",
   },
 } as const;
 

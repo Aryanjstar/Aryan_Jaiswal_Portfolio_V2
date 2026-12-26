@@ -6,5 +6,5 @@ export const terminalLines: { cmd: string; out: string }[] = [
   { cmd: "git log --author=aryan --oneline -- argus/ | wc -l", out: "500+ commits · 79 merged PRs, and counting" },
   { cmd: "./autoloop --stages", out: "evaluate → investigate → recommend → [approve] → apply → verify → compare → journey" },
   { cmd: "ls ~/shipped", out: "argus/  autoloop/  voice-sim/  booking-routes/  campaign-pipeline/  the-wedding-home/  aura/" },
-  { cmd: "cat status", out: "● open to new roles · anywhere in india or remote" },
+  { cmd: "cat status", out: "● open to new roles · anywhere in the world" },
 ];

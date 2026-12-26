@@ -23,13 +23,17 @@ export function Hero({ role }: { role: RoleKey }) {
           {profile.eyebrow}
         </p>
 
-        <p className="enter mt-5 text-[19px] text-ink-2 md:text-[24px]" style={i(1)}>
-          <Greeting />, I&apos;m {profile.first}, {r.article} <span className="role-word">{r.word}</span>.
-        </p>
+        {/* The H1 is the name line. The greeting stays outside it, so its tooltip words don't become part of the heading. */}
+        <div className="enter mt-5 text-[19px] text-ink-2 md:text-[24px]" style={i(1)}>
+          <Greeting />,{" "}
+          <h1 id="hero-title" className="inline">
+            I&apos;m {profile.name}, {r.article} <span className="role-word">{r.word}</span>.
+          </h1>
+        </div>
 
-        <h1 id="hero-title" className="display enter mt-3 text-[clamp(2.6rem,7vw,5.5rem)]" style={i(2)}>
+        <p className="display enter mt-3 text-[clamp(2.6rem,7vw,5.5rem)]" style={i(2)}>
           {profile.headline.before} <span className="serif-word ship-word">{profile.headline.accent}</span> {profile.headline.after}
-        </h1>
+        </p>
 
         <p key={role} className="sub-line enter mx-auto mt-5 max-w-[680px] text-[17px] text-ink-2 md:mt-6 md:text-[19px]" style={i(3)}>
           {r.subStrong && r.sub.includes(r.subStrong) ? (

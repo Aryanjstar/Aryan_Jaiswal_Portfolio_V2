@@ -42,6 +42,7 @@ export default function CommandPalette({ onClose }: { onClose: () => void }) {
       { id: "selected", group: "Go to", label: "Selected work", hint: "/#selected-work", run: go("/#selected-work") },
       { id: "specs", group: "Go to", label: "Tech specs", hint: "/#specs", run: go("/#specs") },
       { id: "contact", group: "Go to", label: "Contact", hint: "/#contact", run: go("/#contact") },
+      { id: "about", group: "Go to", label: "About Aryan Jaiswal", hint: "/about", run: go("/about") },
       { id: "projects", group: "Go to", label: "All projects", hint: "/projects", run: go("/projects") },
       { id: "resume", group: "Go to", label: "Resume page", hint: "/resume", run: go("/resume") },
       { id: "music", group: "Go to", label: "notesbyaryan (music)", hint: "/notesbyaryan", run: go("/notesbyaryan") },

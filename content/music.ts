@@ -10,6 +10,8 @@ export const musicCopy = {
   tagline: "MUSICIAN • SINGER • DREAMER",
   line: "i sing what i can't express",
   lineHi: "कुछ अल्फ़ाज़ जो ज़ुबान पे नहीं आते, वो गीतों से बयां हो जाते हैं ✨",
+  // SEO plan, 27 Dec 2026: says in plain words who is singing and what.
+  intro: "I'm a Hindi cover singer. These are my covers, a few of them live.",
   follow: "Follow the journey",
   // Update when the song changes (Aryan).
   nowListening: { song: "Tum Ho Toh", from: "Saiyaara" },

@@ -12,6 +12,8 @@ export type CaseStudy = {
   title: string;
   kicker: string;
   outcome: string;
+  /** Title and description for search results: names the thing in the words people search for. */
+  seo: { title: string; description: string };
   /** Three-line summary at the top (readable in under a minute). */
   tldr: string[];
   roles: Roles;
@@ -34,6 +36,10 @@ export const caseStudies: CaseStudy[] = [
     kicker: "AI · Evaluation platform",
     title: "Making voice bots debuggable, then making them improve themselves",
     outcome: "Built from zero to production in three months: triage from ~30 minutes to under a minute, and per-bot delivery from about a week to 1–2 days.",
+    seo: {
+      title: "Building an evaluation platform for voice AI agents",
+      description: "Case study by Aryan Jaiswal: Argus and AutoLoop debug voice agents with one command, test them in simulation and improve them with a human approving each change.",
+    },
     tldr: [
       "Built Argus: debug any voice-bot call with one command, from Google Chat, a CLI or a REST API.",
       "Built AutoLoop on top: a build loop for new bots and a 7-stage, human-gated improve loop for live ones.",
@@ -139,9 +145,13 @@ export const caseStudies: CaseStudy[] = [
     kicker: "Backend · Integrations",
     title: "The plumbing behind a voice agent",
     outcome: "A signed, guarded hotel-booking migration that passed 313/313 route checks in staging, and a campaign pipeline that turned 25-minute loads into 2.",
+    seo: {
+      title: "Voice agent integrations: signed booking APIs and campaign pipelines",
+      description: "Case study by Aryan Jaiswal: moving a hotel-booking voice agent to signed APIs, and a Python, Jenkins and AWS campaign pipeline whose loads went from 25 minutes to 2.",
+    },
     tldr: [
       "Moved a six-property hotel-booking agent to a new provider over 4 HMAC-signed Apache Camel routes: 313/313 route and 114/114 booking checks on staging, then the production cutover.",
-      "Automated a twice-daily campaign pipeline: 150K lead entries so far; batching cut ~10K-row loads from ~25 to ~2 minutes.",
+      "Automated a twice-daily campaign pipeline: 300K+ lead entries so far; batching cut ~10K-row loads from ~25 to ~2 minutes.",
       "Honest limits included: the booking guard reduces duplicate risk but isn't exactly-once.",
     ],
     roles: ["backend", "fde", "sde"],
@@ -204,7 +214,7 @@ export const caseStudies: CaseStudy[] = [
       { big: "~7.5K → ~2K", label: "tokens per multi-room tool response", scope: "One multi-room example" },
       { big: "2.0 → 0.6 s", label: "configured end-of-turn wait", scope: "Configuration, not a latency benchmark" },
       { big: "~1 vs ~20 min", label: "14-scenario regression, local vs remote", scope: "Local harness run time" },
-      { big: "150K", label: "lead entries automated", scope: "Cumulative entries across campaign cycles, not unique people" },
+      { big: "300K+", label: "lead entries automated", scope: "Cumulative entries across campaign cycles, not unique people" },
       { big: "7/7", label: "successful production builds", scope: "First observation window" },
       { big: "~1 h", label: "manual work removed per cycle", scope: "Estimate" },
     ],
@@ -219,6 +229,10 @@ export const caseStudies: CaseStudy[] = [
     kicker: "DevOps · Infrastructure",
     title: "Running it in production: workers, monitoring and pipelines",
     outcome: "Media workers scaled from 1 to 8 behind NGINX, with monitoring that finds new hosts by itself and pipelines that refuse to do damage.",
+    seo: {
+      title: "Running voice AI in production: scaling, monitoring and pipelines",
+      description: "Case study by Aryan Jaiswal: WebSocket workers scaled from 1 to 8 behind NGINX, Prometheus and Grafana monitoring, and safer deployment pipelines.",
+    },
     tldr: [
       "Scaled voice WebSocket handling from 1 to 8 workers behind NGINX least_conn, with Prometheus/Grafana and 5 Ansible roles.",
       "Hardened the LLM path as DRI for 150K+ calls/month: 7 s timeout with fallback, tool-call guards, a leak guard tested on 269 replies.",
@@ -295,6 +309,10 @@ export const caseStudies: CaseStudy[] = [
     kicker: "AI · Full-stack",
     title: "AURA: a five-agent finance advisor",
     outcome: "Google Cloud Agentic AI Day finalist, top 3.5% of 57,000+ participants, as team lead.",
+    seo: {
+      title: "AURA: a multi-agent AI finance advisor with MCP tools",
+      description: "Case study by Aryan Jaiswal: AURA, a five-agent finance advisor with an MCP tool layer. Google Cloud Agentic AI Day finalist, top 3.5% of 57,000+ participants.",
+    },
     tldr: [
       "Team lead; Google Cloud Agentic AI Day finalist, top 3.5% of 57,000+ participants.",
       "An orchestrator runs 2, 3 or 5 agents in parallel with 20 s timeouts and streams answers over Socket.IO; an MCP client exposes 6 finance tools.",
@@ -341,6 +359,10 @@ export const caseStudies: CaseStudy[] = [
     kicker: "Full-stack · Web",
     title: "The Wedding Home: a planning platform for Indian weddings",
     outcome: "61 API routes with typecheck, 11 Vitest suites and a Playwright journey in CI on every push.",
+    seo: {
+      title: "The Wedding Home: a full-stack Indian wedding planning app",
+      description: "Case study by Aryan Jaiswal: a Next.js and MongoDB wedding planner with guest lists, no-login RSVPs and QR galleries, tested in CI on every push.",
+    },
     tldr: [
       "A planning platform for Indian weddings: family workspaces, per-function guest lists, no-login RSVP links, QR galleries.",
       "61 API routes; typecheck, 11 Vitest suites and a Playwright journey run on every push (Oct 2026 snapshot).",
