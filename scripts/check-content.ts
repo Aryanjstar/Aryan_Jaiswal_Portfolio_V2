@@ -109,6 +109,7 @@ async function main() {
     "/resume",
     "/notesbyaryan",
     "/about",
+    "/studio",
     "/colophon",
     "/now",
     ...caseStudies.map((c) => `/work/${c.slug}`),

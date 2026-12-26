@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const SITE = "https://aryanjaiswal.in";
-const PAGES = ["/", "/about", "/projects", "/resume", "/notesbyaryan", "/colophon", "/now", "/work/argus-autoloop", "/work/enterprise-integrations", "/work/production-infra", "/work/aura", "/work/the-wedding-home"];
+const PAGES = ["/", "/about", "/studio", "/projects", "/resume", "/notesbyaryan", "/colophon", "/now", "/work/argus-autoloop", "/work/enterprise-integrations", "/work/production-infra", "/work/aura", "/work/the-wedding-home"];
 
 test("every page has its own canonical, share title, share URL and image", async ({ page }) => {
   const titles = new Set<string>();

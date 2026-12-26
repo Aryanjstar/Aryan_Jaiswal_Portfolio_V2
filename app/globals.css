@@ -1057,3 +1057,79 @@ a.stage-link:active { transform: scale(0.97); }
   .tile-center .zoom-target:not(.device) { padding-top: 2rem; }
 }
 
+
+/* ------------------------------------------------------------------
+   /studio (D-72)
+   ------------------------------------------------------------------ */
+.stage { position: relative; overflow: hidden; background: #15120f; aspect-ratio: 5 / 4; }
+.stage-clip, .stage-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.stage-still { display: none; }
+@media (min-width: 640px) { .stage { aspect-ratio: 1600 / 704; border-radius: 28px; } }
+@media (prefers-reduced-motion: reduce) {
+  .stage-clip { display: none; }
+  .stage-still { display: block; }
+}
+
+.stage-play {
+  position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px 0 14px;
+  border-radius: 980px; background: #fff; color: #1d1d1f; font-size: 15px; font-weight: 500; transition: transform var(--dur-press) var(--ease-out);
+}
+.stage-play:active { transform: scale(0.97); }
+@media (min-width: 640px) { .stage-play { left: 24px; bottom: 24px; } }
+
+.film { display: block; }
+.film-frame { position: relative; display: block; overflow: hidden; aspect-ratio: 9 / 16; border-radius: 18px; background: var(--card); }
+@media (min-width: 768px) { .film-frame { border-radius: 28px; } }
+.film-play {
+  position: absolute; left: 12px; bottom: 12px; display: grid; place-items: center; width: 48px; height: 48px;
+  border-radius: 50%; background: #fff; color: #1d1d1f; transition: transform var(--dur-ui) var(--ease-out);
+}
+.film:active .film-play { transform: scale(0.94); }
+@media (hover: hover) and (pointer: fine) { .film:hover .film-play { transform: scale(1.08); } }
+
+.film-dialog {
+  margin: auto; padding: 0; border: 0; background: transparent; max-width: none; max-height: none; overflow: visible;
+  width: min(92vw, calc((100dvh - 120px) * 9 / 16));
+}
+.film-dialog::backdrop { background: rgb(0 0 0 / 0.82); }
+.film-player { overflow: hidden; aspect-ratio: 9 / 16; border-radius: 18px; background: #000; }
+.film-player video { display: block; width: 100%; height: 100%; }
+.film-dialog-wide { width: min(94vw, 1200px, calc((100dvh - 120px) * 1280 / 562)); }
+.film-dialog-wide .film-player { aspect-ratio: 1280 / 562; }
+.film-close { display: block; margin: 12px auto 0; min-height: 44px; padding: 0 22px; border-radius: 980px; background: #fff; color: #1d1d1f; font-size: 15px; font-weight: 500; }
+
+/* Phone and desktop: one column. Tablet: name and price on the left, the list on the right. */
+.offer { display: grid; gap: 32px; }
+.offer-gets { align-self: start; }
+@media (min-width: 768px) {
+  .offer-wide { grid-template: "name gets" auto "price gets" 1fr / minmax(0, 5fr) minmax(0, 6fr); gap: 28px 40px; }
+  .offer-wide .offer-name, .offer-wide .offer-price { max-width: 440px; }
+  .offer-wide > .offer-name { grid-area: name; }
+  .offer-wide > .offer-gets { grid-area: gets; }
+  .offer-wide > .offer-price { grid-area: price; }
+}
+@media (min-width: 1024px) { .offer-wide { column-gap: 80px; } }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .offer { grid-template: "name gets" auto "price gets" 1fr / 1fr 1fr; gap: 28px 40px; }
+  .offer-name { grid-area: name; }
+  .offer-gets { grid-area: gets; }
+  .offer-price { grid-area: price; }
+}
+
+/* The app drawing fills its tile here, without the line of test names, which means little to a buyer. */
+.studio-app { border-radius: 28px; background: var(--bg); padding-top: 24px; }
+.studio-app .zoom-target { padding-bottom: 24px; }
+.studio-app .zoom-target > div { max-width: none; }
+.studio-app .zoom-target p { display: none; }
+
+/* A real sequence, so it is numbered. One column on phones, two on tablets, four on desktop. */
+.studio-steps { display: grid; gap: 28px 32px; counter-reset: step; }
+.studio-steps > li { counter-increment: step; display: grid; grid-template-columns: 44px 1fr; align-items: start; }
+.studio-steps > li > * { grid-column: 2; }
+.studio-steps > li::before { content: counter(step); grid-row: 1 / span 2; font-size: 21px; font-weight: 600; line-height: 1.5; color: var(--muted); }
+@media (min-width: 640px) { .studio-steps { grid-template-columns: 1fr 1fr; gap: 40px 48px; } }
+@media (min-width: 1024px) {
+  .studio-steps { grid-template-columns: repeat(4, 1fr); }
+  .studio-steps > li { display: block; border-top: 1px solid var(--hairline); padding-top: 20px; }
+  .studio-steps > li::before { display: block; margin-bottom: 20px; }
+}

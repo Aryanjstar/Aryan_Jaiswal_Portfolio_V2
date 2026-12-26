@@ -57,6 +57,7 @@ const nextConfig: NextConfig = {
       { source: "/music", destination: "/notesbyaryan", permanent: true },
       { source: "/contact", destination: "/#contact", permanent: true },
       { source: "/resume.pdf", destination: "/resume/Aryan-Jaiswal-Resume.pdf", permanent: true },
+      { source: "/Aryan_CV.pdf", destination: "/resume/Aryan-Jaiswal-Resume.pdf", permanent: true },
       { source: "/Aryan_Resume.pdf", destination: "/resume/Aryan-Jaiswal-Resume.pdf", permanent: true },
     ];
   },

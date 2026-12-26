@@ -467,3 +467,9 @@ At Aryan's request the "Let's talk" avatar is now his X profile picture (@Aryanj
   - After: `tests/seo.spec.ts` checks canonical, title, share title, URL, image and one H1 on all 12 pages, the structured data and the sitemap.
   - Lead figure 300K+ (Aryan, 27 Dec 2026; entries, not unique people). The content guard now blocks "300K leads/people/customers" instead of "300K+".
   - Checks: lint, typecheck, build, content guard, e2e 76/76 in Chrome, budget / 149.5 KB gz, /about 147.9. Firefox and WebKit not run here.
+- **D-72 (27 Dec 2026, Aryan)** — /studio: films and AI stories, photography and videography, and websites. The name is Studio everywhere, never Services.
+  - Copy, prices and film list live in `content/studio.ts`. Photography and videography have no samples or price yet. Film order is his: documentaries first, the simple blue films last. No client, saving or rating claims. Automation and AI assistants wait until he can take that work.
+  - Films are files in `public/studio/`, played on the page. Do not link or name any channel they are posted on, and use covers without a logo.
+  - The opening shot is from The Tonga Cable (under 5 s, silent, plays once; reduced motion gets the last frame). The full film is not on the site, only its trailer.
+  - Tablet has its own offer layout (name and price left, list right). `/Aryan_CV.pdf` now redirects to the resume.
+  - `check-budget` skips clips: they delay "load", so prefetched scripts of other pages were being counted.

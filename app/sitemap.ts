@@ -9,6 +9,7 @@ import { SITE_URL } from "@/content/profile";
 const UPDATED = {
   "": "2026-12-27",
   "/about": "2026-12-27",
+  "/studio": "2026-12-27",
   "/projects": "2026-12-27",
   "/resume": "2026-12-27",
   "/notesbyaryan": "2026-12-27",

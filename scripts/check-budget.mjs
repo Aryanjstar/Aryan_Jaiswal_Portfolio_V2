@@ -5,12 +5,14 @@ import zlib from "node:zlib";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3100";
 const BUDGET_KB = Number(process.env.BUDGET_KB ?? 150);
-const routes = ["/", "/notesbyaryan", "/projects", "/resume", "/work/argus-autoloop", "/colophon"];
+const routes = ["/", "/notesbyaryan", "/projects", "/resume", "/studio", "/work/argus-autoloop", "/colophon"];
 
 const browser = await chromium.launch();
 let failed = false;
 for (const route of routes) {
   const page = await (await browser.newContext()).newPage();
+  // A clip delays "load", so scripts prefetched for the next pages would be counted as this page's own.
+  await page.route("**/*.mp4", (r) => r.abort());
   let loaded = false;
   const sizes = [];
   page.on("response", async (r) => {

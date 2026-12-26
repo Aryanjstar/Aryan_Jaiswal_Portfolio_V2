@@ -47,6 +47,9 @@ export function Footer() {
             <Link href="/about" className="foot-link">
               About
             </Link>
+            <Link href="/studio" className="foot-link">
+              Studio
+            </Link>
             <Link href="/now" className="foot-link">
               Now
             </Link>
