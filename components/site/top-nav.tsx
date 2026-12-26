@@ -8,6 +8,7 @@ import { ThemeToggle } from "./theme-toggle";
 export const NAV_LINKS = [
   { href: "/#work", label: "Work" },
   { href: "/projects", label: "Projects" },
+  { href: "/studio", label: "Studio" },
   { href: "/resume", label: "Resume" },
   { href: "/notesbyaryan", label: "Music" },
 ];

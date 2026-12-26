@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BUILD_DATE } from "@/content/profile";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Colophon", description: "How aryanjaiswal.in v3 was built: stack, performance numbers, decisions and credits.", alternates: { canonical: "/colophon" } };
+export const metadata = pageMeta({ path: "/colophon", title: "Colophon", description: "How aryanjaiswal.in v3 was built: stack, performance numbers, decisions and credits." });
 
 // Numbers measured on a local production build (Lighthouse mobile, Playwright), 3 Nov 2026. Re-measure after big changes.
 const numbers = [

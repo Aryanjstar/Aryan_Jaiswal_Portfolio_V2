@@ -1,16 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { TrackGrid } from "@/components/music/track-grid";
 import { Vinyl } from "@/components/music/vinyl";
 import { musicCopy, songs } from "@/content/music";
 import { profile } from "@/content/profile";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "notesbyaryan",
-  description: "Song covers by Aryan Jaiswal. i sing what i can't express.",
-  alternates: { canonical: "/notesbyaryan" },
-};
+export const metadata = pageMeta({
+  path: "/notesbyaryan",
+  title: "Aryan Jaiswal, Hindi cover singer · notesbyaryan",
+  description: `Aryan Jaiswal is a Hindi cover singer who posts as notesbyaryan. Listen to ${songs.length} Hindi and English covers. i sing what i can't express.`,
+  ownImage: true,
+  absolute: true,
+});
 
 const i = (n: number) => ({ "--i": n }) as React.CSSProperties;
 const WORD = "notesbyaryan";
@@ -44,6 +46,9 @@ export default function Music() {
           </p>
           <p className="enter mt-6 text-[clamp(1.5rem,3.6vw,2.25rem)] text-ink" style={i(4)}>
             <span className="serif-word">“{musicCopy.line}”</span>
+          </p>
+          <p className="enter mx-auto mt-4 max-w-[620px] text-[17px] text-ink-2" style={i(5)}>
+            {musicCopy.intro}
           </p>
           <p lang="hi" className="enter mx-auto mt-3 max-w-[620px] text-[17px] text-ink-2" style={i(5)}>
             {musicCopy.lineHi}

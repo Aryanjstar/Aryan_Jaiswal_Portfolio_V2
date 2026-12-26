@@ -6,7 +6,8 @@ test.describe("JS off", () => {
 
   test("homepage is complete without JS", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("ships");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("I'm Aryan Jaiswal");
+    await expect(page.getByText("I build software that ships to production.")).toBeVisible();
     await expect(page.locator(".status-pill")).toContainText("Open to new roles");
     await expect(page.getByRole("link", { name: /download resume/i })).toHaveAttribute("href", /\.pdf$/);
     await expect(page.locator("#contact").getByText("aryanjstar3@gmail.com")).toBeVisible();

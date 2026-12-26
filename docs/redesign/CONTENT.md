@@ -13,7 +13,7 @@ Conventions: `[roles: …]` tags feed the Role Lens (`sde`, `ai`, `backend`, `fr
 - **Current:** Forward Deployed Engineer, Exotel (Jun 2026–Present)
 - **Education:** B.Tech, Computer Science and Engineering, IIIT Dharwad, 2022–2026, CGPA 7.76/10. Graduated May 2026.
 - **Email:** aryanjstar3@gmail.com (public). **Phone: do not publish** (see plan Q1).
-- **Links:** GitHub https://github.com/Aryanjstar · LinkedIn https://www.linkedin.com/in/aryanjstar · WhatsApp https://wa.me/919794771263 (Aryan, 19 Dec 2026) · LeetCode https://leetcode.com/u/aryanjstar/ · GeeksforGeeks https://www.geeksforgeeks.org/profile/aryanjstar · X https://x.com/Aryanjstar · Instagram https://instagram.com/aryanjstar · Music Instagram https://www.instagram.com/notesbyaryan/
+- **Links:** GitHub https://github.com/Aryanjstar · LinkedIn https://www.linkedin.com/in/aryanjstar · WhatsApp https://wa.me/919794771263 (Aryan, 19 Dec 2026) · LeetCode https://leetcode.com/u/aryanjstar/ · GeeksforGeeks https://www.geeksforgeeks.org/profile/aryanjstar · X https://x.com/Aryanjstar · Music Instagram https://www.instagram.com/notesbyaryan/
 - **Status pill:** `Open to new roles · anywhere in the world` (updated 19 Dec 2026)
 - **Eyebrow:** `Forward Deployed Engineer at Exotel · CSE '26, IIIT Dharwad`
 
@@ -66,7 +66,7 @@ Conventions: `[roles: …]` tags feed the Role Lens (`sde`, `ai`, `backend`, `fr
 | `61` | API routes, CI with Playwright | The Wedding Home (Oct 2026 snapshot): 11 Vitest suites + typecheck + an e2e journey on every push | fullstack, frontend |
 | `~1 wk→1–2 d` | per voice-bot build | Estimate across 10+ builds using the AutoLoop harness | ai, fde |
 | `867` | LeetCode problems (165 hard) | Oct 2026 snapshot; also GFG institute rank 2 at IIIT Dharwad | sde, all |
-| `150K` | lead entries automated | Kinetic Green campaign cycles with Python, Jenkins, AWS S3/SES (cumulative entries, not unique people) | devops, backend |
+| `300K+` | lead entries automated | Kinetic Green campaign cycles with Python, Jenkins, AWS S3/SES (cumulative entries, not unique people) | devops, backend |
 
 With `all`, show: 10+ · 1st author · 25→2 min · 1→8 · 61 · 867. (19 Dec 2026, Aryan: 313/313 moved out of the default set; it reads as generic. It still shows for backend/sde/fde links.)
 
@@ -80,7 +80,7 @@ With `all`, show: 10+ · 1st author · 25→2 min · 1→8 · 61 · 867. (19 Dec
 3. Built **AutoLoop** inside Argus: a 7-stage workflow in an agentic harness with symlinked bot repos and 16 skills. It generates scenarios, compares prompt techniques in chat simulations, selects winners and rolls back regressions. → case study `argus-autoloop` `[ai, backend]`
 4. Built Argus's **in-house voice simulator** for tests between chat simulations and real calls; made Argus/AutoLoop usable from AI coding tools (Cursor, Claude Code). Harness used on 10+ builds; bot delivery went from ~1 week to 1–2 days (estimate). → `argus-autoloop` `[ai, fde]`
 5. Migrated Bawa's booking agent for 6 hotels to the CIN booking provider with HMAC-signed Apache Camel routes; passed **313/313 route and 114/114 booking checks** on staging, then confirmed bookings after the production cutover. → `enterprise-integrations` `[backend, fde, sde]`
-6. Automated Kinetic Green's campaign cycles (**150K lead entries**) with Python, Jenkins and AWS S3/SES: post-call lead reports and deterministic PDF summaries emailed after each campaign, with backups and validated lead reloads. → `enterprise-integrations` `[backend, devops, sde]`
+6. Automated Kinetic Green's campaign cycles (**300K+ lead entries**) with Python, Jenkins and AWS S3/SES: post-call lead reports and deterministic PDF summaries emailed after each campaign, with backups and validated lead reloads. → `enterprise-integrations` `[backend, devops, sde]`
 
 **Tech Intern, GenAI · Oct 2025–Jun 2026**
 1. Built **Argus**, a voicebot debugging/evaluation platform with Google Chat access, Gemini tool calling, VAD latency analysis, an HMAC-signed recording proxy and Splunk On-Call alerts; cut triage from ~30 min to under a minute. → `argus-autoloop` `[ai, backend]`
@@ -125,7 +125,7 @@ Two short stories on one page.
 - Owned the bot, lead-table routes, reporting, daily campaign prep and production troubleshooting.
 - Twice-daily cycle with Python, Jenkins, AWS S3/SES and headless Chromium: dump and reconcile the lead table → generate PDF/Excel reports → archive and email → conditionally delete the reported batch → load the queued batch → compare against the raw client file. **Failed integrity checks block destructive steps.** Dry-run mode, UAT mocks, separate internal failure notices.
 - **Build-log beat (debugging story):** bursty writes hit rate limits → moved to batching and pacing → ~10,000 requests → ~150, load time ~25 → ~2 min for ~10K-row lists.
-- **Results:** 150K lead entries across campaign cycles (cumulative entries, not unique people; Aryan, 3 Nov 2026) · 7/7 successful recorded production builds in the first observation window · ~1 hour of manual work removed per cycle (estimate).
+- **Results:** 300K+ lead entries across campaign cycles (cumulative entries, not unique people; Aryan, 27 Dec 2026) · 7/7 successful recorded production builds in the first observation window · ~1 hour of manual work removed per cycle (estimate).
 - **Stack:** Java/Spring Boot + Apache Camel (YAML routes), Python, Jenkins, AWS S3/SES, headless Chromium, REST, HMAC.
 
 ### 5.3 `aura` — "AURA: a five-agent finance advisor" `[ai, fullstack]`
@@ -270,9 +270,10 @@ Notes on old data to drop: the Tailwind `accent`/`pattern` gradient fields, emoj
 
 ## 13. Metadata
 
-- Default title: `Aryan Jaiswal: Software Engineer (AI · Backend · Full-stack · Cloud)`
-- Description: `Software engineer and Forward Deployed Engineer at Exotel. I ship AI systems, backend integrations, infrastructure and full-stack products to production. Open to entry-level SDE/MTS, AI, backend, frontend, full-stack, DevOps/cloud and FDE roles.`
-- JSON-LD Person: name, url, image, jobTitle "Forward Deployed Engineer", worksFor Exotel, alumniOf IIIT Dharwad, address Bangalore IN, sameAs (LinkedIn, GitHub, LeetCode, GFG, X).
+- Default title: `Aryan Jaiswal: AI Engineer and Software Engineer` (D-71)
+- Every page writes its own title, description and Open Graph block through `pageMeta()` in `lib/seo.ts`. Identity line and /about copy: `content/about.ts`.
+- Description: see `profile.meta.description` in `content/profile.ts`.
+- JSON-LD Person: name, url, image, jobTitle "Forward Deployed Engineer", worksFor Exotel, alumniOf IIIT Dharwad, address Bangalore IN, sameAs (LinkedIn, GitHub, X, @notesbyaryan, YouTube, LeetCode, GFG). Never the personal Instagram.
 
 ## 14. Never publish (CI must fail if any of these strings or claims appear)
 
@@ -288,7 +289,7 @@ Notes on old data to drop: the Tailwind `accent`/`pattern` gradient fields, emoj
 - InfoKalash "40%" / "30%"; Joveo "60%" / "50%" / "40% alert noise"
 - "final-year student", "Tech Intern … Present"
 - Bawa "two days" for the whole migration; "exactly-once"/"duplicate-free" booking; "all tests passed 100%"
-- Kinetic "150K leads/people/customers" (it's lead **entries**), "agreed" as purchases, "300K+"
+- Kinetic "300K leads/people/customers" (it's lead **entries**), "agreed" as purchases
 - "used Cekura" for the voice simulator; "SBI live"; internal Argus URLs, bot IDs or error codes. (Ownership and stage-name rules updated 3 Nov 2026, see §5.1.)
 - "Transforming Ideas into Innovative, Impactful Solutions", "Ready to start my journey in tech", "Modern & Minimalist Next.js Portfolio"
 

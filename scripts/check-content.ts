@@ -41,7 +41,8 @@ const BANNED: (string | RegExp)[] = [
   /exactly-once booking|duplicate-free/i,
   /all tests passed 100/i,
   /100k (leads|people|customers)\b/i,
-  "300K+",
+  // Aryan confirmed 300K+ lead entries on 27 Dec 2026. It is entries, never leads, people or customers.
+  /300k\+?\s*(leads|people|customers|users)\b/i,
   /sole owner of argus/i,
   /used cekura/i,
   /\bSBI\b[^.]{0,20}live/i,
@@ -107,7 +108,10 @@ async function main() {
     "/projects",
     "/resume",
     "/notesbyaryan",
+    "/about",
+    "/studio",
     "/colophon",
+    "/now",
     ...caseStudies.map((c) => `/work/${c.slug}`),
   ];
   for (const r of routes) {
