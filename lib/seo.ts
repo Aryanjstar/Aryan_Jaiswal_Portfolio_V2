@@ -15,6 +15,8 @@ type PageMeta = {
   type?: "website" | "article" | "profile";
   /** The page has its own opengraph-image file. */
   ownImage?: boolean;
+  /** A picture of the page itself, for share cards. */
+  image?: { url: string; width: number; height: number; alt: string };
   /** Use the title as it is, without "· Aryan Jaiswal". */
   absolute?: boolean;
 };
@@ -23,9 +25,9 @@ type PageMeta = {
  * Metadata for one page. Next.js replaces `openGraph` and `twitter` instead of merging them with the root layout's,
  * so a page that sets only a title would still be shared as the homepage. This always writes the full block.
  */
-export function pageMeta({ path, title, description, type = "website", ownImage, absolute }: PageMeta): Metadata {
+export function pageMeta({ path, title, description, type = "website", ownImage, image, absolute }: PageMeta): Metadata {
   const full = absolute ? title : `${title} · ${profile.name}`;
-  const images = ownImage ? {} : { images: [OG_IMAGE] };
+  const images = ownImage ? {} : { images: [image ?? OG_IMAGE] };
   return {
     title: { absolute: full },
     description,

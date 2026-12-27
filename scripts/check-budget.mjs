@@ -5,7 +5,7 @@ import zlib from "node:zlib";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3100";
 const BUDGET_KB = Number(process.env.BUDGET_KB ?? 150);
-const routes = ["/", "/notesbyaryan", "/projects", "/resume", "/studio", "/work/argus-autoloop", "/colophon"];
+const routes = ["/", "/notesbyaryan", "/projects", "/resume", "/studio", "/studio/ram-setu", "/work/argus-autoloop", "/colophon"];
 
 const browser = await chromium.launch();
 let failed = false;

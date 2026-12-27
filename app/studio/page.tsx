@@ -3,8 +3,10 @@ import Link from "next/link";
 import { CopyEmail } from "@/components/site/copy-email";
 import { Img } from "@/components/site/img";
 import { JsonLd } from "@/components/site/json-ld";
+import { Day } from "@/components/studio/day";
 import { FilmLink, PlayIcon } from "@/components/studio/film";
 import { TileVisual } from "@/components/work/tile-visual";
+import { dayCopy, shotFile, shots } from "@/content/day";
 import { profile, SITE_URL } from "@/content/profile";
 import { camera, documentaries, faqs, type Film, films, type Service, simple, steps, studioCopy as copy, trailer, websites } from "@/content/studio";
 import { PERSON_ID, pageMeta, WEBSITE_ID } from "@/lib/seo";
@@ -14,7 +16,22 @@ export const metadata = pageMeta({ path: "/studio", title: copy.title, descripti
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebPage", "@id": `${SITE_URL}/studio#page`, url: `${SITE_URL}/studio`, name: copy.title, inLanguage: "en", isPartOf: { "@id": WEBSITE_ID }, about: { "@id": PERSON_ID } },
+    { "@type": "WebPage", "@id": `${SITE_URL}/studio#page`, url: `${SITE_URL}/studio`, name: copy.title, inLanguage: "en", primaryImageOfPage: { "@id": `${SITE_URL}/studio#${shots[0].id}` }, isPartOf: { "@id": WEBSITE_ID }, about: { "@id": PERSON_ID } },
+    ...shots
+      .filter((s) => !s.clip)
+      .map((s) => ({
+        "@type": "ImageObject",
+        "@id": `${SITE_URL}/studio#${s.id}`,
+        contentUrl: SITE_URL + shotFile(s),
+        width: s.w,
+        height: s.h,
+        caption: s.alt,
+        contentLocation: { "@type": "Place", name: s.place },
+        creator: { "@id": PERSON_ID, "@type": "Person", name: profile.name },
+        creditText: profile.name,
+        copyrightNotice: `© ${profile.name}`,
+        acquireLicensePage: `${SITE_URL}/studio#camera`,
+      })),
     ...[films, camera, websites].map((s) => ({
       "@type": "Service",
       "@id": `${SITE_URL}/studio#${s.id}`,
@@ -77,7 +94,7 @@ function Films({ items }: { items: Film[] }) {
     <ul className="grid grid-cols-2 gap-4 md:gap-6">
       {items.map((f) => (
         <li key={f.id}>
-          <FilmLink src={`/studio/${f.id}.mp4`} title={f.title} length={f.length} className="film group">
+          <FilmLink src={`/studio/${f.id}.mp4`} title={f.title} length={f.length} page={"notes" in f ? `/studio/${f.id}` : undefined} className="film group">
             <span className="film-frame">
               <Img src={`/studio/${f.id}.webp`} alt="" width={720} height={1280} className="zoom-target block h-full w-full object-cover" />
               <span className="film-play">
@@ -120,7 +137,7 @@ export default function Studio() {
               <source src="/studio/cable.mp4" type="video/mp4" />
             </video>
             <Img className="stage-still" src="/studio/cable-open.webp" alt="An undersea cable opened up: steel wire, copper, and lit glass threads at the centre." width={1600} height={704} />
-            <FilmLink src={`/studio/${trailer.id}.mp4`} title={trailer.title} length={trailer.length} wide className="stage-play">
+            <FilmLink src={`/studio/${trailer.id}.mp4`} title={trailer.title} length={trailer.length} page={`/studio/${trailer.id}`} wide className="stage-play">
               <PlayIcon /> Watch the trailer
             </FilmLink>
           </div>
@@ -150,6 +167,11 @@ export default function Studio() {
       <section id="camera" aria-labelledby="camera-title" className={`border-t border-hairline ${band}`}>
         <div className={wide}>
           <Offer service={camera} wide />
+          <h3 className="mt-20 text-[clamp(1.6rem,3vw,2.1rem)] font-semibold leading-tight tracking-[-0.022em] lg:mt-28">{dayCopy.title}</h3>
+          <p className="mb-7 mt-3 max-w-[58ch] text-[17px] leading-relaxed text-ink-2 md:mb-9 md:text-[19px]">{dayCopy.intro}</p>
+        </div>
+        <div className="day-wrap">
+          <Day shots={shots} />
         </div>
       </section>
 

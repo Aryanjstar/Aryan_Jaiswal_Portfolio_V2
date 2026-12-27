@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 
+import { FILMS_IN_SEARCH } from "../content/studio";
+
 const SITE = "https://aryanjaiswal.in";
-const PAGES = ["/", "/about", "/studio", "/projects", "/resume", "/notesbyaryan", "/colophon", "/now", "/work/argus-autoloop", "/work/enterprise-integrations", "/work/production-infra", "/work/aura", "/work/the-wedding-home"];
+const PAGES = ["/", "/about", "/studio", "/studio/tonga-trailer", "/studio/ram-setu", "/studio/ellora", "/projects", "/resume", "/notesbyaryan", "/colophon", "/now", "/work/argus-autoloop", "/work/enterprise-integrations", "/work/production-infra", "/work/aura", "/work/the-wedding-home"];
 
 test("every page has its own canonical, share title, share URL and image", async ({ page }) => {
   const titles = new Set<string>();
@@ -13,8 +15,10 @@ test("every page has its own canonical, share title, share URL and image", async
     expect(await meta("og:url"), p).toBe(url);
     expect(await meta("og:title"), p).toBe(await page.title());
     expect(await meta("twitter:title"), p).toBe(await page.title());
-    expect(await meta("og:image"), p).toMatch(/opengraph-image/);
-    expect(await meta("twitter:image"), p).toMatch(/opengraph-image/);
+    // A film is shared with its own cover; every other page with a drawn card.
+    const image = p.startsWith("/studio/") ? /\/studio\/.+\.webp/ : /opengraph-image/;
+    expect(await meta("og:image"), p).toMatch(image);
+    expect(await meta("twitter:image"), p).toMatch(image);
     expect(await meta("og:description"), p).toBe(await meta("description"));
     expect(await page.title(), p).toContain("Aryan Jaiswal");
     await expect(page.locator("h1")).toHaveCount(1);
@@ -35,6 +39,29 @@ test("structured data: one person, linked by id, and never the private Instagram
 
 test("sitemap lists every page with a real date", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
-  for (const p of PAGES) expect(xml).toContain(`<loc>${p === "/" ? SITE : SITE + p}</loc>`);
+  for (const p of PAGES.filter((p) => FILMS_IN_SEARCH || !p.startsWith("/studio/"))) expect(xml).toContain(`<loc>${p === "/" ? SITE : SITE + p}</loc>`);
   for (const [, d] of xml.matchAll(/<lastmod>(.*?)<\/lastmod>/g)) expect(d).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+});
+
+test("photos and films are described for image and video search", async ({ page, request }) => {
+  const ld = async () => (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
+  await page.goto("/studio");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /max-image-preview:large/);
+  const photos = (await ld()).flatMap((b) => b["@graph"] ?? []).filter((n) => n["@type"] === "ImageObject");
+  expect(photos.length).toBe(await page.locator(".day img").count());
+  const xml = await (await request.get("/sitemap.xml")).text();
+  for (const p of photos) {
+    expect(p.creator.name).toBe("Aryan Jaiswal");
+    expect(xml).toContain(`<image:loc>${p.contentUrl}</image:loc>`);
+    expect((await request.head(p.contentUrl.replace(SITE, ""))).status(), p.contentUrl).toBe(200);
+  }
+  for (const f of ["tonga-trailer", "ram-setu", "ellora"]) {
+    await page.goto(`/studio/${f}`);
+    const film = (await ld()).find((n) => n["@type"] === "VideoObject");
+    for (const k of ["name", "description", "uploadDate", "duration"]) expect(film[k], `${f} ${k}`).toBeTruthy();
+    for (const u of [film.thumbnailUrl[0], film.contentUrl]) expect((await request.head(u.replace(SITE, ""))).status(), u).toBe(200);
+    expect(xml.includes(film.contentUrl), f).toBe(FILMS_IN_SEARCH);
+    const robots = page.locator('meta[name="robots"]').first();
+    await expect(robots).toHaveAttribute("content", FILMS_IN_SEARCH ? /max-video-preview/ : /noindex/);
+  }
 });
