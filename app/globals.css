@@ -1101,7 +1101,7 @@ a.stage-link:active { transform: scale(0.97); }
 
 /* The day (D-73). Phone and tablet: a strip at one height, swiped sideways, wide shots cropped to fit. From 1024px: full rows in the
    order they were taken, nothing cropped. A row holds shots whose widths add up to about 3 heights, and 29cqw is the height
-   that breaks them the same way at every size, so check the last row when a shot is added. */
+   that breaks them the same way at every size. A short last row stays short: max-width stops it from growing. */
 .day {
   --h: min(116vw, 64svh, 520px);
   display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none;
@@ -1116,15 +1116,19 @@ a.stage-link:active { transform: scale(0.97); }
 .shot-text time { display: block; font-size: 15px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .shot:active .shot-frame { transform: scale(0.99); }
 .day-pause { max-width: 1200px; margin: 0 auto 28px; padding-inline: 20px; }
+.album .day-pause { margin-bottom: 48px; }
+.day-title { max-width: 1200px; margin: 0 auto 20px; padding-inline: 20px; font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.022em; }
+.day-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(56px, 8vw, 96px); }
 @media (min-width: 768px) {
   .day { gap: 16px; padding-inline: 32px; scroll-padding-inline: 32px; }
-  .day-pause { padding-inline: 32px; }
+  .day-pause, .day-title { padding-inline: 32px; }
 }
 @media (min-width: 1024px) {
   .day-wrap { container-type: inline-size; max-width: 1400px; margin-inline: auto; padding-inline: 32px; }
   .day-pause { padding-inline: clamp(0px, (100cqw - 1136px) / 2, 100px); max-width: none; }
+  .day-title, .album .day-pause { max-width: none; padding-inline: 0; }
   .day { flex-wrap: wrap; gap: 28px 16px; overflow: visible; padding: 0; }
-  .day > li { flex: var(--ar) 1 calc(29cqw * var(--ar)); width: auto; }
+  .day > li { flex: var(--ar) 1 calc(29cqw * var(--ar)); width: auto; max-width: calc(44cqw * var(--ar)); }
   .shot-frame { height: auto; aspect-ratio: var(--ar); }
 }
 /* Looking at one photo quietens the others. */

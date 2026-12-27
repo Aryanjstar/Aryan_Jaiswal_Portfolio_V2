@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { FILMS_IN_SEARCH } from "../content/studio";
 
 const SITE = "https://aryanjaiswal.in";
-const PAGES = ["/", "/about", "/studio", "/studio/tonga-trailer", "/studio/ram-setu", "/studio/ellora", "/projects", "/resume", "/notesbyaryan", "/colophon", "/now", "/work/argus-autoloop", "/work/enterprise-integrations", "/work/production-infra", "/work/aura", "/work/the-wedding-home"];
+const PAGES = ["/", "/about", "/studio", "/studio/photos", "/studio/tonga-trailer", "/studio/ram-setu", "/studio/ellora", "/projects", "/resume", "/notesbyaryan", "/colophon", "/now", "/work/argus-autoloop", "/work/enterprise-integrations", "/work/production-infra", "/work/aura", "/work/the-wedding-home"];
 
 test("every page has its own canonical, share title, share URL and image", async ({ page }) => {
   const titles = new Set<string>();
@@ -45,15 +45,22 @@ test("sitemap lists every page with a real date", async ({ request }) => {
 
 test("photos and films are described for image and video search", async ({ page, request }) => {
   const ld = async () => (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
-  await page.goto("/studio");
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /max-image-preview:large/);
-  const photos = (await ld()).flatMap((b) => b["@graph"] ?? []).filter((n) => n["@type"] === "ImageObject");
-  expect(photos.length).toBe(await page.locator(".day img").count());
   const xml = await (await request.get("/sitemap.xml")).text();
-  for (const p of photos) {
-    expect(p.creator.name).toBe("Aryan Jaiswal");
-    expect(xml).toContain(`<image:loc>${p.contentUrl}</image:loc>`);
-    expect((await request.head(p.contentUrl.replace(SITE, ""))).status(), p.contentUrl).toBe(200);
+  for (const p of ["/studio", "/studio/photos"]) {
+    await page.goto(p);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /max-image-preview:large/);
+    const photos = (await ld()).flatMap((b) => b["@graph"] ?? []).filter((n) => n["@type"] === "ImageObject");
+    expect(photos.length).toBe(await page.locator(".day img").count());
+    for (const photo of photos) {
+      expect(photo.creator.name).toBe("Aryan Jaiswal");
+      expect(xml).toContain(`<image:loc>${photo.contentUrl}</image:loc>`);
+    }
+    // Every page copy and every full file exists.
+    const files = await page
+      .locator(".day a, .day img, .day video")
+      .evaluateAll((els) => els.flatMap((e) => [e.getAttribute("href"), e.getAttribute("src"), e.getAttribute("poster"), ...(e.getAttribute("srcset") ?? "").split(", ").map((c) => c.split(" ")[0])]).filter((f): f is string => !!f));
+    const states = await Promise.all([...new Set(files)].map(async (f) => `${(await request.head(f)).status()} ${f}`));
+    expect(states.filter((x) => !x.startsWith("200"))).toEqual([]);
   }
   for (const f of ["tonga-trailer", "ram-setu", "ellora"]) {
     await page.goto(`/studio/${f}`);

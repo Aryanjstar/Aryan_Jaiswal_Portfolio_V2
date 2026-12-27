@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { type Shot, shotFile } from "@/content/day";
 import { profile, SITE_URL } from "@/content/profile";
 
 /** Stable ids, so every page's structured data points at the same person and the same site. */
@@ -36,3 +37,23 @@ export function pageMeta({ path, title, description, type = "website", ownImage,
     twitter: { card: "summary_large_image", creator: "@Aryanjstar", title: full, description, ...images },
   };
 }
+
+/** Structured data for the photos on one page. */
+export const photosJsonLd = (page: string, shots: Shot[]) =>
+  shots
+    .filter((s) => !s.clip)
+    .map((s) => ({
+      "@type": "ImageObject",
+      "@id": `${SITE_URL}${page}#${s.id}`,
+      contentUrl: SITE_URL + shotFile(s),
+      thumbnailUrl: `${SITE_URL}/studio/day/${s.id}-480.webp`,
+      width: s.w,
+      height: s.h,
+      caption: s.alt,
+      // Without a time the original is gone, and the line under the photo is a label, not always a place. So is "Winter sky".
+      ...(s.time && s.id !== "night-sky-stars" && { contentLocation: { "@type": "Place", name: s.place } }),
+      creator: { "@id": PERSON_ID, "@type": "Person", name: profile.name },
+      creditText: profile.name,
+      copyrightNotice: `© ${profile.name}`,
+      acquireLicensePage: `${SITE_URL}/studio#camera`,
+    }));

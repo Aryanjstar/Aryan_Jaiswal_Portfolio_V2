@@ -77,3 +77,17 @@ test("with reduced motion no clip starts until asked", async ({ page }) => {
   await clip.evaluate((v) => v.scrollIntoView({ block: "center" }));
   await expect.poll(() => clip.evaluate((v: HTMLVideoElement) => v.paused)).toBe(false);
 });
+
+test("the full gallery groups its shots, steps from one group to the next, and gives focus back", async ({ page }) => {
+  await page.goto("/studio");
+  await page.getByRole("link", { name: /^See all \d+ photos and clips$/ }).click();
+  await expect(page).toHaveURL(/\/studio\/photos$/);
+  await expect(page.locator(".day-title")).toHaveText(["Dawn", "Daylight", "Evening", "Temples and festivals at night", "The city after dark"]);
+  await page.locator(".day").first().locator("li a").last().click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("Kanyakumari");
+  await dialog.getByRole("button", { name: "Next" }).click();
+  await expect(dialog).toContainText("Nandi Hills");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".day").nth(1).locator("li a").first()).toBeFocused();
+});

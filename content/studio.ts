@@ -133,8 +133,8 @@ export const documentaries: FilmPage[] = [
   },
 ];
 export const filmPages = [trailer, ...documentaries];
-/** Search engines are asked to skip the film pages, and the sitemap leaves them out, until Aryan says yes. */
-export const FILMS_IN_SEARCH = false;
+/** Aryan said yes on 27 Dec 2026: the film pages may be found in search. Set to false to hide them again. */
+export const FILMS_IN_SEARCH = true;
 export const simple: Film[] = [
   { id: "lock", title: "How does a lock know your key?", length: "49 seconds", language: "English" },
   { id: "fridge", title: "Why is the back of your fridge warm?", length: "48 seconds", language: "English" },
