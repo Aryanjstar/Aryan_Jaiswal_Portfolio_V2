@@ -19,9 +19,10 @@ test("a film plays over the page, downloads nothing before that, and gives focus
 
 test("documentaries come before the simple films, and every film file exists", async ({ page, request }) => {
   await page.goto("/studio");
-  const files = await page.locator('a[href^="/studio/"][href$=".mp4"]').evaluateAll((a) => a.map((x) => x.getAttribute("href")!));
-  expect(files).toEqual(["tonga-trailer", "ram-setu", "ellora", "lock", "fridge"].map((f) => `/studio/${f}.mp4`));
-  for (const f of files) expect((await request.head(f)).status(), f).toBe(200);
+  // The first three have a page of their own; the simple ones link to the file.
+  const links = await page.locator(".stage-play, a.film").evaluateAll((a) => a.map((x) => x.getAttribute("href")!));
+  expect(links).toEqual(["/studio/tonga-trailer", "/studio/ram-setu", "/studio/ellora", "/studio/lock.mp4", "/studio/fridge.mp4"]);
+  for (const f of links) expect((await request.head(f.endsWith(".mp4") ? f : `${f}.mp4`)).status(), f).toBe(200);
 });
 
 test("the opening clip stops by itself within 5 seconds, and reduced motion gets the still", async ({ page }) => {
@@ -32,4 +33,47 @@ test("the opening clip stops by itself within 5 seconds, and reduced motion gets
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(clip).toBeHidden();
   await expect(page.locator(".stage-still")).toBeVisible();
+});
+
+test("a photo opens large, moves with buttons and arrow keys, and gives focus back", async ({ page }) => {
+  await page.goto("/studio");
+  const tile = page.getByRole("link", { name: /^Open photo: A fishing boat/ });
+  await tile.click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("img")).toHaveAttribute("src", "/studio/day/kanyakumari-sunrise-boat-full.webp");
+  await dialog.getByRole("button", { name: "Next" }).click();
+  await expect(dialog).toContainText("6:12 am, Rameshwaram");
+  await page.keyboard.press("ArrowLeft");
+  await expect(dialog).toContainText("6:01 am, Kanyakumari");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(tile).toBeFocused();
+});
+
+test("clips play only on screen, and one button pauses them", async ({ page }) => {
+  await page.goto("/studio");
+  const clip = page.locator('.day video[src*="birds-over"]');
+  const paused = () => clip.evaluate((v: HTMLVideoElement) => v.paused);
+  expect(await paused()).toBe(true);
+  await clip.scrollIntoViewIfNeeded();
+  await clip.evaluate((v) => v.scrollIntoView({ block: "center" }));
+  await expect.poll(paused).toBe(false);
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect.poll(paused).toBe(true);
+  await clip.evaluate((v) => v.scrollIntoView({ block: "center" }));
+  await expect.poll(paused).toBe(false);
+  await page.getByRole("button", { name: "Pause the clips" }).click();
+  await expect.poll(paused).toBe(true);
+});
+
+test("with reduced motion no clip starts until asked", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/studio");
+  const clip = page.locator('.day video[src*="birds-over"]');
+  await clip.evaluate((v) => v.scrollIntoView({ block: "center" }));
+  await page.waitForTimeout(600);
+  expect(await clip.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  await page.getByRole("button", { name: "Play the clips" }).click();
+  await clip.evaluate((v) => v.scrollIntoView({ block: "center" }));
+  await expect.poll(() => clip.evaluate((v: HTMLVideoElement) => v.paused)).toBe(false);
 });

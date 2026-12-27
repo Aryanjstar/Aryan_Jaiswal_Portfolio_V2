@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
   },
   twitter: { card: "summary_large_image", creator: "@Aryanjstar", title: profile.meta.title, description: profile.meta.description },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-video-preview": -1, "max-snippet": -1 },
 };
 
 export const viewport: Viewport = {

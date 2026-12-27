@@ -1096,7 +1096,60 @@ a.stage-link:active { transform: scale(0.97); }
 .film-player video { display: block; width: 100%; height: 100%; }
 .film-dialog-wide { width: min(94vw, 1200px, calc((100dvh - 120px) * 1280 / 562)); }
 .film-dialog-wide .film-player { aspect-ratio: 1280 / 562; }
-.film-close { display: block; margin: 12px auto 0; min-height: 44px; padding: 0 22px; border-radius: 980px; background: #fff; color: #1d1d1f; font-size: 15px; font-weight: 500; }
+.film-keys { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.film-close { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 980px; background: #fff; color: #1d1d1f; font-size: 15px; font-weight: 500; }
+
+/* The day (D-73). Phone and tablet: a strip at one height, swiped sideways, wide shots cropped to fit. From 1024px: full rows in the
+   order they were taken, nothing cropped. A row holds shots whose widths add up to about 3 heights, and 29cqw is the height
+   that breaks them the same way at every size, so check the last row when a shot is added. */
+.day {
+  --h: min(116vw, 64svh, 520px);
+  display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none;
+  padding: 4px 20px; scroll-padding-inline: 20px;
+}
+.day::-webkit-scrollbar { display: none; }
+.day > li { flex: none; scroll-snap-align: start; width: min(var(--h) * var(--ar), 82vw, 620px); }
+.shot { display: block; border-radius: 18px; }
+.shot-frame { display: block; overflow: hidden; height: var(--h); border-radius: 18px; background: var(--card); }
+.shot-frame > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shot-text { display: block; margin-top: 10px; font-size: 14px; line-height: 1.35; color: var(--muted); }
+.shot-text time { display: block; font-size: 15px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.shot:active .shot-frame { transform: scale(0.99); }
+.day-pause { max-width: 1200px; margin: 0 auto 28px; padding-inline: 20px; }
+@media (min-width: 768px) {
+  .day { gap: 16px; padding-inline: 32px; scroll-padding-inline: 32px; }
+  .day-pause { padding-inline: 32px; }
+}
+@media (min-width: 1024px) {
+  .day-wrap { container-type: inline-size; max-width: 1400px; margin-inline: auto; padding-inline: 32px; }
+  .day-pause { padding-inline: clamp(0px, (100cqw - 1136px) / 2, 100px); max-width: none; }
+  .day { flex-wrap: wrap; gap: 28px 16px; overflow: visible; padding: 0; }
+  .day > li { flex: var(--ar) 1 calc(29cqw * var(--ar)); width: auto; }
+  .shot-frame { height: auto; aspect-ratio: var(--ar); }
+}
+/* Looking at one photo quietens the others. */
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .shot-frame { transition: opacity var(--dur-ui) var(--ease-out); }
+  .day:has(.shot:hover) .shot:not(:hover) .shot-frame { opacity: 0.55; }
+}
+
+.shot-dialog { margin: auto; padding: 0; border: 0; background: transparent; max-width: none; max-height: none; overflow: visible; color: #fff; text-align: center; }
+.shot-dialog::backdrop { background: rgb(0 0 0 / 0.92); }
+.shot-view { width: min(94vw, 1600px, calc((100dvh - 148px) * var(--ar))); aspect-ratio: var(--ar); margin-inline: auto; overflow: hidden; border-radius: 12px; view-transition-name: shot; }
+.shot-view > * { display: block; width: 100%; height: 100%; }
+.shot-line { margin-top: 12px; font-size: 15px; }
+.shot-keys { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.shot-keys button { min-height: 44px; padding: 0 20px; border-radius: 980px; background: #fff; color: #1d1d1f; font-size: 15px; font-weight: 500; }
+.shot-keys button:active { transform: scale(0.97); }
+.shot-dialog :focus-visible { outline: 2px solid #2997ff; outline-offset: 3px; }
+::view-transition-group(shot) { animation-duration: var(--dur-layout); animation-timing-function: var(--ease-out); }
+
+/* One film on its own page. The film sits above the fold at every size. */
+.watch { overflow: hidden; border-radius: 18px; background: #000; margin-inline: auto; }
+.watch video { display: block; width: 100%; height: 100%; }
+.watch-tall { aspect-ratio: 9 / 16; width: min(100%, calc((100svh - 120px) * 9 / 16)); }
+.watch-wide { aspect-ratio: 1280 / 562; width: 100%; }
+@media (min-width: 768px) { .watch { border-radius: 28px; } }
 
 /* Phone and desktop: one column. Tablet: name and price on the left, the list on the right. */
 .offer { display: grid; gap: 32px; }

@@ -1,0 +1,136 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+
+import { Img } from "@/components/site/img";
+import { type Shot, shotFile } from "@/content/day";
+
+/** Clips never start by themselves with reduced motion or data saver on. */
+const quiet = () => matchMedia("(prefers-reduced-motion: reduce)").matches || !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+
+/**
+ * Phone and tablet: a strip to swipe. Desktop: full rows, nothing cropped. Every tile is a plain link to its file,
+ * so it works without JS. Clips are silent and play only while they are on screen; one button pauses them all.
+ */
+export function Day({ shots }: { shots: Shot[] }) {
+  const list = useRef<HTMLUListElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState<number | null>(null);
+  const [paused, setPaused] = useState(true);
+  const shot = open === null ? null : shots[open];
+
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- the server can't know the visitor's motion setting
+  useEffect(() => setPaused(quiet()), []);
+
+  useEffect(() => {
+    const clips = [...(list.current?.querySelectorAll("video") ?? [])];
+    if (paused || open !== null) return clips.forEach((v) => v.pause());
+    const seen = new IntersectionObserver((es) => es.forEach(({ target, isIntersecting }) => (isIntersecting ? (target as HTMLVideoElement).play().catch(() => {}) : (target as HTMLVideoElement).pause())), { threshold: 0.6 });
+    clips.forEach((v) => seen.observe(v));
+    return () => seen.disconnect();
+  }, [paused, open]);
+
+  /** The tile grows into the full view, and shrinks back, where the browser can. */
+  function morph(tile: Element | null | undefined, update: () => void, closing = false) {
+    const pic = tile?.querySelector<HTMLElement>(".shot-frame");
+    if (!pic || !document.startViewTransition || quiet()) return update();
+    if (!closing) pic.style.viewTransitionName = "shot";
+    document
+      .startViewTransition(() => {
+        pic.style.viewTransitionName = closing ? "shot" : "";
+        update();
+      })
+      .finished.finally(() => (pic.style.viewTransitionName = ""));
+  }
+
+  function show(e: React.MouseEvent<HTMLAnchorElement>, i: number) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    morph(e.currentTarget, () => {
+      flushSync(() => setOpen(i));
+      dialog.current?.showModal();
+    });
+  }
+
+  function close() {
+    const tile = open === null ? null : list.current?.children[open];
+    morph(tile, () => {
+      dialog.current?.close();
+      flushSync(() => setOpen(null));
+    }, true);
+    tile?.querySelector("a")?.focus({ preventScroll: true });
+    tile?.scrollIntoView({ block: "nearest", inline: "center" });
+  }
+
+  const step = (by: number) => setOpen((i) => (i === null ? i : (i + by + shots.length) % shots.length));
+
+  return (
+    <>
+      <p className="day-pause">
+        <button type="button" className="btn btn-secondary" onClick={() => setPaused(!paused)}>
+          {paused ? "Play the clips" : "Pause the clips"}
+        </button>
+      </p>
+      <ul ref={list} className="day">
+        {shots.map((s, i) => (
+          <li key={s.id} style={{ "--ar": s.w / s.h } as React.CSSProperties}>
+            <a href={shotFile(s)} onClick={(e) => show(e, i)} className="shot" aria-label={`${s.clip ? "Play clip" : "Open photo"}: ${s.alt}`}>
+              <span className="shot-frame">
+                {s.clip ? (
+                  <video src={shotFile(s)} poster={`/studio/day/${s.id}.webp`} width={s.w} height={s.h} muted loop playsInline preload="none" aria-hidden tabIndex={-1} />
+                ) : (
+                  <Img
+                    src={`/studio/day/${s.id}-960.webp`}
+                    srcSet={`/studio/day/${s.id}-480.webp 480w, /studio/day/${s.id}-960.webp 960w, ${shotFile(s)} ${s.w}w`}
+                    sizes={`(min-width: 1024px) ${Math.round((s.w / s.h) * 34)}vw, ${s.w > s.h ? 125 : 75}vw`}
+                    alt={s.alt}
+                    width={s.w}
+                    height={s.h}
+                  />
+                )}
+              </span>
+              <span className="shot-text">
+                <time>{s.time}</time> {s.place}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <dialog
+        ref={dialog}
+        className="shot-dialog"
+        aria-label="Photos and clips"
+        onCancel={(e) => (e.preventDefault(), close())}
+        onClick={(e) => e.target === e.currentTarget && close()}
+        onKeyDown={(e) => (e.key === "ArrowRight" ? step(1) : e.key === "ArrowLeft" && step(-1))}
+      >
+        {shot && (
+          <>
+            <div className="shot-view" style={{ "--ar": shot.w / shot.h } as React.CSSProperties}>
+              {shot.clip ? (
+                <video key={shot.id} src={shotFile(shot)} poster={`/studio/day/${shot.id}.webp`} aria-label={shot.alt} width={shot.w} height={shot.h} muted loop playsInline controls autoPlay={!quiet()} />
+              ) : (
+                <Img key={shot.id} priority src={shotFile(shot)} alt={shot.alt} width={shot.w} height={shot.h} />
+              )}
+            </div>
+            <p className="shot-line" aria-live="polite">
+              {shot.time}, {shot.place}
+            </p>
+            <div className="shot-keys">
+              <button type="button" onClick={() => step(-1)}>
+                Previous
+              </button>
+              <button type="button" onClick={close}>
+                Close
+              </button>
+              <button type="button" onClick={() => step(1)}>
+                Next
+              </button>
+            </div>
+          </>
+        )}
+      </dialog>
+    </>
+  );
+}
