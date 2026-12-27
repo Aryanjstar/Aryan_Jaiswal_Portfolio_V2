@@ -47,7 +47,7 @@ export const websites: Service = {
     "Set up so people can find you on Google",
     "Code, domain and accounts in your name",
   ],
-  price: { inr: 18000, usd: 250, unit: "for a small site" },
+  price: { inr: 18000, usd: 500, unit: "for a small site" },
 };
 
 export const camera: Service = {
