@@ -161,7 +161,7 @@ export default function Studio() {
         </div>
         <p className={`${wide} mt-10 md:mt-14`}>
           <Link href="/studio/photos" className="btn btn-primary">
-            See all photos and clips
+            See the full gallery
           </Link>
         </p>
       </section>
