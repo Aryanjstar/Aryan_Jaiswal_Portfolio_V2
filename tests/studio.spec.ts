@@ -80,7 +80,7 @@ test("with reduced motion no clip starts until asked", async ({ page }) => {
 
 test("the full gallery groups its shots, steps from one group to the next, and gives focus back", async ({ page }) => {
   await page.goto("/studio");
-  await page.getByRole("link", { name: /^See all \d+ photos and clips$/ }).click();
+  await page.getByRole("link", { name: "See all photos and clips", exact: true }).click();
   await expect(page).toHaveURL(/\/studio\/photos$/);
   await expect(page.locator(".day-title")).toHaveText(["Dawn", "Daylight", "Evening", "Temples and festivals at night", "The city after dark"]);
   await page.locator(".day").first().locator("li a").last().click();

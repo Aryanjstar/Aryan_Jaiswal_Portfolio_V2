@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/site/json-ld";
 import { Day } from "@/components/studio/day";
 import { FilmLink, PlayIcon } from "@/components/studio/film";
 import { TileVisual } from "@/components/work/tile-visual";
-import { allShots, dayCopy, dayShots } from "@/content/day";
+import { dayCopy, dayShots } from "@/content/day";
 import { profile, SITE_URL } from "@/content/profile";
 import { camera, documentaries, faqs, type Film, films, type Service, simple, steps, studioCopy as copy, trailer, websites } from "@/content/studio";
 import { PERSON_ID, pageMeta, photosJsonLd, WEBSITE_ID } from "@/lib/seo";
@@ -161,7 +161,7 @@ export default function Studio() {
         </div>
         <p className={`${wide} mt-10 md:mt-14`}>
           <Link href="/studio/photos" className="btn btn-primary">
-            See all {allShots.length} photos and clips
+            See all photos and clips
           </Link>
         </p>
       </section>
