@@ -4,17 +4,21 @@ import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
 import { Img } from "@/components/site/img";
-import { type Shot, shotFile } from "@/content/day";
+import { type Shot, shotFile, type ShotGroup, shotLine } from "@/content/day";
 
 /** Clips never start by themselves with reduced motion or data saver on. */
 const quiet = () => matchMedia("(prefers-reduced-motion: reduce)").matches || !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 
+/** Page copies only: the full file is for the full view. */
+const srcSet = (s: Shot) => [...[480, 960, 1440].filter((w) => w < s.w).map((w) => `/studio/day/${s.id}-${w}.webp ${w}w`), ...(s.w <= 1440 ? [`${shotFile(s)} ${s.w}w`] : [])].join(", ");
+
 /**
- * Phone and tablet: a strip to swipe. Desktop: full rows, nothing cropped. Every tile is a plain link to its file,
+ * Phone and tablet: a strip to swipe for each group. Desktop: full rows, nothing cropped. Every tile is a plain link to its file,
  * so it works without JS. Clips are silent and play only while they are on screen; one button pauses them all.
  */
-export function Day({ shots }: { shots: Shot[] }) {
-  const list = useRef<HTMLUListElement>(null);
+export function Day({ groups }: { groups: ShotGroup[] }) {
+  const shots = groups.flatMap((g) => g.shots);
+  const list = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState<number | null>(null);
   const [paused, setPaused] = useState(true);
@@ -54,13 +58,14 @@ export function Day({ shots }: { shots: Shot[] }) {
   }
 
   function close() {
-    const tile = open === null ? null : list.current?.children[open];
+    const tile = open === null ? null : list.current?.querySelectorAll(".day > li")[open];
     morph(tile, () => {
       dialog.current?.close();
       flushSync(() => setOpen(null));
+      // After the dialog has closed: until then the tiles are inert, and the browser would send focus back to the first one opened.
+      tile?.querySelector("a")?.focus({ preventScroll: true });
+      tile?.scrollIntoView({ block: "nearest", inline: "center" });
     }, true);
-    tile?.querySelector("a")?.focus({ preventScroll: true });
-    tile?.scrollIntoView({ block: "nearest", inline: "center" });
   }
 
   const step = (by: number) => setOpen((i) => (i === null ? i : (i + by + shots.length) % shots.length));
@@ -72,31 +77,31 @@ export function Day({ shots }: { shots: Shot[] }) {
           {paused ? "Play the clips" : "Pause the clips"}
         </button>
       </p>
-      <ul ref={list} className="day">
-        {shots.map((s, i) => (
-          <li key={s.id} style={{ "--ar": s.w / s.h } as React.CSSProperties}>
-            <a href={shotFile(s)} onClick={(e) => show(e, i)} className="shot" aria-label={`${s.clip ? "Play clip" : "Open photo"}: ${s.alt}`}>
-              <span className="shot-frame">
-                {s.clip ? (
-                  <video src={shotFile(s)} poster={`/studio/day/${s.id}.webp`} width={s.w} height={s.h} muted loop playsInline preload="none" aria-hidden tabIndex={-1} />
-                ) : (
-                  <Img
-                    src={`/studio/day/${s.id}-960.webp`}
-                    srcSet={`/studio/day/${s.id}-480.webp 480w, /studio/day/${s.id}-960.webp 960w, ${shotFile(s)} ${s.w}w`}
-                    sizes={`(min-width: 1024px) ${Math.round((s.w / s.h) * 34)}vw, ${s.w > s.h ? 125 : 75}vw`}
-                    alt={s.alt}
-                    width={s.w}
-                    height={s.h}
-                  />
-                )}
-              </span>
-              <span className="shot-text">
-                <time>{s.time}</time> {s.place}
-              </span>
-            </a>
-          </li>
+      <div ref={list} className="day-groups">
+        {groups.map((g, n) => (
+          <section key={n} aria-label={g.title}>
+            {g.title && <h2 className="day-title">{g.title}</h2>}
+            <ul className="day">
+              {g.shots.map((s) => (
+                <li key={s.id} style={{ "--ar": s.w / s.h } as React.CSSProperties}>
+                  <a href={shotFile(s)} onClick={(e) => show(e, shots.indexOf(s))} className="shot" aria-label={`${s.clip ? "Play clip" : "Open photo"}: ${s.alt}`}>
+                    <span className="shot-frame">
+                      {s.clip ? (
+                        <video src={`/studio/day/${s.id}.mp4`} poster={`/studio/day/${s.id}.webp`} width={s.w} height={s.h} muted loop playsInline preload="none" aria-hidden tabIndex={-1} />
+                      ) : (
+                        <Img src={`/studio/day/${s.id}-960.webp`} srcSet={srcSet(s)} sizes={`(min-width: 1024px) ${Math.round((s.w / s.h) * 34)}vw, ${s.w > s.h ? 125 : 75}vw`} alt={s.alt} width={s.w} height={s.h} />
+                      )}
+                    </span>
+                    <span className="shot-text">
+                      {s.time && <time>{s.time}</time>} {s.place}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
-      </ul>
+      </div>
       <dialog
         ref={dialog}
         className="shot-dialog"
@@ -115,7 +120,7 @@ export function Day({ shots }: { shots: Shot[] }) {
               )}
             </div>
             <p className="shot-line" aria-live="polite">
-              {shot.time}, {shot.place}
+              {shotLine(shot)}
             </p>
             <div className="shot-keys">
               <button type="button" onClick={() => step(-1)}>

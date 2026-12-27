@@ -6,32 +6,18 @@ import { JsonLd } from "@/components/site/json-ld";
 import { Day } from "@/components/studio/day";
 import { FilmLink, PlayIcon } from "@/components/studio/film";
 import { TileVisual } from "@/components/work/tile-visual";
-import { dayCopy, shotFile, shots } from "@/content/day";
+import { allShots, dayCopy, dayShots } from "@/content/day";
 import { profile, SITE_URL } from "@/content/profile";
 import { camera, documentaries, faqs, type Film, films, type Service, simple, steps, studioCopy as copy, trailer, websites } from "@/content/studio";
-import { PERSON_ID, pageMeta, WEBSITE_ID } from "@/lib/seo";
+import { PERSON_ID, pageMeta, photosJsonLd, WEBSITE_ID } from "@/lib/seo";
 
 export const metadata = pageMeta({ path: "/studio", title: copy.title, description: copy.description, absolute: true });
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebPage", "@id": `${SITE_URL}/studio#page`, url: `${SITE_URL}/studio`, name: copy.title, inLanguage: "en", primaryImageOfPage: { "@id": `${SITE_URL}/studio#${shots[0].id}` }, isPartOf: { "@id": WEBSITE_ID }, about: { "@id": PERSON_ID } },
-    ...shots
-      .filter((s) => !s.clip)
-      .map((s) => ({
-        "@type": "ImageObject",
-        "@id": `${SITE_URL}/studio#${s.id}`,
-        contentUrl: SITE_URL + shotFile(s),
-        width: s.w,
-        height: s.h,
-        caption: s.alt,
-        contentLocation: { "@type": "Place", name: s.place },
-        creator: { "@id": PERSON_ID, "@type": "Person", name: profile.name },
-        creditText: profile.name,
-        copyrightNotice: `© ${profile.name}`,
-        acquireLicensePage: `${SITE_URL}/studio#camera`,
-      })),
+    { "@type": "WebPage", "@id": `${SITE_URL}/studio#page`, url: `${SITE_URL}/studio`, name: copy.title, inLanguage: "en", primaryImageOfPage: { "@id": `${SITE_URL}/studio#${dayShots[0].id}` }, isPartOf: { "@id": WEBSITE_ID }, about: { "@id": PERSON_ID } },
+    ...photosJsonLd("/studio", dayShots),
     ...[films, camera, websites].map((s) => ({
       "@type": "Service",
       "@id": `${SITE_URL}/studio#${s.id}`,
@@ -171,8 +157,13 @@ export default function Studio() {
           <p className="mb-7 mt-3 max-w-[58ch] text-[17px] leading-relaxed text-ink-2 md:mb-9 md:text-[19px]">{dayCopy.intro}</p>
         </div>
         <div className="day-wrap">
-          <Day shots={shots} />
+          <Day groups={[{ shots: dayShots }]} />
         </div>
+        <p className={`${wide} mt-10 md:mt-14`}>
+          <Link href="/studio/photos" className="btn btn-primary">
+            See all {allShots.length} photos and clips
+          </Link>
+        </p>
       </section>
 
       <section id="websites" aria-labelledby="websites-title" className={`on-alt bg-bg-alt ${band}`}>
