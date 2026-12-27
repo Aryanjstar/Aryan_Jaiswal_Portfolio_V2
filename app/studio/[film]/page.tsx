@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { JsonLd } from "@/components/site/json-ld";
 import { SITE_URL } from "@/content/profile";
-import { filmPages } from "@/content/studio";
+import { FILMS_IN_SEARCH, filmPages } from "@/content/studio";
 import { PERSON_ID, pageMeta, WEBSITE_ID } from "@/lib/seo";
 
 type Props = { params: Promise<{ film: string }> };
@@ -22,7 +22,8 @@ const find = async (params: Props["params"]) => {
 export async function generateMetadata({ params }: Props) {
   const f = await find(params);
   const size = f.wide ? { width: 1600, height: 704 } : { width: 720, height: 1280 };
-  return pageMeta({ path: `/studio/${f.id}`, title: f.title, description: f.description, image: { url: f.poster, alt: f.title, ...size } });
+  const meta = pageMeta({ path: `/studio/${f.id}`, title: f.title, description: f.description, image: { url: f.poster, alt: f.title, ...size } });
+  return FILMS_IN_SEARCH ? meta : { ...meta, robots: { index: false, follow: true } };
 }
 
 export default async function FilmPage({ params }: Props) {

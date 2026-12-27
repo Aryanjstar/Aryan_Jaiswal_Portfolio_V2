@@ -4,7 +4,7 @@ import { caseStudies } from "@/content/caseStudies";
 import { songs } from "@/content/music";
 import { shotFile, shots } from "@/content/day";
 import { SITE_URL } from "@/content/profile";
-import { filmPages } from "@/content/studio";
+import { FILMS_IN_SEARCH, filmPages } from "@/content/studio";
 
 // The day each page's content last changed. Search engines ignore dates that are always "today",
 // so change a date only when the page itself changes.
@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const newestSong = songs.map((s) => s.postedAt).sort().at(-1) ?? "";
   return [
     ...Object.entries(UPDATED).map(([p, d]) => ({ url: `${SITE_URL}${p}`, lastModified: p === "/notesbyaryan" && newestSong > d ? newestSong : d, ...(p === "/studio" && { images: shots.filter((s) => !s.clip).map((s) => SITE_URL + shotFile(s)) }) })),
-    ...filmPages.map((f) => ({
+    ...(FILMS_IN_SEARCH ? filmPages : []).map((f) => ({
       url: `${SITE_URL}/studio/${f.id}`,
       lastModified: FILMS_UPDATED,
       videos: [{ title: f.title, description: f.description, thumbnail_loc: SITE_URL + f.poster, content_loc: `${SITE_URL}/studio/${f.id}.mp4` }],

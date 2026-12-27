@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import { FILMS_IN_SEARCH } from "../content/studio";
+
 const SITE = "https://aryanjaiswal.in";
 const PAGES = ["/", "/about", "/studio", "/studio/tonga-trailer", "/studio/ram-setu", "/studio/ellora", "/projects", "/resume", "/notesbyaryan", "/colophon", "/now", "/work/argus-autoloop", "/work/enterprise-integrations", "/work/production-infra", "/work/aura", "/work/the-wedding-home"];
 
@@ -37,7 +39,7 @@ test("structured data: one person, linked by id, and never the private Instagram
 
 test("sitemap lists every page with a real date", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
-  for (const p of PAGES) expect(xml).toContain(`<loc>${p === "/" ? SITE : SITE + p}</loc>`);
+  for (const p of PAGES.filter((p) => FILMS_IN_SEARCH || !p.startsWith("/studio/"))) expect(xml).toContain(`<loc>${p === "/" ? SITE : SITE + p}</loc>`);
   for (const [, d] of xml.matchAll(/<lastmod>(.*?)<\/lastmod>/g)) expect(d).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 });
 
@@ -58,6 +60,8 @@ test("photos and films are described for image and video search", async ({ page,
     const film = (await ld()).find((n) => n["@type"] === "VideoObject");
     for (const k of ["name", "description", "uploadDate", "duration"]) expect(film[k], `${f} ${k}`).toBeTruthy();
     for (const u of [film.thumbnailUrl[0], film.contentUrl]) expect((await request.head(u.replace(SITE, ""))).status(), u).toBe(200);
-    expect(xml).toContain(`<video:content_loc>${film.contentUrl}</video:content_loc>`);
+    expect(xml.includes(film.contentUrl), f).toBe(FILMS_IN_SEARCH);
+    const robots = page.locator('meta[name="robots"]').first();
+    await expect(robots).toHaveAttribute("content", FILMS_IN_SEARCH ? /max-video-preview/ : /noindex/);
   }
 });
