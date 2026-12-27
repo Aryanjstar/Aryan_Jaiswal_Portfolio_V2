@@ -62,9 +62,10 @@ export function Day({ groups }: { groups: ShotGroup[] }) {
     morph(tile, () => {
       dialog.current?.close();
       flushSync(() => setOpen(null));
+      // After the dialog has closed: until then the tiles are inert, and the browser would send focus back to the first one opened.
+      tile?.querySelector("a")?.focus({ preventScroll: true });
+      tile?.scrollIntoView({ block: "nearest", inline: "center" });
     }, true);
-    tile?.querySelector("a")?.focus({ preventScroll: true });
-    tile?.scrollIntoView({ block: "nearest", inline: "center" });
   }
 
   const step = (by: number) => setOpen((i) => (i === null ? i : (i + by + shots.length) % shots.length));
