@@ -151,6 +151,8 @@ export const albumCopy = {
   title: "Photos and clips from across India by Aryan Jaiswal",
   description: "Photos and short clips by Aryan Jaiswal: sunrise at Kanyakumari, temples in Kerala and Tamil Nadu, waves at Kovalam, and Bengaluru after dark.",
   intro: "Places I have been to, shot on my phone and grouped by the light. Nothing here is AI.",
+  /** The licence that every photo's structured data points to (/studio/photos#licence). */
+  licence: "All photos and clips © Aryan Jaiswal. Please ask me before you use one.",
 };
 
 /** The best file there is, for the full view. */

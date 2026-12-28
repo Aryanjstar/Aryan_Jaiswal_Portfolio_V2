@@ -11,8 +11,8 @@ import { FILMS_IN_SEARCH, filmPages } from "@/content/studio";
 const UPDATED = {
   "": "2026-12-27",
   "/about": "2026-12-27",
-  "/studio": "2026-12-27",
-  "/studio/photos": "2026-12-27",
+  "/studio": "2026-12-28",
+  "/studio/photos": "2026-12-28",
   "/projects": "2026-12-27",
   "/resume": "2026-12-27",
   "/notesbyaryan": "2026-12-27",

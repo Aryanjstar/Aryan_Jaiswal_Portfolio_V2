@@ -55,5 +55,6 @@ export const photosJsonLd = (page: string, shots: Shot[]) =>
       creator: { "@id": PERSON_ID, "@type": "Person", name: profile.name },
       creditText: profile.name,
       copyrightNotice: `© ${profile.name}`,
+      license: `${SITE_URL}/studio/photos#licence`,
       acquireLicensePage: `${SITE_URL}/studio#camera`,
     }));
