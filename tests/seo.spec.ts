@@ -53,6 +53,7 @@ test("photos and films are described for image and video search", async ({ page,
     expect(photos.length).toBe(await page.locator(".day img").count());
     for (const photo of photos) {
       expect(photo.creator.name).toBe("Aryan Jaiswal");
+      expect(photo.license).toBe(`${SITE}/studio/photos#licence`);
       expect(xml).toContain(`<image:loc>${photo.contentUrl}</image:loc>`);
     }
     // Every page copy and every full file exists.
@@ -70,5 +71,18 @@ test("photos and films are described for image and video search", async ({ page,
     expect(xml.includes(film.contentUrl), f).toBe(FILMS_IN_SEARCH);
     const robots = page.locator('meta[name="robots"]').first();
     await expect(robots).toHaveAttribute("content", FILMS_IN_SEARCH ? /max-video-preview/ : /noindex/);
+  }
+});
+
+test("the photo licence, the old addresses and /favicon.ico that Google asks for all answer", async ({ page, request }) => {
+  await page.goto("/studio/photos");
+  await expect(page.locator("#licence")).toContainText("© Aryan Jaiswal");
+  const icon = await request.get("/favicon.ico");
+  expect(icon.status()).toBe(200);
+  expect([...(await icon.body()).subarray(0, 4)]).toEqual([0, 0, 1, 0]);
+  for (const [from, to] of [["/experience", "/#work"], ["/Aryan_Resume.pdf", "/resume/Aryan-Jaiswal-Resume.pdf"]]) {
+    const res = await request.get(from, { maxRedirects: 0 });
+    expect(res.status(), from).toBe(308);
+    expect(res.headers().location, from).toBe(to);
   }
 });

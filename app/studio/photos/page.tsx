@@ -46,9 +46,15 @@ export default function Photos() {
       <div className="day-wrap album">
         <Day groups={album} />
       </div>
-      <p className="mx-auto max-w-[1400px] px-5 pb-[clamp(72px,10vw,136px)] pt-16 md:px-8 md:pt-24">
+      <p className="mx-auto max-w-[1400px] px-5 pt-16 md:px-8 md:pt-24">
         <Link href="/studio#camera" className="btn btn-primary">
           Have something shot
+        </Link>
+      </p>
+      <p id="licence" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pb-[clamp(72px,10vw,136px)] pt-8 text-[15px] leading-relaxed text-ink-2 md:px-8">
+        {copy.licence}{" "}
+        <Link href="/#contact" className="link">
+          Contact
         </Link>
       </p>
       <JsonLd data={jsonLd} />
